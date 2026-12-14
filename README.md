@@ -14,6 +14,7 @@ How many random evaluations determine a low-degree polynomial on the binary cube
 
 ```bibtex
 @misc{rmRank2026,
+  author       = {Hongren Chen},
   title        = {Random Evaluation Rank of {Reed--Muller} Codes Near Erasure Capacity},
   howpublished = {Manuscript with {Lean} 4 formalization},
   month        = dec,

@@ -43,7 +43,7 @@ The project pins Lean 4.33.1 and [Mathlib](https://github.com/leanprover-communi
 
 ## Citation
 
-“Random Evaluation Rank of Reed–Muller Codes Near Erasure Capacity,” manuscript with Lean 4 formalization, Dec. 2026. [Online]. Available at [github.com/RamenSensei/Repo4ReedMuller](https://github.com/RamenSensei/Repo4ReedMuller).
+Hongren Chen, “Random Evaluation Rank of Reed–Muller Codes Near Erasure Capacity,” manuscript with Lean 4 formalization, Dec. 2026. [Online]. Available at [github.com/RamenSensei/Repo4ReedMuller](https://github.com/RamenSensei/Repo4ReedMuller).
 
 [Download BibTeX](citation.bib) · [Copy BibTeX](../README.md#citation)
 
