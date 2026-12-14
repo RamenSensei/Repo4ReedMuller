@@ -41,6 +41,12 @@ To build just the library, run `lake build RM`. The entry point [RM.lean](RM.lea
 
 The project pins Lean 4.33.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The [verification record](verification/results.json) covers 108 project modules and 1,286 public theorem roots. Nanoda checked 36,859 declarations including dependencies. [Reproduction instructions](verification/README.md#independent-proof-checking) explain how to export the terms and check them again.
 
+## Citation
+
+“Random Evaluation Rank of Reed–Muller Codes Near Erasure Capacity,” manuscript with Lean 4 formalization, Dec. 2026. [Online]. Available at [github.com/RamenSensei/Repo4ReedMuller](https://github.com/RamenSensei/Repo4ReedMuller).
+
+[Download BibTeX](citation.bib) · [Copy BibTeX](../README.md#citation)
+
 ## Contributions and contact
 
 Contact [hungjenchen@telswarm.com](mailto:hungjenchen@telswarm.com).
