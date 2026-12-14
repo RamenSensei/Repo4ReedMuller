@@ -1,0 +1,181 @@
+item	page	latex_label	subject	declaration	file	line
+Theorem 1	3	main	Uniform erasure scaling with the explicit cutoff	RM.Explicit.main_theorem	RM/Explicit.lean	329
+Theorem 1	3	main	Uniform erasure scaling with the explicit cutoff	RM.paper	RM/Contract.lean	14
+Theorem 1	3	main	Uniform erasure scaling with the explicit cutoff	RM.Explicit.power_bound	RM/Explicit.lean	322
+Corollary 1	4	blrs-cor	BLRS erasures and interpolation	RM.conjecture14_proved	RM/Unconditional.lean	30
+Corollary 1	4	blrs-cor	BLRS erasures and interpolation	RM.remark15_proved	RM/Unconditional.lean	40
+Corollary 1	4	blrs-cor	BLRS erasures and interpolation	RM.conjecture16_proved	RM/Unconditional.lean	35
+Corollary 1	4	blrs-cor	BLRS erasures and interpolation	Limits.finite14	verification/checks/Limits.lean	81
+Corollary 1	4	blrs-cor	BLRS erasures and interpolation	Limits.finite15	verification/checks/Limits.lean	94
+Corollary 1	4	blrs-cor	BLRS erasures and interpolation	Limits.finite16	verification/checks/Limits.lean	107
+Proposition 1	4	reduction	Recovery from the critical mean	RM.Explicit.recovery_from_mean	RM/Explicit.lean	268
+Proposition 1	4	reduction	Recovery from the critical mean	RM.recovery_from_mean	RM/Scaling.lean	62
+Lemma 1	9	co:rm	Duality, distance and interpolation	RM.Pivotal.rm_dual	RM/Pivotal.lean	533
+Lemma 1	9	co:rm	Duality, distance and interpolation	RM.Pivotal.rm_weight	RM/Pivotal.lean	335
+Lemma 1	9	co:rm	Duality, distance and interpolation	RM.Pivotal.interpolate	RM/Pivotal.lean	410
+Lemma 2	10	co:comparison	Comparison on mixed minors	RM.Coarse.Piece.center_bound	RM/MinorDiscard.lean	91
+Lemma 2	10	co:comparison	Comparison on mixed minors	RM.Coarse.Piece.shifted	RM/MinorDiscard.lean	129
+Lemma 2	10	co:comparison	Comparison on mixed minors	RM.Coarse.Piece.mixture	RM/MinorMixture.lean	80
+Lemma 3	11	co:marks	Marks and pivotal coordinates	RM.Pivotal.mark_pivots	RM/Pivotal.lean	191
+Lemma 3	11	co:marks	Marks and pivotal coordinates	RM.Coarse.Piece.expected_mark	RM/MinorMarks.lean	190
+Lemma 3	11	co:marks	Marks and pivotal coordinates	RM.Pivotal.mark_vs_active	RM/MarkBound.lean	188
+Lemma 4	12	co:threshold	Threshold estimate uniform in the bias	RM.threshold	RM/Scaling.lean	11
+Lemma 4	12	co:threshold	Threshold estimate uniform in the bias	RM.Iso.differential	RM/Iso.lean	230
+Lemma 4	12	co:threshold	Threshold estimate uniform in the bias	RM.Iso.integrated	RM/IsoTail.lean	62
+Lemma 5	14	co:shift	Changing the order in binomial tails	RM.History.Contact.window_pair	RM/Window.lean	72
+Lemma 5	14	co:shift	Changing the order in binomial tails	RM.History.Contact.window_raise	RM/Window.lean	83
+Lemma 6	17	co:cell	Rank under independent sampling on a cell	RM.Transitive.floor_int	RM/Transitive.lean	94
+Lemma 6	17	co:cell	Rank under independent sampling on a cell	RM.Transitive.tail_density	RM/Transitive.lean	112
+Proposition 2	18	co:exterior	Critical mean at exterior rates	RM.square_exterior	RM/TransitiveExterior.lean	164
+Lemma 7	20	bl:dim	Shortening on small label sets	RM.Small.dimension_bound	RM/SmallPower.lean	67
+Lemma 7	20	bl:dim	Shortening on small label sets	RM.Small.power_bound	RM/SmallNumeric.lean	38
+Lemma 7	20	bl:dim	Shortening on small label sets	RM.History.Contact.small	RM/Small.lean	70
+Lemma 8	21	bl:regular	Keeping a deletion history safe	RM.History.Guard.Safe.avoid	RM/Guard.lean	96
+Lemma 8	21	bl:regular	Keeping a deletion history safe	RM.History.Guard.Sparse.start	RM/Guard.lean	38
+Lemma 9	21	bl:bin	Rate bounds for a single fiber	RM.History.Contact.cutoff_tail	RM/ContactNumeric.lean	19
+Lemma 9	21	bl:bin	Rate bounds for a single fiber	RM.History.Contact.free_rate	RM/ContactNumeric.lean	177
+Lemma 9	21	bl:bin	Rate bounds for a single fiber	RM.History.Margin.binomial	RM/Margin.lean	124
+Proposition 3	24	bl:historycut	Rank and shortening after safe deletions	RM.History.Plan.Secure.rank	RM/Cut.lean	130
+Proposition 3	24	bl:historycut	Rank and shortening after safe deletions	RM.History.Plan.Secure.shortening	RM/Cut.lean	135
+Proposition 3	24	bl:historycut	Rank and shortening after safe deletions	RM.History.Plan.fiberRank_eq	RM/FiberMinor.lean	94
+Proposition 3	24	bl:historycut	Rank and shortening after safe deletions	RM.History.Plan.supported	RM/Fiber.lean	112
+Proposition 4	26	bl:gainprop	Rank gain on one eligible fiber	RM.History.LocalData.rank_loss	RM/LocalBridge.lean	79
+Proposition 4	26	bl:gainprop	Rank gain on one eligible fiber	RM.History.LocalData.thinned	RM/LocalBridge.lean	55
+Proposition 4	26	bl:gainprop	Rank gain on one eligible fiber	RM.Overlap.gain	RM/Gain.lean	80
+Proposition 4	26	bl:gainprop	Rank gain on one eligible fiber	RM.Overlap.Margins.coefficient	RM/Gain.lean	30
+Lemma 10	27	bl:couple	Replacing dependent indicators	RM.Noise.Test.comparison	RM/Hybrid.lean	135
+Lemma 10	27	bl:couple	Replacing dependent indicators	RM.Noise.Flags.covariance_bound	RM/NoiseBound.lean	223
+Lemma 10	27	bl:couple	Replacing dependent indicators	RM.History.Plan.coupling	RM/Coupling.lean	140
+Lemma 11	29	bl:overlap	First and second moments of cell rates	RM.Overlap.second_moment	RM/Overlap.lean	443
+Lemma 11	29	bl:overlap	First and second moments of cell rates	RM.Overlap.first_moment	RM/Overlap.lean	422
+Equation 1	1	eval	Multilinear evaluation	RM.eval	RM/Code.lean	41
+Equation 1	1	eval	Multilinear evaluation	RM.Specification.evaluation	RM/Specification.lean	33
+Equation 2	2	defect	Nullity and message ambiguity	RM.rank_nullity	RM/Code.lean	89
+Equation 2	2	defect	Nullity and message ambiguity	RM.bad_iff_collision	RM/Recovery.lean	19
+Equation 3	3	rec:mzero	Explicit length threshold	RM.Explicit.cutoff	RM/Explicit.lean	21
+Equation 3	3	rec:mzero	Explicit length threshold	RM.Explicit.main_theorem	RM/Explicit.lean	329
+Equation 4	4	input	Critical mean for every order	RM.square_all	RM/Unconditional.lean	13
+Equation 4	4	input	Critical mean for every order	RM.Square	RM/Initial.lean	66
+Equation 5	8	co:rank	Rank and shortening identities	RM.Coarse.Piece.dual_rank	RM/MinorSpace.lean	101
+Equation 5	8	co:rank	Rank and shortening identities	RM.Coarse.Piece.short_k	RM/MinorSpace.lean	110
+Equation 6	9	co:cuts	Deterministic cut constraints	RM.Coarse.Piece.Bound	RM/MinorSpace.lean	145
+Equation 6	9	co:cuts	Deterministic cut constraints	RM.Coarse.Piece.CutFree	RM/MinorSpace.lean	148
+Equation 7	9	co:excess	Duality and excess rank	RM.Coarse.Piece.J_dual	RM/MinorSpace.lean	126
+Equation 7	9	co:excess	Duality and excess rank	RM.mean_redundancy	RM/SignedBridge.lean	48
+Equation 8	9	co:derivative	Density derivative and its finite-difference version	RM.History.Plan.red_deriv	RM/ContactDeriv.lean	242
+Equation 8	9	co:derivative	Density derivative and its finite-difference version	RM.Support.finite_difference	RM/Support.lean	83
+Equation 9	9	co:support	Residual support and absence probability	RM.support_difference	RM/Support.lean	148
+Equation 9	9	co:support	Residual support and absence probability	RM.support_bound	RM/Support.lean	153
+Equation 10	10	co:product	Fiber expansion	RM.FiberProduct.expand	RM/FiberProduct.lean	180
+Equation 10	10	co:product	Fiber expansion	RM.FiberProduct.assemble	RM/FiberProduct.lean	198
+Equation 10	10	co:product	Fiber expansion	RM.Coarse.Piece.code	RM/MinorMarks.lean	11
+Equation 11	10	co:first	Center estimate	RM.Coarse.Piece.center_bound	RM/MinorDiscard.lean	91
+Equation 12	10	co:second	Shifted estimate	RM.Coarse.Piece.shifted	RM/MinorDiscard.lean	129
+Equation 13	11	co:mixture	Binomial mixture for the rate	RM.Coarse.Piece.mixture	RM/MinorMixture.lean	80
+Equation 14	11	co:mark1	Counting marks on a minor	RM.Coarse.Piece.expected_mark	RM/MinorMarks.lean	190
+Equation 15	11	co:mark2	Mark bound used on the full cube	RM.Pivotal.mark_vs_active	RM/MarkBound.lean	188
+Equation 16	12	co:quantile	Differential threshold inequality	RM.Iso.differential	RM/Iso.lean	230
+Equation 17	12	co:functional	Tensorization on the biased cube	RM.Iso.tensor	RM/Iso.lean	114
+Equation 18	13	co:discard	Tail bound for one mark	RM.Iso.discard	RM/Discard.lean	81
+Equation 19	14	co:tails	Exponential moment and binomial tail	RM.Feasible.mgf	RM/Feasible.lean	30
+Equation 19	14	co:tails	Exponential moment and binomial tail	RM.Feasible.tail	RM/Feasible.lean	48
+Equation 20	14	co:ratio	Ratios of binomial masses	RM.Transitive.ratio_iter	RM/TransitiveShift.lean	45
+Equation 20	14	co:ratio	Ratios of binomial masses	RM.Transitive.ratio_bounds	RM/TransitiveShift.lean	19
+Equation 21	14	co:window	Logarithmic window for the order shift	RM.History.Contact.log_window	RM/Window.lean	13
+Equation 21	14	co:window	Logarithmic window for the order shift	RM.History.Contact.depth_width	RM/Window.lean	35
+Equation 22	14	co:pair	Paired tail bound	RM.History.Contact.window_pair	RM/Window.lean	72
+Equation 23	14	co:raise	Raised order bound	RM.History.Contact.window_raise	RM/Window.lean	83
+Equation 24	14	co:atom	Pointwise comparison of masses	RM.Window.Tilt.atom	RM/WindowTilt.lean	64
+Equation 25	14	co:retention	Summed retention estimate	RM.Window.Tilt.retention	RM/WindowRate.lean	55
+Equation 26	15	co:choose	Choosing an orientation	RM.Coarse.Piece.either_way	RM/MinorDiscard.lean	43
+Equation 27	15	co:checks	Available checks on a minor	RM.Coarse.Piece.checks_eq	RM/MinorMixture.lean	97
+Equation 27	15	co:checks	Available checks on a minor	RM.Coarse.Piece.control	RM/MinorMixture.lean	112
+Equation 28	15	co:budget	Schedule for the two inductions	RM.History.Contact.window_schedule	RM/WindowSchedule.lean	128
+Equation 29	16	co:projection	Comparison after shortening	RM.Coarse.Piece.short_mean	RM/MinorShort.lean	97
+Equation 29	16	co:projection	Comparison after shortening	RM.Coarse.Piece.projection_mask	RM/MinorShort.lean	58
+Equation 30	16	co:three	Three terminal tests	RM.History.Plan.last_three	RM/FinalPiece.lean	134
+Equation 31	17	co:floor	Expected rank on a full cube	RM.Transitive.floor_int	RM/Transitive.lean	94
+Equation 32	17	co:full	Shift conditions for the full cube	RM.Transitive.Window	RM/TransitiveShift.lean	168
+Equation 32	17	co:full	Shift conditions for the full cube	RM.Transitive.window	RM/TransitiveShift.lean	176
+Equation 33	17	co:fullmean	Critical mean on the full cube	RM.Transitive.Window.mean_at	RM/TransitiveMean.lean	89
+Equation 34	19	bl:scales	Parameters and deletion horizon	RM.History.horizon	RM/SignedBridge.lean	161
+Equation 34	19	bl:scales	Parameters and deletion horizon	RM.History.Contact.A	RM/ContactHorizon.lean	10
+Equation 35	19	bl:basics	Width and scale bounds	RM.width_le	RM/SignedBridge.lean	120
+Equation 35	19	bl:basics	Width and scale bounds	RM.History.Contact.δ_bounds	RM/ContactHorizon.lean	20
+Equation 36	19	bl:uncapped	Bounds on the deletion exponent	RM.History.Contact.A_large	RM/ContactHorizon.lean	38
+Equation 36	19	bl:uncapped	Bounds on the deletion exponent	RM.History.Contact.A_le	RM/ContactHorizon.lean	44
+Equation 36	19	bl:uncapped	Bounds on the deletion exponent	RM.History.Contact.A_sq_central	RM/Small.lean	36
+Equation 37	19	bl:slack	Slack for small label sets	RM.History.Contact.initial_slack	RM/ContactDrift.lean	39
+Equation 37	19	bl:slack	Slack for small label sets	RM.History.Contact.small_power	RM/ContactDrift.lean	43
+Equation 38	20	bl:drift	Rate drift	RM.History.Plan.drift	RM/ContactDrift.lean	122
+Equation 39	20	bl:safe	Safety condition	RM.History.Guard.Safe	RM/Guard.lean	30
+Equation 40	20	bl:small	Dimension on a small label set	RM.Small.dimension_bound	RM/SmallPower.lean	67
+Equation 41	21	bl:lower	Label cutoff and retained rate	RM.History.Contact.cutoff_tail	RM/ContactNumeric.lean	19
+Equation 41	21	bl:lower	Label cutoff and retained rate	RM.History.Contact.free_rate	RM/ContactNumeric.lean	177
+Equation 42	21	bl:margin	Two rate margins	RM.History.Margin.binomial	RM/Margin.lean	124
+Equation 43	22	bl:atoms	Lower bound on a shifted binomial mass	RM.History.Contact.atom_shift_lower	RM/ContactBinomial.lean	110
+Equation 44	22	bl:tailshift	Lower bound on a shifted tail	RM.History.Contact.shift_lower	RM/ContactBinomial.lean	124
+Equation 45	22	bl:hazard	Hazard bound	RM.History.Margin.Window.hazard	RM/MarginHazard.lean	116
+Equation 46	23	bl:drop	Drop in the binomial tail	RM.History.Margin.Window.drop_e	RM/MarginShift.lean	41
+Equation 47	23	bl:length	Two-step change of length	RM.History.Margin.cdf_change	RM/MarginAtoms.lean	48
+Equation 47	23	bl:length	Two-step change of length	RM.History.Margin.Window.shorten_upper	RM/MarginLength.lean	107
+Equation 48	24	bl:cut	Rank and supported dimension	RM.History.Plan.Secure.rank	RM/Cut.lean	130
+Equation 48	24	bl:cut	Rank and supported dimension	RM.History.Plan.Secure.shortening	RM/Cut.lean	135
+Equation 49	24	bl:slab	Single-fiber rank and rate	RM.History.Plan.fiberRank_eq	RM/FiberMinor.lean	94
+Equation 49	24	bl:slab	Single-fiber rank and rate	RM.History.Plan.supported	RM/Fiber.lean	112
+Equation 50	24	bl:pair	Paired rank surplus	RM.Cut.pair_surplus	RM/CutPair.lean	90
+Equation 51	25	bl:tau	Tolerance for eligible labels	RM.History.τ	RM/SignedBridge.lean	157
+Equation 51	25	bl:tau	Tolerance for eligible labels	RM.History.Contact.tau_eq	RM/ContactInterval.lean	37
+Equation 52	25	bl:taylor	Slack for the quadratic error	RM.History.error_scale	RM/Frame.lean	63
+Equation 52	25	bl:taylor	Slack for the quadratic error	RM.History.tau_scale	RM/Frame.lean	38
+Equation 53	25	bl:edit	Slack for indicator replacement	RM.History.error_budget	RM/Coupling.lean	44
+Equation 54	26	bl:derivative	Dependency support and site probabilities	RM.History.Plan.derivative_sum	RM/ContactEligible.lean	78
+Equation 54	26	bl:derivative	Dependency support and site probabilities	RM.History.Plan.site_sum	RM/ContactEligible.lean	64
+Equation 54	26	bl:derivative	Dependency support and site probabilities	RM.History.Plan.dependency_identity	RM/Dependency.lean	191
+Equation 55	26	bl:contact	Contact conditions	RM.History.Plan.tangency	RM/ContactMax.lean	148
+Equation 55	26	bl:contact	Contact conditions	RM.History.Plan.Tangency.near	RM/ContactDrift.lean	170
+Equation 56	26	bl:gain	Gain in rank at a contact	RM.History.LocalData.thinned	RM/LocalBridge.lean	55
+Equation 56	26	bl:gain	Gain in rank at a contact	RM.History.LocalData.rank_loss	RM/LocalBridge.lean	79
+Equation 57	26	bl:triangular	Triangular lower bound averaged over shears	RM.History.Plan.shearMean_le	RM/FiberAverage.lean	20
+Equation 58	26	bl:mixed	First and mixed differences	RM.History.Plan.shearMean_change	RM/FiberAverage.lean	46
+Equation 58	26	bl:mixed	First and mixed differences	RM.History.Plan.shearMean_mixed	RM/FiberAverage.lean	56
+Equation 59	27	bl:classes	Total size of dependency classes	RM.History.Plan.total_eq	RM/Classes.lean	126
+Equation 59	27	bl:classes	Total size of dependency classes	RM.History.Plan.total_bound	RM/Coupling.lean	67
+Equation 60	28	bl:cov	Covariance comparison	RM.Noise.covariance	RM/NoiseCov.lean	104
+Equation 60	28	bl:cov	Covariance comparison	RM.Noise.Flags.covariance_bound	RM/NoiseBound.lean	223
+Equation 61	28	bl:bessel	Bessel bound	RM.Noise.bessel	RM/Noise.lean	109
+Equation 62	29	bl:moments	Overlap moments	RM.Overlap.first_moment	RM/Overlap.lean	422
+Equation 62	29	bl:moments	Overlap moments	RM.Overlap.second_moment	RM/Overlap.lean	443
+Equation 63	30	bl:cell	Full-cube bound before thinning	RM.Transitive.floor_int	RM/Transitive.lean	94
+Equation 63	30	bl:cell	Full-cube bound before thinning	RM.History.LocalData.thinned	RM/LocalBridge.lean	55
+Equation 64	31	si:critical	Critical mean for central rates	RM.critical_iid	RM/SignedBridge.lean	342
+Equation 64	31	si:critical	Critical mean for central rates	RM.central_fibers	RM/Unconditional.lean	8
+Equation 65	31	si:width	Width change	RM.History.Plan.width_change	RM/SignedBridge.lean	296
+Equation 66	31	si:sum	Cumulative loss of dimension	RM.History.Plan.loss_sum	RM/ContactGrowth.lean	125
+Equation 67	32	si:interval	Upper and lower width bounds	RM.History.Plan.width_accumulated	RM/ContactInterval.lean	121
+Equation 67	32	si:interval	Upper and lower width bounds	RM.History.Plan.width_upper	RM/ContactDrift.lean	149
+Equation 68	32	si:terminal	Terminal width	RM.History.Plan.width_terminal	RM/ContactTerminal.lean	59
+Equation 69	32	si:slope	Tangency and curvature	RM.History.Plan.gap_deriv	RM/ContactMax.lean	81
+Equation 69	32	si:slope	Tangency and curvature	RM.History.Plan.gap_curvature	RM/ContactMax.lean	90
+Equation 70	32	si:logratio	Log odds at a contact	RM.History.Plan.Tangency.near	RM/ContactDrift.lean	170
+Equation 71	33	si:increments	Rate and width increments	RM.History.Plan.rate_change	RM/SignedBridge.lean	283
+Equation 71	33	si:increments	Rate and width increments	RM.History.Plan.width_change	RM/SignedBridge.lean	296
+Equation 72	33	si:actual	Change in actual redundancy	RM.Signed.Step.loss	RM/Signed.lean	226
+Equation 72	33	si:actual	Change in actual redundancy	RM.History.Plan.projection	RM/LocalBridge.lean	13
+Equation 73	33	si:smooth	Change in the smooth comparison	RM.Signed.Step.majorant	RM/Signed.lean	235
+Equation 73	33	si:smooth	Change in the smooth comparison	RM.Signed.Step.improves	RM/Signed.lean	247
+Equation 74	35	rec:square	Critical input to block recovery	RM.square_all	RM/Unconditional.lean	13
+Equation 74	35	rec:square	Critical input to block recovery	RM.Explicit.recovery_from_mean	RM/Explicit.lean	268
+Equation 75	35	rec:duality	Duality of the two critical means	RM.critical_duality	RM/DualMean.lean	90
+Equation 76	35	rec:slack	Feasibility and the exponent budget	RM.Explicit.power_bound	RM/Explicit.lean	322
+Equation 76	35	rec:slack	Feasibility and the exponent budget	RM.Feasible.distance	RM/Feasible.lean	80
+Equation 77	35	rec:rho	Dual rate after raising the order	RM.Feasible.raised	RM/Feasible.lean	193
+Equation 78	36	rec:marks	Single mark at the first density	RM.Pivotal.mark_vs_active	RM/MarkBound.lean	188
+Equation 78	36	rec:marks	Single mark at the first density	RM.support_difference	RM/Support.lean	148
+Equation 78	36	rec:marks	Single mark at the first density	RM.Explicit.recovery_from_mean	RM/Explicit.lean	268
+Equation 79	36	rec:first	Amplification for each mark	RM.mark_to_block	RM/Recovery.lean	53
+Equation 80	36	rec:second	Amplification for the block event	RM.block_tail	RM/Recovery.lean	66
+Equation 81	37	app:tails	Binomial tail bound	RM.Feasible.tail	RM/Feasible.lean	48
+Equation 82	37	app:count	Variance and fixed-size transfer	RM.variance	RM/Sampling.lean	148
+Equation 82	37	app:count	Variance and fixed-size transfer	RM.transfer_event	RM/Transfer.lean	33
+Equation 82	37	app:count	Variance and fixed-size transfer	RM.transfer_mean	RM/Transfer.lean	56

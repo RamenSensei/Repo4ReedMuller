@@ -1,0 +1,1047 @@
+\section{Shortening bounds after deleting fibers}\label{bl:history}
+
+Let $C=\mathrm{RM}(r,m)$ have length $N=2^m$ and rate $R$.
+Recall the central parameters from Lemma~\ref{co:comparison},
+\[
+ a=\min(R,1-R),\qquad \lambda=\log_2(1/a),\qquad W=\sqrt{m\lambda}.
+\]
+Through Section~\ref{si:comparison} we work in the central range
+\[
+ 0\le r<m,\qquad m\ge10^{24},\qquad a\ge N^{-1/8000000}.
+\]
+To prove \eqref{si:critical}, we shall delete whole fibers one at a
+time. Two conditions govern the choice of a fiber. First, every surviving
+set $U$ must still have rank at least $R_H|U|$, where $H$ is the
+current code. This makes the deterministic defect $B_H(R_H)$ zero.
+Second, the deletion must preserve a strict inequality for the expected
+redundancy, which we specify in Section~\ref{si:comparison}.
+
+We treat the first condition here. The original code satisfies the
+rank bound because its translations act transitively on the coordinates.
+After deletions, free translations still act within each fiber, but the
+symmetry between labels may be lost. We will show that a simple test on
+the deleted labels suffices. After $h$ deletions, at most $h$ labels
+need to be excluded from the next choice.
+
+\subsection{Parameters and histories}\label{bl:params}
+
+Split the $m$ variables into $b$ label variables and $d$ free variables.
+Write $M$ for the number of labels and $f$ for the size of one fiber.
+Later we split each fiber into $2^u$ cells. Fix
+\begin{equation}\label{bl:scales}
+\begin{aligned}
+ b&=2\lfloor(28\mu m+5\lambda)/2\rfloor,&
+ d&=m-b,&\delta&=b/m,\\
+ M&=2^b,& f&=2^d,&u&=7b,\\
+ A&=0.039W,& \theta&=2^{-A},& h_*&=\lfloor M\theta\rfloor,\\
+ j_0&=\lfloor b/2+0.08A\rfloor,& u_0&=2^{-0.85A},& \kappa&=2^{-16}a,\\
+ S_0&=0.92b-3\lambda,&w_0&=2^{-S_0},& U_0&=u_0M.
+\end{aligned}
+\end{equation}
+The quantities in \eqref{bl:scales} play three roles.
+The fraction $\theta$ sets the number $h_*$ of deletions, and $w_0$
+is the initial width of the smooth comparison.
+The pair $(j_0,U_0)$ controls polynomials supported on small sets of
+labels. Finally, $u$ and $\kappa$ determine the subdivision of a fiber
+and the gain in rank required in Section~\ref{bl:recovery}.
+
+The following inequalities record the numerical slack.
+\begin{equation}\label{bl:basics}
+\begin{gathered}
+ 1\le\lambda\le m/8000000,\qquad
+ 27\mu\le\delta\le28.625\mu,\qquad d-u\ge0.99m,\\
+ S_0\ge25.76\mu m+1.6\lambda-2,\qquad
+ 1\le M\theta/2\le h_*\le M\theta\le M/2 .
+\end{gathered}
+\end{equation}
+Rounding $b$ down to an even integer gives
+$28\mu m+5\lambda-2<b\le28\mu m+5\lambda$. Substitute these bounds
+in $\delta=b/m$, $d-u=m-8b$ and $S_0=0.92b-3\lambda$.
+Also $W/m=\lambda/W\le1/\sqrt{8000000}<1/2700$. In particular
+\begin{equation}\label{bl:uncapped}
+ 10^{10}\le A\le0.8b,\qquad \lambda\le A/100,\qquad A^2/b\ge53\lambda .
+\end{equation}
+For these inequalities, use $W\ge\sqrt m$,
+$A/b\le0.039/(2700\cdot27\mu)$ and
+$A^2/b=(0.039^2/\delta)\lambda$. The last coefficient is at least
+$0.039^2/(28.625\mu)>53$. Thus $A=\min(0.039W,0.8b)$ in this range.
+Since $M\theta=2^{b-A}\ge 2^{0.2b}\ge2$, taking the floor loses at
+most half, as claimed in \eqref{bl:basics}.
+
+For later use put $\mathfrak{s}=\sqrt m/10000$. We have
+\begin{equation}\label{bl:slack}
+ 2^{256}m\le 2^{\mathfrak{s}},\qquad
+ \max(w_0,\theta)\le a2^{-\mathfrak{s}},\qquad
+ h_*\le \frac{a}{10^6m}U_0 .
+\end{equation}
+For the first bound, $m\le(\sqrt m/200000)^4\le
+\exp(4\sqrt m/200000)\le 2^{\mathfrak{s}/2}$ and $\mathfrak{s}/2\ge256$.
+For the second, both $S_0-\lambda$ and $A-\lambda$ exceed $\mathfrak{s}$.
+For the last, divide $h_*\le M\theta$ by $U_0$ to obtain
+$h_*/U_0\le 2^{-0.15A}\le a2^{-\mathfrak{s}}$, since
+$0.15A-\lambda\ge0.14A\ge\mathfrak{s}$. Use $2^{\mathfrak{s}}\ge10^6m$.
+Thus even at the last step the number of deleted labels is small
+compared with the cutoff $U_0$.
+
+A deletion either punctures a fiber or first restricts the code to
+words vanishing on that fiber and then punctures it. The latter operation
+is shortening. On disjoint fibers, imposing a zero condition on one
+fiber is unaffected by forgetting another. Thus the operations commute.
+Duality interchanges them by Section~\ref{co:free}. We can therefore
+describe a history in either orientation, starting with $C$ or
+$C^\perp$. Write $C_0=\mathrm{RM}(r_0,m)$ for the chosen starting
+code and $R_0$ for its rate. The two pairs $(r_0,R_0)$ are $(r,R)$
+and $(m-1-r,1-R)$.
+
+After $h\le h_*$ deletions let $Y,P,S$ be the surviving, punctured
+and shortened label sets in this orientation. Write $\mathcal D=P\cup S$.
+The current code $H$ has length $n=(M-h)f$. Removing $hf$ coordinates
+costs between zero and $hf$ dimensions. Consequently,
+both $R_0N-\dim H$ and $R_0hf$ lie in $[0,hf]$. Subtract them
+and divide by $n$ to obtain
+\begin{equation}\label{bl:drift}
+ |R_H-R_0|\le h/(M-h)\le 2\theta .
+\end{equation}
+By \eqref{co:product}, a word of $H$ has the form
+$\sum_{I\subseteq[d]}x_Iv_I(y)$, with independent choices of coefficients
+\[
+ v_I\in V_{r_0-|I|},\qquad V_j=\{g|_Y\mid g\in\mathrm{RM}(j,b),\ g|_S=0\}.
+\]
+
+\subsection{A deterministic rule for preserving small-set bounds}
+
+For a set $\mathcal L$ of labels let
+$K_j(\mathcal L)=\dim\mathrm{RM}(j,b)[\mathcal L]$. When the ambient dimension varies
+we write $K_{j,b}(\mathcal L)$. Put $\omega=a/5000$.
+Call the history \emph{safe} if
+\begin{equation}\label{bl:safe}
+ K_{j_0}(\mathcal D\cup Z)\le \omega|Z|
+ \qquad\text{for all label sets }Z\text{ with }|Z|\le U_0 .
+\end{equation}
+The choice $Z=\varnothing$ forbids any nonzero word of degree
+at most $j_0$ supported entirely on deleted labels. A larger $Z$
+allows a small number of independent words, proportional to the
+number of extra labels. The test only uses the union $\mathcal D$, so it is
+independent of orientation. Removing labels from $\mathcal D$ cannot increase
+the dimension on the left. Hence every prefix of a safe history is safe.
+
+Our first step is to bound the dimension of a subcode with prescribed
+support before any deletions. We allow sets up to four times as large
+as $U_0$ because the next lemma on choosing a deletion will take unions
+of several such sets.
+
+\begin{lemma}\label{bl:dim}
+For every label set $\mathcal L$ of size at most $4U_0$,
+\begin{equation}\label{bl:small}
+ K_{j_0}(\mathcal L)\le |\mathcal L|\exp(-0.23A^2/b)\le (\omega/4)|\mathcal L| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $s\ge0$ set $\nu=\log_2(1+e^s)\ge1$. We first show
+\[
+ K_{j,b}(\mathcal L)\le e^{s(j-b)}|\mathcal L|^\nu .
+\]
+The result holds for the zero code and for $b=0$.
+For $b>0$ let $T$ and $U$ be the intersection and union of the two
+sections of $\mathcal L$ in the last variable. A polynomial $g+y_b h$ has
+halves $g$ and $g+h$. Map the word to their difference $h$.
+The image consists of words of degree at most $j-1$ supported in $U$.
+In the kernel the two halves agree, so the common half has degree at
+most $j$ and support in $T$. Rank--nullity gives
+\[
+ K_{j,b}(\mathcal L)\le K_{j-1,b-1}(U)+K_{j,b-1}(T).
+\]
+Put $x=|T|$ and $y=|U|$. Induction bounds the right side by
+$e^{s(j-b)}(y^\nu+e^s x^\nu)$. To combine the two powers, observe that
+$(x+y)^\nu-y^\nu$ is nondecreasing in $y$ for fixed $x\ge0$.
+Its minimum over $y\ge x$ is therefore $(2^\nu-1)x^\nu=e^s x^\nu$.
+This proves the claim since $x+y=|\mathcal L|$.
+
+Assume $|\mathcal L|>0$ and take $s=1.36A/b$.
+We have
+\[
+ s/2\le(\nu-1)\ln2=s/2+\ln\cosh(s/2)\le s/2+s^2/8 .
+\]
+The upper bound follows from $\cosh v\le\exp(v^2/2)$.
+The support restriction gives $\log_2|\mathcal L|\le b-0.85A+2$.
+In the logarithm of the bound on $K_{j_0}(\mathcal L)/|\mathcal L|$,
+the terms $-bs/2$ and $bs/2$ cancel. More explicitly,
+\[
+\begin{aligned}
+ s(j_0-b)+(\nu-1)\ln |\mathcal L|
+ &\le s(-b/2+0.08A)+b(s/2+s^2/8)-(0.85A-2)s/2\\
+ &=(-0.238+1.36/A)A^2/b\le-0.23 A^2/b .
+\end{aligned}
+\]
+Use \eqref{bl:uncapped} and $\lambda\ge1$ to get
+$\exp(-0.23\cdot53\lambda)\le 2^{-\lambda}/20000$.
+\end{proof}
+
+\begin{lemma}\label{bl:regular}
+The empty history is safe. At a safe history with $h\le h_*$,
+there is a set of at most $h$ labels outside which any next deletion
+preserves safety.
+\end{lemma}
+
+\begin{proof}
+The first claim follows from Lemma~\ref{bl:dim}. For the second,
+keep the subscript $j_0$ fixed. To find a single set covering all inadmissible
+choices, look for sets whose supported dimension reaches half the
+threshold for a violation. Choose a set $\mathcal L$ of largest size subject to
+\[
+ |\mathcal L|\le 3U_0,\qquad K_{j_0}(\mathcal D\cup \mathcal L)\ge(\omega/2)|\mathcal L|.
+\]
+The empty set qualifies. Since $|\mathcal D|=h\le U_0$, \eqref{bl:small}
+gives
+\[
+ (\omega/2)|\mathcal L|\le K_{j_0}(\mathcal D\cup \mathcal L)\le(\omega/4)(h+|\mathcal L|).
+\]
+Thus $|\mathcal L|\le h$. It remains to show that every surviving label
+outside $\mathcal L$ is admissible.
+
+Suppose deleting a label $z\notin \mathcal L$ spoils safety. Some set $Z$
+with $|Z|\le U_0$ then satisfies
+$K_{j_0}(\mathcal D\cup\{z\}\cup Z)>\omega|Z|$. The dimension of a supported subcode
+is supermodular. Indeed, the sum of two such subcodes is supported
+on the union and their intersection is supported on the intersection.
+Apply this fact to $\mathcal D\cup \mathcal L$ and $\mathcal D\cup\{z\}\cup Z$.
+Their intersection is $\mathcal D\cup(\mathcal L\cap Z)$, since $z\notin \mathcal L$.
+With $\mathcal L'=\mathcal L\cup Z\cup\{z\}$, supermodularity and \eqref{bl:safe} give
+\[
+\begin{aligned}
+ K_{j_0}(\mathcal D\cup \mathcal L')-K_{j_0}(\mathcal D\cup \mathcal L)
+ &\ge K_{j_0}(\mathcal D\cup\{z\}\cup Z)-K_{j_0}(\mathcal D\cup(\mathcal L\cap Z))\\
+ &>\omega|Z|-\omega|\mathcal L\cap Z|=\omega|Z\setminus \mathcal L|.
+\end{aligned}
+\]
+If $Z\setminus \mathcal L$ is empty, the increase is at least one by integrality.
+Otherwise $2|Z\setminus \mathcal L|\ge |Z\setminus \mathcal L|+1$.
+In both cases the increase is at least $(\omega/2)(|\mathcal L'|-|\mathcal L|)$.
+Also $|\mathcal L'|\le2U_0+1\le3U_0$. Hence $\mathcal L'$ qualifies for the same
+test and contains $\mathcal L$ strictly, a contradiction.
+\end{proof}
+
+\subsection{Binomial estimates for individual fibers}\label{bl:binsec}
+
+A word supported on one fiber must isolate its label. Each degree
+spent on the label leaves one less degree for the free variables.
+If isolation costs $t$ degrees, the resulting rate on that fiber
+will be $P_d(r_0-t)$, as we prove in \eqref{bl:slab}. We need
+two estimates of different kinds. A lower bound on rates for a
+suitable choice of label degree will control the cumulative change
+of width in Section~\ref{si:comparison}. An upper bound for
+$t>j_0$ will provide the strict gain in Section~\ref{bl:recovery}.
+
+For $n\ge1$ let $Z_n\sim\operatorname{Bin}(n,1/2)$,
+$P_n(j)=\Pr(Z_n\le j)$ and $\pi_n(j)=\Pr(Z_n=j)$.
+For $x\in[1,b]$ define
+\[
+ j(x)=\left\lceil b/2+\sqrt{b(x+3)}\right\rceil,\qquad
+ L_*(x)=2^{-224-1.5\lambda-220\delta x}.
+\]
+Write $\sigma=(d-u)/(d+u)$. Then
+$0\le1-\sigma=14\delta/(1+6\delta)\le0.000406$.
+
+\begin{lemma}\label{bl:bin}
+In either orientation,
+\begin{equation}\label{bl:lower}
+ 1-P_b(j(x))\le 2^{-x}/8,\qquad P_d(r_0-j(x))\ge L_*(x).
+\end{equation}
+For every integer $t>j_0$, the number $L=P_d(r_0-t)$ satisfies
+\begin{equation}\label{bl:margin}
+ L^\sigma\le R_0[1-(1-L)/4000],\qquad R_0-L\ge 11a/50000 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first pair of bounds follows by moving an interval of known
+probability into a binomial tail. The second pair requires a relative
+comparison. There we first change the cutoff at fixed length $m$,
+then compare lengths $d$ and $m$ at fixed displacement from their
+respective means.
+
+\emph{Shifting atoms.}
+We use the fair binomial bound
+$\Pr(Z_n-n/2\ge v)\le \exp(-2v^2/n)$ for $v\ge0$,
+and its reflection. It follows by applying Markov's inequality to
+$\exp(s(2Z_n-n))$. Independence gives the expectation
+$(\cosh s)^n\le\exp(ns^2/2)$, so the tail probability is at most
+$\exp(ns^2/2-2sv)$. Set $s=2v/n$.
+This gives the first bound of \eqref{bl:lower} since
+$\exp(-2(x+3))\le2^{-x}/8$. Since $P_m(r_0)\ge a=2^{-\lambda}$ and
+$\ln2<0.7$, it also gives $r_0\ge m/2-\sqrt{0.35m\lambda}$.
+
+For integers $0\le i\le n/2$ and $0\le k\le n/40$, the ratio
+$\pi_n(i+k+1)/\pi_n(i+k)$ is at least
+$\exp[-(17/4)(k+1)/n]$. Indeed, its reciprocal is
+$(i+k+1)/(n-i-k)$, at most
+$1+(2k+1)/(19n/40)\le \exp((17/4)(k+1)/n)$.
+Multiplying for $k=0,\ldots,v-1$ gives
+\begin{equation}\label{bl:atoms}
+ \pi_n(i+v)\ge \pi_n(i)\exp[-17v(v+1)/(8n)]
+ \quad (0\le v\le n/40,\ v\text{ integral}).
+\end{equation}
+The interval $(n/2-\sqrt n,n/2]$ has probability at least
+$1/2-e^{-2}\ge1/4$ by symmetry and the tail bound.
+Shifting every index in this interval up by $v$ gives distinct
+indices above $z$ whenever $z\le n/2-\sqrt n+v$.
+Summing \eqref{bl:atoms} over the interval therefore gives
+\begin{equation}\label{bl:tailshift}
+ z\le n/2-\sqrt n+v
+ \quad\Longrightarrow\quad
+ \Pr(Z_n>z)\ge \tfrac14\exp[-17v(v+1)/(8n)] .
+\end{equation}
+
+Take $n=d$ and $v=\lceil \sqrt{0.35m\lambda}
++\sqrt{b(x+3)}+\sqrt d+1\rceil$.
+The reflected cutoff $z=d-r_0+j(x)-1$ is at most
+$d/2+\sqrt{0.35m\lambda}+\sqrt{b(x+3)}$, so it satisfies the
+hypothesis of \eqref{bl:tailshift}.
+The rounded shift obeys
+\[
+ (v+1)^2\le 0.41m\lambda+64bx+64d,\qquad v\le d/40.
+\]
+For the first inequality use $(y+y')^2\le1.15y^2+8(y')^2$ with
+$y=\sqrt{0.35m\lambda}$, then
+$(\sqrt{b(x+3)}+\sqrt d+3)^2\le 8bx+8d$.
+For the second, substitute $\lambda/m\le1/8000000$ and
+$bx/m^2\le\delta^2$ in the first and use $d\ge0.999m$.
+To express the exponent in base two, the coefficients of
+$1,\lambda,\delta x$ in $17v(v+1)/(8d\ln2)$ are bounded by the
+respective entries of
+$\frac{17}{8(0.999)(0.69)}(64,0.41,64)$.
+Thus
+\[
+ \frac{17v(v+1)}{8d}\le(\ln2)(222+1.5\lambda+220\delta x).
+\]
+Since $\Pr(Z_d>z)=P_d(r_0-j(x))$, this proves \eqref{bl:lower}.
+
+\emph{Ratio of a point mass to its lower tail.}
+Let $r_{\min}\in\{r,m-1-r\}$ satisfy $P_m(r_{\min})=a$.
+By symmetry and the preceding tail bound,
+$m/2-0.7W\le r_{\min}\le m/2$. We will move the cutoff a short distance
+toward the right. To quantify how much the lower tail grows, we
+estimate the fraction of that tail contributed by its last atom.
+Put $j_{\rm gap}=\lfloor0.0031W\rfloor$ and $\nu_0=W/m$.
+We claim
+\begin{equation}\label{bl:hazard}
+ \pi_m(j)\ge0.3\nu_0 P_m(j)
+ \qquad(0\le j\le r_{\min}+j_{\rm gap}).
+\end{equation}
+For any $j\le m$, the backward ratios up to $j$ are at most
+$j/(m-j+1)$. In particular, if this is at most $1-h$ for $0<h\le1$,
+then $hP_m(j)\le\pi_m(j)$ by summing a geometric series.
+
+First suppose $\lambda\ge8$. If $r_{\min}>m/2-0.1W$, take
+$v=\lceil0.1W+\sqrt m+1\rceil$. Then $v+1\le0.46W$ and $v\le m/40$.
+Apply \eqref{bl:tailshift} at $z=m-r_{\min}-1$ and use
+$17(0.46)^2/8<0.46$. By reflection,
+\[
+ a=\Pr(Z_m>m-r_{\min}-1)\ge \exp(-0.46\lambda)/4>2^{-\lambda},
+\]
+a contradiction. The strict inequality uses
+$(\ln2-0.46)\lambda>\ln4$ for $\lambda\ge8$.
+Thus $j\le m/2-0.09W$. Now $j/(m-j+1)\le1-0.3\nu_0$
+since $\nu_0\le1/2700$.
+
+For $\lambda\le8$ put $v=\sqrt m$. Then $j\le m/2+0.011v$.
+We prove the stronger bound $P_m(j)\le1.12v\pi_m(j)$ in this range.
+For $j\le m/2-0.5v$ it holds with $0.52$ in place of $1.12$,
+by the geometric estimate, since
+\[
+ 1-\frac{j}{m-j+1}\ge\frac{v+1}{m/2+v/2+1}\ge\frac{1}{0.52v}.
+\]
+If $j+1\le m/2+0.011v$, the exact mass ratio gives
+\[
+ v\bigl(\pi_m(j)-\pi_m(j+1)\bigr)
+ =\frac{v(2j+1-m)}{m-j}\pi_m(j+1)\le0.05\pi_m(j+1).
+\]
+Hence $P_m(j)\le C\pi_m(j)$ with $0\le C\le2v$ implies
+\[
+ P_m(j+1)\le [C(1+0.05/v)+1]\pi_m(j+1)
+             \le(C+1.1)\pi_m(j+1).
+\]
+Starting at $\lfloor m/2-0.5v\rfloor$, at most
+$\lceil0.52v\rceil\le0.53v$ steps suffice. At every step the
+coefficient is bounded by $(0.52+1.1\cdot0.53)v<1.12v$. Since $0.3\nu_0\cdot1.12v\le0.336\sqrt8<1$,
+this proves \eqref{bl:hazard}.
+
+In particular, $j_{\rm gap}\ge0.00309W$ and $j_{\rm gap}\nu_0\ge0.00309\lambda$.
+By \eqref{bl:hazard}, $P_m(k-1)\le(1-0.3\nu_0)P_m(k)$
+for $1\le k\le r_{\min}+j_{\rm gap}$. Iterating gives
+\begin{equation}\label{bl:drop}
+ P_m(j)\le \exp(-0.000927\lambda)P_m(j+j_{\rm gap})
+ \qquad(0\le j\le r_{\min}).
+\end{equation}
+
+\emph{Changing the length.}
+Adding two independent fair bits shifts the mean by one.
+Conditioning on their sum writes $P_{n+2}(j+1)$ as
+$\tfrac14P_n(j+1)+\tfrac12P_n(j)+\tfrac14P_n(j-1)$, or equivalently
+\begin{equation}\label{bl:length}
+ P_{n+2}(j+1)=P_n(j)+\tfrac14(\pi_n(j+1)-\pi_n(j)).
+\end{equation}
+If $2j<n$, the right side is at least $P_n(j)$.
+We also need an upper bound when $n\ge0.999m$ and
+$j\ge n/2-0.7W$. For $k\ge n/2-W$,
+$\pi_n(k+1)\le(1+5\nu_0)\pi_n(k)$ by the mass ratio.
+Indeed $k\ge0.49m$ and $n-2k\le2W$.
+Take $\ell=\lfloor1/(5\nu_0)\rfloor\le W/5$.
+All the preceding $\ell$ ratios are covered. For $0\le i\le \ell$,
+\[
+ \pi_n(j-i)\ge(1+5\nu_0)^{-i}\pi_n(j)
+ \ge (1-5i\nu_0)\pi_n(j).
+\]
+Summing the arithmetic progression gives a factor
+$(\ell+1)(1-5\ell\nu_0/2)\ge(\ell+1)/2\ge1/(10\nu_0)$.
+Thus $\pi_n(j)\le10\nu_0 P_n(j)$. In \eqref{bl:length} we now have
+two factors of order $\nu_0$, one from the change in successive
+atoms and the other from the size of the atom relative to the tail.
+They give
+\[
+ P_{n+2}(j+1)\le P_n(j)+\tfrac14(5\nu_0)(10\nu_0)P_n(j)
+                \le\exp(13\nu_0^2)P_n(j).
+\]
+The centered displacement $j-n/2$ stays fixed at every step.
+The total logarithmic cost of $b/2$ steps is at most
+$13b\nu_0^2/2\le0.00019\lambda$.
+
+\emph{The two orientations.}
+Put $k=b/2$. The bounds on $r_{\min}$ and \eqref{bl:basics} give
+$k+j_{\rm gap}\le r_{\min}$. Since $t>j_0$ is an integer,
+$t>k+0.08A=k+0.00312W\ge k+j_{\rm gap}$.
+For $r_0=r_{\min}$ start at $j=r_{\min}-k-j_{\rm gap}$ in length $d$.
+Here $2j<d$. The lower bound from \eqref{bl:length}
+and \eqref{bl:drop} give
+\[
+ L\le P_d(j)\le P_m(r_{\min}-j_{\rm gap})\le a\exp(-0.000927\lambda).
+\]
+It follows that
+\[
+ L^\sigma/a\le
+ \exp\bigl(((1-\sigma)\ln2-0.000927\sigma)\lambda\bigr)
+ \le \exp(-0.0005)\le 1-1/4000 .
+\]
+This implies both bounds of \eqref{bl:margin} since $L\le L^\sigma$.
+
+For $r_0=m-1-r_{\min}$, put $j=r_{\min}-k+j_{\rm gap}$. Then $d/2-0.7W\le j<d$.
+Reflecting the upper tail turns the shift into a lower bound,
+\[
+ 1-L=P_d(d-1-r_0+t)=P_d(r_{\min}-b+t)\ge P_d(j).
+\]
+This time \eqref{bl:drop} and the upper bound from \eqref{bl:length}
+give
+\[
+ a\le \exp(-0.000927\lambda)P_m(r_{\min}+j_{\rm gap})
+ \le \exp(-0.000737\lambda)(1-L)\le(1-0.00073)(1-L).
+\]
+The tangent to $x^\sigma$ at $1$ lies above this concave function,
+so $1-L^\sigma\ge\sigma(1-L)$. Subtracting $a$ gives
+\[
+ R_0-L^\sigma\ge(\sigma-1+0.00073)(1-L)\ge0.000324(1-L).
+\]
+This is at least $R_0(1-L)/4000$ and also at least $11a/50000$,
+since $R_0\le1$ and $1-L\ge a$. This proves \eqref{bl:margin}.
+\end{proof}
+
+\subsection{The deterministic obstruction}
+
+\begin{proposition}\label{bl:historycut}
+In every safe history and either orientation,
+\begin{equation}\label{bl:cut}
+ k_H(U)\le R_H|U|,\qquad r_H(U)\ge R_H|U|
+ \quad\text{for all sets of surviving coordinates }U.
+\end{equation}
+For $z\in Y$ write $E_z=\{z\}\times\mathbb F_2^d$.
+Let $t_z$ be the least $j$ such that $V_j$ contains the unit vector at $z$.
+Then $j_0<t_z\le b$, and the code supported on that fiber satisfies
+\begin{equation}\label{bl:slab}
+ Q_z=H[E_z]=\mathrm{RM}(r_0-t_z,d),\qquad L_z=\dim Q_z/f=P_d(r_0-t_z).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The surplus $k_H(U)-R_H|U|$ is supermodular by the subspace argument
+in Lemma~\ref{bl:regular}. Hence the union of any two maximizers also
+maximizes it. Take the union of all maximizers. Free translations
+preserve $H$ by \eqref{co:product}, and they permute these maximizers,
+so they fix the union. Their orbits are exactly the surviving fibers.
+It therefore suffices to bound the surplus on sets of the form
+$U=Z\times\mathbb F_2^d$.
+
+First assume $0<|Z|\le |Y|/2$. For small $Z$ we use safety directly.
+For larger $Z$ we will show that the full cube has enough slack in its
+rank inequality to absorb the effect of every deletion.
+
+\emph{Small unions.}
+Suppose $|Z|\le U_0$. Consider a word of $H$ supported on $U$.
+In \eqref{co:product} all its coefficients vanish on $Y\setminus Z$,
+by uniqueness of the multilinear expansion on each fiber.
+Their lifts vanish on $S$ as well. If $r_0-|I|\le j_0$, the lift
+therefore belongs to $\mathrm{RM}(j_0,b)$ and is supported on
+$P\cup Z\subseteq \mathcal D\cup Z$. By safety this coefficient contributes at
+most $\omega|Z|$ dimensions after projection. Every other coefficient
+contributes at most $|Z|$. There are exactly
+$fP_d(r_0-j_0-1)$ monomials of the second kind, since they satisfy
+$|I|\le r_0-j_0-1$. Charging the first bound for all $f$ monomials
+and the second for these additional contributions gives
+\[
+ \frac{k_H(U)}{|U|}\le \omega+P_d(r_0-j_0-1)
+ \le R_0-a/50000\le R_H .
+\]
+The margin in \eqref{bl:margin} at $t=j_0+1$ is $11a/50000$.
+Subtracting $\omega=10a/50000$ leaves $a/50000$, which covers
+the rate drift $2\theta$ by \eqref{bl:slack}.
+
+\emph{Large unions.}
+We first prove a bound for the original code on any subset $U$
+of the full cube,
+\begin{equation}\label{bl:pair}
+ R_0|U|-k_{C_0}(U)\ge \frac{a|U|}{2m}(1-|U|/N).
+\end{equation}
+Let $U_0',U_1'$ be the two sections in the last variable.
+Pair the points $(x,0)$ and $(x,1)$ for each $x\in\mathbb F_2^{m-1}$.
+We first arrange that few pairs contain two points of $U$. For a
+uniform vector $v\in\mathbb F_2^{m-1}$, the map
+$(x,t)\mapsto(x+tv,t)$ translates only the second section.
+It is an invertible linear change of variables and preserves the code
+and its dual since substitution followed by multilinear reduction cannot
+increase degree. Every point of $U_0'$ then has a partner in the
+translated section with probability $|U_1'|/2^{m-1}$. The mean number
+of doubly occupied pairs is
+\[
+ \frac{|U_0'||U_1'|}{2^{m-1}}
+ \le\frac{(|U_0'|+|U_1'|)^2}{4\cdot 2^{m-1}}=\frac{|U|^2}{2N}.
+\]
+Fix a translation with $y$ at most this mean. The number of occupied
+pairs is $|U|-y$.
+
+A polynomial of $C_0^\perp$ has the form $g(x)+t h(x)$,
+with $g,h$ of degrees at most $m-1-r_0$ and $m-2-r_0$.
+Write $p_i=P_{m-1}(m-i-r_0)$ for $i=1,2$. Retain one evaluation
+per occupied pair and replace the second evaluation in each doubly
+occupied pair by the difference of the two evaluations. This column
+operation preserves rank. With rows grouped by $g$ and $h$, the
+generator on $U$ now has the block form
+\[
+ \begin{pmatrix}
+  \text{evaluations of }g & 0\\
+  * & \text{evaluations of }h
+ \end{pmatrix}.
+\]
+The two diagonal blocks have ranks at least $p_1(|U|-y)$ and
+$p_2 y$, respectively. To see this, translate a column basis of the
+corresponding RM code on $m-1$ bits uniformly. The intersection with
+a fixed set remains independent and has mean size equal to the rate
+times the set size. Choosing independent columns from each diagonal
+block gives an independent family in the displayed matrix.
+Since $(p_1+p_2)/2=1-R_0$ by conditioning on the last bit,
+\[
+ r_{C_0^\perp}(U)-(1-R_0)|U|
+ \ge(p_1-p_2)(|U|/2-y).
+\]
+Here $p_1-p_2=\pi_{m-1}(m-1-r_0)\ge a/m$.
+If $m-1-r_0\le(m-1)/2$, then $a\le p_1$ and the sum defining
+$p_1$ is at most $m$ times this atom. Otherwise use $a\le1-p_2$
+and sum the upper tail instead.
+By \eqref{co:rank} the left side is $R_0|U|-k_{C_0}(U)$.
+The bound $|U|/2-y\ge (|U|/2)(1-|U|/N)$ proves \eqref{bl:pair}.
+
+Return to the minor $H$ and suppose $|Z|\ge U_0$. Every word in
+$H[U]$ lifts to a word supported on $U\cup(P\times\mathbb F_2^d)$.
+Project the space of all such lifts onto the punctured sites. Its
+image has dimension at most $hf$ and its kernel has dimension at
+most $k_{C_0}(U)$. Projecting instead to $U$ gives $H[U]$.
+Consequently $k_H(U)\le k_{C_0}(U)+hf$. Divide by $|U|=|Z|f$
+and use \eqref{bl:pair} with $|U|\le N/2$ to obtain
+\[
+ \frac{k_H(U)}{|U|}\le R_0-\frac{a}{4m}+\frac{h}{|Z|}
+ \le R_0-\frac{a}{4m}+\frac{a}{10^6m}\le R_H
+\]
+by \eqref{bl:slack} and \eqref{bl:drift}.
+
+For $|Z|>|Y|/2$, take the complement among the surviving
+coordinates. Equation \eqref{co:rank} gives
+\[
+ k_H(U)-R_H|U|=k_{H^\perp}(U^c)-(1-R_H)|U^c|.
+\]
+Safety is unchanged in the dual orientation, so the preceding result
+applies to $U^c$. The empty union has zero surplus. This proves the
+first inequality of \eqref{bl:cut} for every $U$ by the maximizer
+argument. Applying it to $U^c$ gives the second by \eqref{co:rank}.
+
+Finally $V_b$ contains every unit vector. A lift of the unit vector
+at $z$ at order $j_0$ would give $K_{j_0}(\mathcal D\cup\{z\})\ge1$.
+This contradicts \eqref{bl:safe} since $\omega<1$.
+In a word supported on $E_z$ each coefficient in \eqref{co:product}
+must be zero or the unit vector at $z$. The spaces $V_j$ are nested,
+so the second choice is available exactly when $r_0-|I|\ge t_z$.
+Independence of these choices yields all free polynomials of degree at
+most $r_0-t_z$, which proves \eqref{bl:slab}. This description of $Q_z$ holds for every
+history. Safety is used to get $t_z>j_0$.
+\end{proof}
+
+\section{Rank on the support of observed dependencies}\label{bl:recovery}
+
+\subsection{The local inequality}\label{bl:local}
+
+We next ask how many redundant observations can be lost when we
+puncture the fiber $E_z$. Any observation that occurs in no linear
+relation contributes one to both the size and the rank of the sample.
+Removing it leaves the number of redundant observations unchanged.
+We may therefore concentrate on the set $T$ of observations that
+participate in at least one relation. On $T\cap E_z$ we will need
+a lower bound on the rank contributed by $Q_z$, the code supported
+on the fiber. Section~\ref{si:comparison} will convert this bound into
+an upper bound on the loss of redundancy.
+
+At deletion $1\le i\le h_*$ put
+\begin{equation}\label{bl:tau}
+ \Lambda_i=\log_2(M/i),\qquad \tau_i=2^{-3\lambda-400\delta \Lambda_i}.
+\end{equation}
+We have $A\le\Lambda_i\le b$ and $\tau_i^2\le a/100000$ since
+$\delta A\ge 27\mu\cdot0.039\sqrt m$. Put $B_{\rm cls}=2^{u/3}$. Two further
+bounds hold even for the first deletion,
+\begin{align}
+ M w_0\tau_i&\ge 100m^2,\label{bl:taylor}\\
+ aB_{\rm cls} w_0\tau_i&\ge 16M.\label{bl:edit}
+\end{align}
+The terms in $\lambda$ cancel in the logarithm,
+\[
+ \log_2(Mw_0\tau_i)=0.08b-400\delta\Lambda_i
+     \ge(0.08-400\delta)b\ge m/(2\cdot10^6).
+\]
+Use $2^{m/(2\cdot10^6)}\ge(m/10^7)^3\ge100m^2$.
+Also $aB_{\rm cls}\ge16M^2$ since $b/3\ge\lambda+4$.
+
+Fix a safe history before step $i$ and abbreviate $\tau=\tau_i$,
+$x=x_H$. For an independent observation set $O$ of density $p$, let
+$T$ be the union of supports of the dependency space $H^\perp[O]$.
+For any $j\in E_z$, denote by $\chi_z$ the probability that column $j$
+lies in the span of the observed columns other than $j$.
+By translation invariance this probability is constant on $E_z$.
+Membership in $T$ requires this span condition and observation of $j$.
+Together they suffice. They are independent, so $\Pr(j\in T)=p\chi_z$.
+By \eqref{co:derivative},
+\begin{equation}\label{bl:derivative}
+ s=x'(p)=\frac{1}{|Y|}\sum_{z\in Y}\chi_z,\qquad
+ \mathbb E|T|=pns.
+\end{equation}
+Each span probability is nondecreasing in $p$, so $x$ is convex.
+
+\begin{proposition}\label{bl:gainprop}
+Suppose
+\begin{equation}\label{bl:contact}
+ |p-R_0|\le a/2000000,\qquad 0<s\le1/2,\qquad 0\le x''(p)\le s/w_0 .
+\end{equation}
+For each $z$ with $\chi_z\le(1+\tau)s$,
+\begin{equation}\label{bl:gain}
+ \frac{\mathbb E r_{Q_z}(T\cap E_z)}{f}
+ \ge(1+\kappa)L_z\chi_z-s\tau,
+ \qquad p>(1+\kappa)L_z .
+\end{equation}
+\end{proposition}
+
+The factor $1+\kappa$ provides a strict improvement over the term
+$L_z\chi_z$, up to the additive error $s\tau$. We will control the
+sum of these errors over the deletions. The difficulty is that
+although each point of $E_z$ belongs to $T$ with probability $p\chi_z$,
+the membership indicators can be strongly dependent. For example,
+if there is just one nonzero relation among the observed columns,
+all the columns in its support disappear from $T$ as soon as one
+of them is removed.
+
+We proceed in three steps. We lower bound the rank by a sum of ranks
+on smaller cubes, averaged over partitions of the fiber. We then
+replace the membership indicators in this average by independent
+bits of the same mean. Averaging limits the cost of this replacement.
+Finally, we use Lemma~\ref{co:cell} at a higher density and thin
+the sample to recover the desired density.
+
+\subsection{An average over linear changes of variables}\label{bl:avg}
+
+Fix $z$ and put $J=E_z$. Write a point of its free cube as
+$(v,y)\in\mathbb F_2^u\times\mathbb F_2^{d-u}$. Choose a uniform binary
+$u\times(d-u)$ matrix $G$ and use the new coordinates $(v+Gy,y)$.
+Let $C_v$ be the cell whose first $u$ new coordinates are $v$.
+Identify each cell with its last $d-u$ coordinates. Put
+\[
+ H_v=\mathrm{RM}(r_0-t_z-|v|,d-u),\qquad
+ \mathcal R(U)=\mathbb E_G\sum_{v\in\mathbb F_2^u}r_{H_v}(U\cap C_v)
+ \quad(U\subseteq J),
+\]
+where $|v|$ denotes Hamming weight. Then
+\begin{equation}\label{bl:triangular}
+ \mathcal R(U)\le r_{Q_z}(U).
+\end{equation}
+To see this, order the cells by increasing weight of $v$, breaking ties
+arbitrarily. In the new coordinates multiply each polynomial of $H_v$
+by the monomial on the support of $v$ in the first $u$ variables.
+The resulting word belongs to $Q_z$ by \eqref{bl:slab}.
+This monomial equals one on $C_v$. It is one on another cell only
+if the index of that cell contains every one of $v$'s nonzero
+positions, hence has strictly larger weight. The lifted polynomial
+therefore vanishes on all earlier cells.
+Lift a basis of each image on $U\cap C_v$ in this way.
+A nontrivial relation on $U$ would fail on the first cell with a
+nonzero coefficient. Thus the sum of ranks is bounded by $r_{Q_z}(U)$
+for every $G$.
+
+For a function of sets write
+$\Delta_j g(U)=g(U\cup\{j\})-g(U\setminus\{j\})$.
+For distinct $j,k\in J$ we have
+\begin{equation}\label{bl:mixed}
+ 0\le\Delta_j\mathcal R\le1,\qquad
+ 0\le-\Delta_k\Delta_j\mathcal R\le q,\qquad q=2^{-u}.
+\end{equation}
+For fixed cells, each rank increases by zero or one on inserting a
+column. This increment is nonincreasing under further insertions.
+The mixed difference vanishes unless $j,k$ share a cell.
+If their last $d-u$ coordinates agree, they always lie in different cells.
+Otherwise each row of $G$ has a fair inner product with the nonzero
+difference of these last coordinates. The rows are independent, so
+$G$ maps the difference to a uniform vector in $\mathbb F_2^u$.
+Only one such vector makes the first $u$ new coordinates agree.
+Thus the collision probability is at most $q$. Averaging a mixed
+difference of magnitude at most one over this event gives
+\eqref{bl:mixed}.
+
+\subsection{Classes of dependent coordinates}
+
+Write $E$ for the current coordinate set. Let $F_j(O)=\mathbf1_{\{j\in T\}}$
+for $j\in E$. These functions are nondecreasing under inclusion.
+At a fixed mask $O$ put
+\[
+ C_{jk}=\mathbf1_{\{k\in O\}}\Delta_k F_j(O),\qquad
+ c_j=\sum_{k\in E}C_{jk},\qquad C_{\rm tot}=\sum_{j\in E}c_j .
+\]
+The entry $C_{jk}$ records whether removing observation $k$ makes
+$j$ disappear from $T$. To describe this matrix, extend each vector
+of $H^\perp[O]$ by zero outside $O$. On this space let $\varphi_j$
+denote evaluation at $j$. Then $j\in T$ precisely when $\varphi_j\ne0$.
+Removing an observed $k$ restricts the space to $\ker\varphi_k$.
+If $\varphi_k=0$ nothing changes. Otherwise the quotient by this
+kernel has dimension one over $\mathbb F_2$. Its only nonzero
+functional corresponds to $\varphi_k$. Consequently
+\[
+ C_{jk}=1\quad\Longleftrightarrow\quad\varphi_j=\varphi_k\ne0.
+\]
+Grouping the indices by their nonzero functionals puts
+$(C_{jk})$ into all-one blocks, with zeros elsewhere. For each member $j$ of a class,
+$c_j$ is its size. In particular $C_{\rm tot}$ is the sum of the
+squared class sizes.
+
+Put $M_k(O)=\sum_{j\in E}\Delta_kF_j(O)$. Differentiation of the product
+expectation and \eqref{bl:derivative} give
+\begin{equation}\label{bl:classes}
+ \mathbb E C_{\rm tot}
+ =p\sum_{k\in E}\mathbb E M_k
+ =p\frac{d}{dp}\mathbb E|T|
+ =pn(s+px''(p))\le 2ns/w_0.
+\end{equation}
+For the first equality, $\Delta_k F_j$ is independent of the
+observation at $k$. For the second, the derivative of
+$\mathbb E\sum_j F_j$ is the sum over $k$ of the expected changes
+upon inserting $k$. For the third, differentiate $pns$ using
+$s=x'(p)$. Thus the curvature bound in \eqref{bl:contact}, together
+with $w_0\le1$, controls the mean sum of squared class sizes.
+
+\subsection{Replacing the indicators by independent bits}
+
+\begin{lemma}\label{bl:couple}
+Under \eqref{bl:contact} let $I\subseteq J$ have independent sites of
+density $c=p\chi_z$. Put $\alpha=a/2$. Then
+\[
+ \mathbb E\mathcal R(I)
+ \le \mathbb E\mathcal R(T\cap J)+\frac{4}{\alpha B_{\rm cls}}\mathbb E C_{\rm tot}
+ \le \mathbb E r_{Q_z}(T\cap J)+fs\tau .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{One replacement at a time.}
+Order the sites of $J$. Given $O$, replace the indicators $F_j(O)$
+in this order by independent bits of mean $c$, independent also of $O$.
+At step $j$ let $g_j(O)$ be the expectation of $-\Delta_j\mathcal R$
+over the earlier replacement bits, with all later indicators unchanged.
+This difference ignores the $j$th input of $\mathcal R$, although the
+later indicators can still depend on whether $j\in O$.
+
+To check the sign, fix the other inputs. The change in expected rank
+when replacing $F_j(O)$ is $(c-F_j(O))\Delta_j\mathcal R$.
+After averaging over earlier replacements it equals $(F_j(O)-c)g_j(O)$.
+Since $\mathbb E F_j=c$, summing the changes and averaging over $O$ gives
+\[
+ \mathbb E\mathcal R(I)-\mathbb E\mathcal R(T\cap J)
+ =\sum_{j\in J}\operatorname{Cov}(F_j,g_j).
+\]
+By \eqref{bl:mixed}, $|g_j|\le1$ and
+$0\le\Delta_kg_j(O)\le q M_k(O)$ for every $k\in E$.
+Indeed, inserting $k$ in the observation set can only turn later indicators
+from zero to one. Each such change increases the negative marginal
+by at most $q$.
+
+\emph{Interpolating between independent and identical masks.}
+The covariance compares two ways of evaluating $F_j$ and $g_j$,
+using a common mask or independent masks. To pass between them,
+form $O_t$ for $0\le t\le1$ by copying each observation bit of $O$
+with probability $t$ and otherwise drawing a fresh bit of mean $p$.
+Do this independently at all sites. Given $O$, the new bits are
+independent with means
+$b_k=p+t(\mathbf1_{\{k\in O\}}-p)$. Unconditionally, $O_t$ again
+has the product law at $p$. Set
+\[
+ \mathcal A_{jk}(t,O)=\mathbb E[\Delta_kg_j(O_t)\mid O],\qquad
+ \Gamma(t)=\sum_{j\in J}\mathbb E[F_j(O)g_j(O_t)].
+\]
+At $t=0$ the two masks are independent, and at $t=1$ they coincide.
+Thus $\Gamma(1)-\Gamma(0)$ is the sum of covariances above.
+Given $O$, the mean of $g_j(O_t)$ is affine in each $b_k$ separately,
+with partial derivative $\mathcal A_{jk}$. Applying the chain rule gives
+\[
+ \Gamma'(t)=\mathbb E\sum_{j\in J,\,k\in E}
+ F_j(O)(\mathbf1_{\{k\in O\}}-p)\mathcal A_{jk}(t,O).
+\]
+The difference $\Delta_k g_j$ ignores input $k$. Thus $\mathcal A_{jk}$
+does not depend on bit $k$ of $O$. Averaging over this bit alone
+replaces $(\mathbf1_{\{k\in O\}}-p)F_j(O)$ by
+$p(1-p)\Delta_kF_j(O)$, also the conditional mean of $(1-p)C_{jk}$.
+Consequently
+\[
+ \Gamma'(t)=(1-p)\mathbb E\sum_{j\in J,\,k\in E}C_{jk}\mathcal A_{jk}(t,O).
+\]
+
+\emph{A bound on each row.}
+When $t$ is close to one, very few bits are resampled. The bound
+below on the Euclidean norm of a row of $(\mathcal A_{jk})$ grows as $1/\sqrt{1-t}$.
+To cancel this factor, apply the mean value theorem to the polynomial
+$\Gamma(1-v^2)$ on $[0,1]$.
+For some $0<v<1$ and $t=1-v^2$ we have
+\begin{equation}\label{bl:cov}
+ \Gamma(1)-\Gamma(0)=2v(1-p)\mathbb E\sum_{j\in J,\,k\in E}C_{jk}\mathcal A_{jk}(t,O).
+\end{equation}
+
+Fix this $t$ and a mask $O$. Since $p,1-p\ge\alpha$ by \eqref{bl:contact},
+concavity gives $b_k(1-b_k)\ge(1-t)p(1-p)\ge v^2\alpha^2$.
+Under the conditional law of $O_t$ the functions
+\[
+ \frac{\mathbf1_{\{k\in O_t\}}-b_k}{\sqrt{b_k(1-b_k)}}
+ \qquad(k\in E)
+\]
+have mean zero, have mean square one, and are pairwise orthogonal
+by independence. Averaging over bit $k$ shows that the inner product
+of the $k$th function with $g_j(O_t)$ equals
+$\sqrt{b_k(1-b_k)}\mathcal A_{jk}$. By Bessel's inequality the squared length
+of the projection onto their span is at most the squared length
+$\mathbb E[g_j(O_t)^2\mid O]\le1$. Hence
+\begin{equation}\label{bl:bessel}
+ v^2\alpha^2\sum_k \mathcal A_{jk}^2\le
+ \sum_k b_k(1-b_k)\mathcal A_{jk}^2\le1 .
+\end{equation}
+
+\emph{Large and small classes.}
+For a large class, $c_j>B_{\rm cls}^2$, the row bound saves a factor
+$\sqrt{c_j}>B_{\rm cls}$ by Cauchy--Schwarz,
+\[
+ \sum_k C_{jk}\mathcal A_{jk}\le
+ \left(\sum_k C_{jk}^2\right)^{1/2}\left(\sum_k \mathcal A_{jk}^2\right)^{1/2}
+ \le\frac{\sqrt{c_j}}{v\alpha}\le\frac{c_j}{v\alpha B_{\rm cls}}.
+\]
+For the remaining rows sum by columns. In column $k$ at most $B_{\rm cls}^2$
+such rows have $C_{jk}=1$, since they all belong to the class of $k$
+at $O$. Use $\mathcal A_{jk}\le q\mathbb E[M_k(O_t)\mid O]$ from
+\eqref{bl:mixed} and the marginal bound on $g_j$ above.
+Averaging over $O$ bounds their contribution to the expected sum in
+\eqref{bl:cov} by
+\[
+ B_{\rm cls}^2q\sum_k\mathbb E M_k(O_t)
+ =\frac{B_{\rm cls}^2q}{p}\mathbb E C_{\rm tot}.
+\]
+Here $O_t$ has the same marginal law as $O$, so
+\eqref{bl:classes} applies to it. The choice $B_{\rm cls}^3q=1$ makes the
+small-class coefficient $B_{\rm cls}^2q$ equal to $1/B_{\rm cls}$. Combining both
+estimates in \eqref{bl:cov}, with $p\ge\alpha$, gives
+\[
+ \Gamma(1)-\Gamma(0)
+ \le 2v(1-p)\left(\frac{1}{v\alpha B_{\rm cls}}+\frac{1}{pB_{\rm cls}}\right)
+              \mathbb E C_{\rm tot}
+ \le\frac{4}{\alpha B_{\rm cls}}\mathbb E C_{\rm tot}.
+\]
+By \eqref{bl:classes}, $\alpha=a/2$, $n\le Mf$ and \eqref{bl:edit},
+\[
+ \frac{4}{\alpha B_{\rm cls}}\mathbb E C_{\rm tot}
+ \le\frac{16Mfs}{aB_{\rm cls} w_0}\le fs\tau.
+\]
+Use \eqref{bl:triangular} on $T\cap J$ to finish.
+\end{proof}
+
+\subsection{Rates of the cell codes}
+
+The independent sample may be too sparse for Lemma~\ref{co:cell}.
+Even at the higher density used below, the lemma credits each cell
+with at most that density in its main term. To control the loss from
+cells of still higher rate, we bound the second moment of the rates.
+
+\begin{lemma}\label{bl:overlap}
+Let $\ell_v=P_{d-u}(r_0-t_z-|v|)$. For uniform $v$,
+\begin{equation}\label{bl:moments}
+ \mathbb E_v\ell_v=L_z,\qquad \mathbb E_v\ell_v^2\le L_z^{1+\sigma}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $h(j)=\mathbf 1\{j\le r_0-t_z\}$ and evaluate it at the
+weight of a uniform $d$-bit string. Its mean is $L_z$. Given the
+first $u$ bits $v$, the weight of the remaining bits is
+$\operatorname{Bin}(d-u,1/2)$, so the conditional mean is $\ell_v$.
+Averaging proves the first identity. For the second, $\ell_v^2$ is
+the probability that two strings with this same prefix and independent
+suffixes both pass the cutoff.
+
+For functions $g,h$ of the Hamming weight on the $d$-cube, let
+$\mathcal B_k(g,h)$ be the expectation of the product of their conditional means
+given the first $k$ bits of one uniform string. Use the same prefix
+in both conditional means. Put $\mathcal M_k=\mathcal B_k(h,h)$.
+Thus $\mathcal M_u=\mathbb E_v\ell_v^2$.
+We first show that the increments $\mathcal M_{k+1}-\mathcal M_k$ are nondecreasing.
+Condition on the first $k$ bits. Let $d_0,d_1,d_2$ be the conditional means
+of $h$ when the next two bits have weight $0,1,2$, respectively.
+The two weight-one patterns have the same mean by symmetry.
+For this prefix the contributions to $\mathcal M_k,\mathcal M_{k+1},\mathcal M_{k+2}$ are
+\[
+ \left(\frac{d_0+2d_1+d_2}{4}\right)^2,\qquad
+ \frac{(d_0+d_1)^2+(d_1+d_2)^2}{8},\qquad
+ \frac{d_0^2+2d_1^2+d_2^2}{4}.
+\]
+The last minus twice the middle plus the first is $(d_0-2d_1+d_2)^2/16$.
+Averaging over the prefix proves discrete convexity. Put $\upsilon_0=u/d$.
+For $K'\sim\operatorname{Bin}(d,\upsilon_0)$ the mean of $K'$ is $u$.
+Jensen's inequality for the piecewise linear interpolation of
+$\mathcal M_0,\ldots,\mathcal M_d$ gives $\mathcal M_u\le\mathbb E \mathcal M_{K'}$.
+
+Write $g(X),h(Y)$ for evaluation at the respective weights.
+The average $\mathbb E \mathcal B_{K'}(g,h)$ equals $\mathbb E[g(X)h(Y)]$ for
+fair strings $X,Y$ with independent bit pairs. In each pair, the two
+bits are copied from a common fair bit with probability $\upsilon_0$.
+Otherwise draw them independently.
+To check this description, first sample the positions to be copied.
+Their number has the law of $K'$. Since $g,h$ depend only on weight,
+we may move these positions to the beginning of both strings. Given
+their common bits, the two suffixes are independent, as in the
+definition of $\mathcal B_{K'}$.
+
+Write $q_*=1+\upsilon_0$. For this product distribution of pairs we prove
+the following form of Bonami's inequality~\cite{bonami}. For
+nonnegative functions of the individual strings,
+\[
+ \mathbb E[g(X)h(Y)]\le \|g\|_{q_*}\|h\|_{q_*},\qquad
+ \|g\|_{q_*}=(\mathbb E|g(X)|^{q_*})^{1/q_*}.
+\]
+Indeed, for two-point inputs $(g_0,g_1)$ and $(h_0,h_1)$ the bilinear form is
+\[
+ \frac{(1+\upsilon_0)(g_0 h_0+g_1 h_1)+(1-\upsilon_0)(g_0 h_1+g_1 h_0)}4 .
+\]
+It is positive semidefinite because its eigenvalues are $1/2$ and $\upsilon_0/2$.
+Cauchy--Schwarz for this form reduces the assertion to its diagonal
+bound. If $g_0+g_1=0$ the bound is immediate. Otherwise scale both
+entries by $2/(g_0+g_1)$ and exchange them if necessary to obtain
+$(1+z,1-z)$ with $0\le z\le1$. The diagonal form then equals
+$1+\upsilon_0 z^2$. Raising the required inequality to the power $(1+\upsilon_0)/2$
+gives
+\[
+ (1+\upsilon_0 z^2)^{(1+\upsilon_0)/2}\le\frac{(1+z)^{1+\upsilon_0}+(1-z)^{1+\upsilon_0}}2
+ \qquad(0\le z\le1).
+\]
+For $0<z<1$, the arithmetic--geometric mean inequality gives
+$(1+z)^{\upsilon_0-1}+(1-z)^{\upsilon_0-1}\ge2(1-z^2)^{(\upsilon_0-1)/2}\ge2$.
+Integration yields $(1+z)^{\upsilon_0}-(1-z)^{\upsilon_0}\ge2\upsilon_0 z$.
+The derivative of the right side is therefore at least
+$(1+\upsilon_0)\upsilon_0 z$, and the derivative on the left is at most that value.
+Both sides agree at zero. Continuity gives the endpoint for $\upsilon_0>0$.
+The case $\upsilon_0=0$ is immediate.
+For $d$ pairs, condition on the first pair and apply induction to the
+remaining pairs. If $g_i$ denotes the restriction to first bit $i$,
+the two entries for $g$ in the one-pair bound are now
+$\|g_0\|_{q_*}$ and $\|g_1\|_{q_*}$, and likewise for $h$.
+These norms recombine because
+\[
+ \tfrac12\bigl(\|g_0\|_{q_*}^{q_*}+\|g_1\|_{q_*}^{q_*}\bigr)
+   =\|g\|_{q_*}^{q_*}.
+\]
+This completes the induction. The cutoff indicator satisfies
+$\|h\|_{q_*}=L_z^{1/q_*}$, so
+$\mathcal M_u\le L_z^{2/(1+\upsilon_0)}=L_z^{1+\sigma}$.
+\end{proof}
+
+\subsection{The gain in rank}
+
+\begin{proof}[Proof of Proposition~\ref{bl:gainprop}]
+The density $p\chi_z$ may be too small to apply
+Lemma~\ref{co:cell} directly. We first sample at a higher density
+and then thin the sample. Let $y=(1+\tau)/2$ and $c_*=py$.
+Write $\bar r_v(c_*)$ for the expected rank per site in $H_v$
+under independent sampling at density $c_*$.
+Since $1/2\le y\le1$ and $p,1-p\ge a/2$, we have
+$\min(c_*,1-c_*)\ge a/4\ge 2^{-22\mu(d-u)}$ by \eqref{bl:basics}.
+The dimension $d-u$ of the cell cube is at least $5\cdot10^{23}$.
+Lemma~\ref{co:cell} gives
+\begin{equation}\label{bl:cell}
+ \bar r_v(c_*)\ge \min(\ell_v,c_*)-10^{-5}\ell_v(1-\ell_v).
+\end{equation}
+
+Now $\chi_z\le(1+\tau)s\le y$. Start with an independent sample
+at density $c_*$ and retain each sampled column independently
+with probability $\chi_z/y$. The resulting sample has independent
+sites of density $p\chi_z$. Fix a column basis of the first sample
+before thinning it. The retained basis columns remain independent.
+Their conditional expected number is $\chi_z/y$ times the original
+rank. Thus $\bar r_v(p\chi_z)\ge(\chi_z/y)\bar r_v(c_*)$.
+
+All cells have size $qf$. Under independent sampling on $J$ at density
+$p\chi_z$, the expected value of $\mathcal R(I)/f$ is
+$\mathbb E_v \bar r_v(p\chi_z)$ for uniform $v$. Put $L=L_z$.
+To use the second moment in \eqref{bl:moments}, observe that
+\[
+ \min(\ell,c_*)\ge\ell-\frac{\ell^2}{4c_*}.
+\]
+For $\ell\le c_*$ the claim is immediate, and for $\ell>c_*$
+it reduces to $(\ell-2c_*)^2\ge0$. Also
+$\mathbb E_v\ell_v(1-\ell_v)\le L(1-L)$ by nonnegativity of the
+variance. Averaging \eqref{bl:cell} and including the thinning factor gives
+\[
+ \frac{\mathbb E\mathcal R(I)}{f}\ge
+ \frac{\chi_z}{y}
+ \left[L-\frac{L^{1+\sigma}}{4c_*}-10^{-5}L(1-L)\right].
+\]
+Substituting $c_*=py$ yields
+\[
+ \frac{\mathbb E\mathcal R(I)}{f}
+ \ge L\chi_z\left[\frac1y-\frac{L^\sigma}{4py^2}
+                      -\frac{10^{-5}}y(1-L)\right].
+\]
+By \eqref{bl:margin}, $L\le R_0\le 1-a$ and $R_0-L\ge 11a/50000$.
+Thus
+$p-L\ge(11/50000-1/2000000)a>\kappa\ge\kappa L$
+by \eqref{bl:contact}. To compare the second moment with $p$, use
+$R_0(1-L)\ge R_0(1-R_0)=a(1-a)\ge a/2$.
+Changing the denominator from $4000$ to $5000$ in \eqref{bl:margin}
+saves $R_0(1-L)/20000\ge a/40000$, more than $|p-R_0|$.
+Consequently
+\[
+ L^\sigma\le R_0[1-(1-L)/4000]\le p[1-(1-L)/5000].
+\]
+The choice $y=(1+\tau)/2$ cancels the term linear in $\tau$
+in the following numerator. Since $\tau^2\le a/100000\le(1-L)/100000$
+and $(1+\tau)^2\le4$,
+\[
+ \frac1y-\frac{L^\sigma}{4py^2}
+ =1+\frac{1-\tau^2-L^\sigma/p}{(1+\tau)^2}
+ \ge 1+\frac{1-L}{25000}.
+\]
+The subtracted term is at most $2\cdot10^{-5}(1-L)$ since
+$y\ge1/2$. Thus the bracket is at least
+$1+(1-L)/50000\ge1+\kappa$. Returning to the original sample by
+Lemma~\ref{bl:couple} costs at most $s\tau$ per site and gives
+\eqref{bl:gain}.
+\end{proof}

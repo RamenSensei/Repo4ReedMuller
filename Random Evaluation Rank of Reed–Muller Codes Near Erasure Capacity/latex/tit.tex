@@ -1,0 +1,597 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[11pt,journal,onecolumn,letterpaper]{IEEEtran}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154A71}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={},pdftitle={Random Evaluation Rank of Reed--Muller Codes Near Erasure Capacity}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\title{Random Evaluation Rank of Reed--Muller\\ Codes Near Erasure Capacity}
+\author{\normalfont\normalsize\href{mailto:hungjenchen@telswarm.com}{\texttt{hungjenchen@telswarm.com}}}
+\markboth{Random Evaluation Rank of Reed--Muller Codes Near Erasure Capacity}{Random Evaluation Rank of Reed--Muller Codes Near Erasure Capacity}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+We prove a polynomial bound on the additive gap to capacity for binary
+Reed--Muller codes on the erasure channel, uniformly over all orders.
+Let $N=2^m$ be the blocklength, $K$ the dimension, and $c_0>0$ a fixed
+constant. A uniform sample of $K+\lceil c_0N^{1-1/50000}\rceil$ distinct
+coordinates, when feasible, determines the message except with
+probability at most $\exp(-N^{0.4973})$. The same bound holds for
+independent observations with common probability at least
+$K/N+c_0N^{-1/50000}$. Under independent sampling at density $K/N$ or uniform sampling of
+exactly $K$ points, the expected nullity is at most $9N^{0.999979}$.
+To control this mean we compare the expected number of redundant
+equations along a sequence of puncturings and shortenings of whole
+fibers. A smooth comparison allows a weaker estimate on the final
+code to bound the original mean. Two threshold estimates then give
+block recovery throughout the feasible range of rates. This establishes the
+erasure conjecture of B{\l}asiok, Lou, Rosen, and Sudan. The result is
+asymptotic. Our sufficient threshold requires $m\ge10^{24}$ and may
+increase with $1/c_0$. A Lean~4 proof accompanies the theorem.
+\end{abstract}
+\begin{IEEEkeywords}
+Binary erasure channel, interpolation, random matrices, Reed--Muller codes, scaling exponent.
+\end{IEEEkeywords}
+
+\section{Random interpolation and erasure decoding}\label{intro}
+A binary polynomial of degree at most $r$ in $m$ variables has $K$
+unknown coefficients after multilinear reduction. Each observation
+gives one equation. Even $K$ distinct observations can leave some
+coefficients undetermined. We ask how many extra equations suffice
+when their locations are random.
+
+The same exponent bounds the additive gap in observation density at every rate. The guarantee is purely
+asymptotic, since our proof requires at least $m=10^{24}$ variables,
+or $N=2^{10^{24}}$ coordinates. The key step is to bound the number of
+undetermined degrees of freedom \emph{at} the dimension count, before
+adding the extra observations. This locates the transition relative to
+capacity. A bound on the width of the transition alone would leave
+its location open.
+
+\subsection{From values to a linear system}
+
+Write $[m]=\{1,\ldots,m\}$ and $0\le r\le m$.
+We use $\mathrm{RM}(r,m)$ with the order first.
+The code consists of evaluations on $\mathbb F_2^m$ of the functions
+\begin{equation}\label{eval}
+ f(x)=\sum_{\substack{I\subseteq[m]\\|I|\le r}} a_I x_I,
+ \qquad x_I=\prod_{i\in I}x_i,\qquad x_\varnothing=1.
+\end{equation}
+All coefficients lie in $\mathbb F_2$. We use multilinear representatives
+since $x_i^2=x_i$ on this cube. At the indicator of $J\subseteq[m]$
+the value is $\sum_{I\subseteq J}a_I$, with missing coefficients set
+to zero. For example, $f(0)=a_\varnothing$ and the value at the $i$th
+unit vector is $a_\varnothing+a_{\{i\}}$ when $r\ge1$.
+In general, subtracting the coefficients of proper subsets from the
+value at $J$ recovers $a_J$ for $|J|\le r$, in increasing order of $|J|$.
+Thus the length, dimension and rate are
+\[
+ N=2^m,\qquad K=\sum_{i=0}^r\binom mi,\qquad R=K/N.
+\]
+Let $G$ be the $K$-by-$N$ matrix with entries $G_{I,x}=x_I$. For the observed set $O$, write $G_O$ for the
+submatrix on its columns. For correctly received symbols $y_O$, the system
+$G_O^{\mathsf T}a=y_O$ is consistent. Its solutions form an affine space of dimension
+\begin{equation}\label{defect}
+ D(O)=\dim\ker G_O^{\mathsf T}=K-\operatorname{rank}G_O.
+\end{equation}
+Rank counts independent equations. Nullity counts the binary
+degrees of freedom left after imposing them. We count failure when $D(O)>0$. Equivalently, a nonzero polynomial
+in \eqref{eval} vanishes on $O$. Under a uniform prior there are
+$2^{D(O)}$ equiprobable messages given the data. The conditional
+block error probability of a maximum a posteriori decoder is
+$1-2^{-D(O)}$. This is between $\tfrac12\mathbf 1\{D(O)>0\}$ and
+$\mathbf 1\{D(O)>0\}$. Dense Gaussian elimination detects nonuniqueness
+and solves the unique case in $O(N^3)$ binary field operations.
+
+On a binary erasure channel with erasure probability $\eta$, the
+observation probability is $p=1-\eta$. This is also the capacity in
+bits per use. An erasure leaves the input entropy unchanged, and an
+observation removes all uncertainty. Thus mutual information is
+$p$ times the input entropy. A fair bit attains capacity.
+The expected number of observations in excess of dimension is $N(p-R)$.
+Independence alone does not determine the answer. For
+$\mathrm{RM}(1,m)$ take observation probability one on the hyperplane
+$x_1=0$ and zero elsewhere. These indicators are independent because
+their joint law is a point mass. The expected count is $N/2$, yet
+$x_1$ and the zero polynomial agree on every observation. This sampling design violates the common-probability assumption.
+
+\lead{Example.}
+For $\mathrm{RM}(1,3)$ both
+$\{000,100,010,110\}$ and $\{000,100,010,001\}$ have size $K=4$.
+In the first set the last coordinate vanishes, and $D=1$.
+The second gives the constant and all three linear coefficients, so $D=0$.
+There are $2(2^3-1)=14$ nonconstant affine functions.
+Each has four zeros, since changing a variable with nonzero coefficient
+pairs zeros with ones. Distinct binary functions have distinct zero sets.
+Hence these are all bad four-sets, and every larger set succeeds.
+A uniform four-set fails with probability $14/\binom84=1/5$.
+With independent observations at $p=1/2$, every set of size below four
+also fails. The failure probability is $(1+8+28+56+14)/256=107/256$.
+The two samples have the same expected size.
+
+\subsection{What has to be located}
+
+The evaluation matrix formulation of random erasures is classical
+in the study of Reed--Muller codes~\cite{asw}. For a survey of the
+relations among weights, thresholds, and polarization, see~\cite{assy}.
+Two questions about the failure probability as a function of $p$
+are particularly easy to confuse. Fix $0<\alpha<1/2$. How far apart
+are the densities at which this probability crosses $1-\alpha$ and
+$\alpha$? How far is the latter density from $R$? A translation of a
+decreasing curve preserves the first distance and changes the second.
+
+Kudekar et al.~\cite{kk} used symmetry, sharp thresholds, and the area
+under the extrinsic information transfer (EXIT) curve to establish
+capacity on the binary erasure channel, including block recovery for
+Reed--Muller codes at fixed positive gaps above a limiting rate in
+$(0,1)$. B{\l}asiok, Lou, Rosen, and Sudan (BLRS) report that a gap
+of order $1/\log\log N$ can be extracted from that proof
+\cite[p.~8, footnote~4]{blrs}. Hassani et al.~\cite{hk} obtained a
+transition width of order at most $N^{-1/2+\alpha'}$ for each fixed
+$\alpha'>0$ in the Reed--Muller setting they study. They explicitly
+distinguish width from location. Our estimate addresses the second
+distance by bounding an integral with lower endpoint fixed at $R$.
+
+\subsection{Related approaches}
+
+For binary memoryless symmetric channels, Reeves and
+Pfister~\cite{rp} proved vanishing bit error below capacity.
+A small probability of error for a given bit can still leave many
+uncertain bits in a block. On the erasure channel,
+Pfister, Sprumont, and Z\'emor~\cite{psz} relate the bit and block
+thresholds through minimum support sizes of low-dimensional subcodes.
+Our passage to block recovery uses interpolation after increasing
+the order. Each of the resulting events, when changed by a single
+observation, can be changed by many alternative observations.
+
+Abbe and Sandon~\cite{as} prove capacity on symmetric channels using
+a boosting argument that improves recovery on related subspaces.
+Abbe, Sandon, Shashkov, and Viazovska~\cite{assv} develop a polarization
+theory for Reed--Muller codes, drawing on the polynomial Freiman--Ruzsa
+theorem. For polar codes, Guruswami and Xia~\cite{gx} bound the
+blocklength polynomially in the inverse gap to capacity.
+We keep the Reed--Muller degree cutoff and compare ranks under
+puncturing and shortening. The comparison controls an average at a
+specified density. We use a threshold inequality for individual events
+both inside that comparison and in the final amplification.
+
+One difficulty in allowing the rate to tend to one is that increasing
+the order can leave very few independent checks. Our bound on the
+probability of a marked coordinate keeps the probability $1-p$ that
+the coordinate was erased. At the densities of interest this factor
+is at most $1-R$, which cancels the small factor in the check rate.
+The cancellation is made explicit in \eqref{rec:marks}.
+
+\section{Uniform bounds and consequences}\label{result}
+Write $\ln$ for the natural logarithm and $\log_2$ for the binary
+logarithm. Finite decimals in exponents stand for exact rational
+numbers. Set
+\[
+ \mu=10^{-6},\qquad \gamma=20\mu=1/50000,\qquad
+ \varepsilon=c_0 N^{-\gamma}.
+\]
+We use the following sufficient threshold throughout the paper.
+\begin{equation}\label{rec:mzero}
+ m_0(c_0)=\max\left\{10^{24},
+       \left\lceil 10^7\log_2(1/c_0)\right\rceil\right\}.
+\end{equation}
+
+\begin{theorem}[Uniform erasure scaling]\label{main}
+Fix $c_0>0$. For every $m\ge m_0(c_0)$ and every $0\le r\le m$,
+the following bounds hold.
+\begin{enumerate}
+\item At the critical sample size,
+$\mathbb E D(O)\le9N^{1-21\mu}$
+under either independent sampling with $p=R$ or uniform sampling
+of exactly $K$ distinct points.
+\item The probability of nonuniqueness satisfies
+\[
+ \Pr\{D(O)>0\}\le\exp(-N^{0.4973})
+\]
+under either independent sampling with $R+\varepsilon\le p\le1$
+or uniform sampling of $\ell$ distinct points with
+$K+\lceil N\varepsilon\rceil\le\ell\le N$.
+\end{enumerate}
+The length threshold is independent of $r$.
+Empty parameter ranges impose no condition.
+\end{theorem}
+
+\lead{Size of the guarantee.}
+The mean estimate already holds for $m\ge10^{24}$,
+independently of $c_0$. It allows a nullity of one on every trial,
+so it alone cannot guarantee uniqueness.
+Part~2 controls an additive gap. If $1-R<\varepsilon$, neither
+sampling model admits a feasible parameter. At the other extreme,
+for $r=1$ the extra sample size grows faster than $K=m+1$.
+Relative guarantees at extreme rates~\cite{asw} address a different question.
+
+The gap $c_0 2^{-m/50000}$ halves every $50000$ variables. In the terminology of
+BLRS~\cite[p.~9]{blrs}, the reciprocal exponent supplied by the
+proof is $50000$. The random-code benchmark is $2$.
+This comparison concerns the power of $N$. At a fixed interior
+rate, the Bernoulli count alone fluctuates on the scale $\sqrt N$,
+so a constant multiple of $N^{-1/2}$ in density need not give
+vanishing error. We make no claim of optimality or of a practical
+blocklength.
+
+\subsection{Consequences for random erasures and interpolation}
+BLRS~\cite[p.~9]{blrs} write $\mathrm{RM}(m,r)$ and $M=2^m$.
+Their $\epsilon$ denotes a redundancy parameter, equal to $1-R$
+at equality in the rate condition. We denote it by $\varepsilon_{\rm B}$.
+Our $\varepsilon$ is the prescribed gap in observation density.
+For $r\ge m$ we take the full space, with $K=N$.
+
+\begin{corollary}[BLRS, Conjecture 14, Remark 15, and Conjecture 16]\label{blrs-cor}
+There exist absolute constants $\gamma=1/50000$ and $\zeta=2$
+and a function $\delta_{\rm B}(m)\to0$ as $m\to\infty$ such that
+for every integer $m\ge1$, every integer $r\ge0$, and all parameters
+in the ranges below, each indicated event has probability at least
+$1-\delta_{\rm B}(m)=1-o(1)$. Write $N=2^m$.
+\begin{enumerate}
+\item Under independent erasures of common probability $\eta$, the
+word is uniquely recoverable if $R\le1-\varepsilon_{\rm B}$ and
+$0\le\eta<\varepsilon_{\rm B}-N^{-\gamma}$.
+\item If $K=(1-\varepsilon_{\rm B})N$, a uniform subset of
+$K+\lceil N^{1-\gamma}\rceil$ points admits no nonzero multilinear
+polynomial of degree at most $r$ vanishing on the subset, provided
+the sample size is at most $N$.
+\item The recovery conclusion in part~1 also holds if
+$R\le1-\varepsilon_{\rm B}$, $N^{-\gamma}<\varepsilon_{\rm B}<1/2$,
+and $0\le\eta<\varepsilon_{\rm B}^{\zeta}$.
+\end{enumerate}
+One may take $\delta_{\rm B}(m)=\exp(-N^{0.4973})$ for
+$m\ge10^{24}$ and $\delta_{\rm B}(m)=1$ otherwise.
+\end{corollary}
+\begin{proof}
+For $m<10^{24}$ the lower bound is zero, so assume $m\ge10^{24}$.
+No parameters are feasible for $r\ge m$. For part~1, $p-R=1-\eta-R\ge\varepsilon_{\rm B}-\eta>N^{-\gamma}$.
+Apply Theorem~\ref{main} with $c_0=1$. For part~2, use the fixed-size
+bound at the same $c_0$ and the kernel characterization in \eqref{defect}.
+Rounding down also works when feasible, since
+$\lfloor x\rfloor\ge\lceil x/2\rceil$ for $x=N^{1-\gamma}\ge2$,
+so we can use $c_0=1/2$. For part~3,
+\[
+ p-R>\varepsilon_{\rm B}(1-\varepsilon_{\rm B})>
+        \tfrac12 N^{-\gamma}.
+\]
+Take $c_0=1/2$ again. For both constants \eqref{rec:mzero} equals
+$10^{24}$. One common error bound tends to zero, so the orders and
+channel parameters may vary arbitrarily with $m$.
+\end{proof}
+
+This supplies the erasure hypothesis in BLRS~\cite[Th.~38]{blrs}
+for their polynomial-size family of noisy $k$-XOR instances. The
+reduction to that application is theirs. Our decoder uses the known
+locations of erasures.
+
+\subsection{The estimate needed at capacity}
+
+\begin{proposition}[Reduction to one mean]\label{reduction}
+Fix $c_0>0$. For $m\ge m_0(c_0)$, each order satisfying
+\begin{equation}\label{input}
+ \mathbb E_{p=R} D(O)\le 8N^{1-21\mu}
+ \qquad\text{under independent sampling}
+\end{equation}
+satisfies both conclusions of Theorem~\ref{main}.
+\end{proposition}
+
+We prove \eqref{input} for every order when $m\ge10^{24}$.
+The next section explains the argument. Readers interested first
+in the conversion to block recovery can read Section~\ref{co:linear},
+Lemmas~\ref{co:marks} and~\ref{co:threshold}, and then
+Section~\ref{recovery}. Appendix~\ref{app:notation} lists the parameters
+and the corresponding Lean declarations.
+
+\section{Technical overview}\label{ov:overview}
+Throughout this section, each site is observed independently with
+probability $p$. To prove \eqref{input} we track the expected number
+of observations in excess of their rank. For rates bounded away from
+zero and one, our first estimate is too weak at the critical density.
+We use it on a smaller code and transfer the conclusion back.
+
+\subsection{Two ways to count the same loss}\label{ov:loss}
+
+Imagine adding the observed equations one at a time. An equation
+either removes one binary degree of freedom or is implied by the
+preceding equations. After $j$ equations of rank $k$, there are $K-k$ binary
+degrees of freedom left and $j-k$ redundant equations. For example,
+the equation $a_1+a_2=0$ leaves one degree of freedom even though
+neither coefficient is known. The difference between the two counts
+is $(K-k)-(j-k)=K-j$. Thus at $p=R$, where $\mathbb E j=K$,
+the two counts have the same expectation. For the proof it is useful
+to switch between them.
+
+Let $H$ be any code of positive length that arises during the argument. Write $n$ for its
+length, $R_H$ for its rate, and $r_H(O)$ for the rank of the columns
+observed at density $p$. Set
+\[
+ J_H(p)=\mathbb E[\dim H-r_H(O)],\qquad
+ x_H(p)=\frac{\mathbb E[|O|-r_H(O)]}{n}.
+\]
+The preceding subtraction gives
+\[
+ \frac{J_H(p)}n=x_H(p)-(p-R_H).
+\]
+Since both counts are nonnegative, the graph of $x_H$ lies above
+the two straight lines $0$ and $p-R_H$. Write $z_+=\max\{z,0\}$.
+The vertical distance to their upper envelope is
+\[
+ e_H(p)=x_H(p)-(p-R_H)_+
+ =\begin{cases}
+ x_H(p), & p\le R_H,\\
+ J_H(p)/n, & p\ge R_H .
+ \end{cases}
+\]
+Adding an equation can only increase the redundancy and decrease
+the remaining uncertainty. Thus $e_H$ reaches its maximum at $R_H$.
+For the original code $C$ we want to bound the height of this peak.
+
+There is also an area interpretation. Test a coordinate by hiding
+its value and asking whether the other observations determine it.
+Let $H_0(p)$ be the average probability that they do not. This is the
+bit-EXIT function with observation probability as its argument.
+One extra equation reduces nullity by one precisely when it supplies
+new information. Differentiating the expected nullity therefore gives
+$-J_H'(p)/n=H_0(p)$, as shown in \eqref{co:derivative}.
+Since $J_C(1)=0$, the target is
+\[
+ e_C(R)=\frac{J_C(R)}N=\int_R^1 H_0(p)\,dp\le 8N^{-21\mu}.
+\]
+This singles out the location $R$ without having to locate the
+midpoint of a transition curve first.
+
+\subsection{Why the first estimate loses precision near the center}\label{ov:marks}
+
+Suppose a nonzero multilinear polynomial in \eqref{eval} vanishes
+on all observations. Its support is part of the set $V$ of coordinates still
+undetermined. To bound this event, we enlarge $V$ to a set of
+\emph{marked} coordinates. Increase the order by $t$ and form a matrix
+whose rows span the dual of the enlarged code. Mark a site if its
+column in this parity-check matrix lies in the
+span of the check columns on $V$. Every site in $V$ is marked,
+since its own column is in that span.
+The advantage of the larger event is a counting property. If observing
+one more site can destroy a particular mark, at least $2^{t+1}$ choices
+of that site will work. Section~\ref{co:free} proves this by
+interpolating polynomials on small sets.
+
+Why increase the order? Consider a particular mark with initial
+probability at most $1-\beta$. Under the conditions of
+\eqref{co:discard}, a density increase of $\Delta_m(t)=128m\,2^{-t/2}$
+reduces its probability to at most $\xi_m=\exp(-4m^2)$. A larger $t$
+reduces the required increase. It also leaves fewer independent parity
+checks, making it harder to find enough marks with the initial margin
+$\beta$. We choose between the code and its dual to obtain this
+margin on a sufficiently large fraction of the coordinates.
+
+Put $a=\min(R,1-R)$. For $a\le N^{-1/8000000}$ the dimension bound
+alone handles the smallest $a$. In the rest of this exterior range a
+shift linear in $m$ works on the full cube
+(Proposition~\ref{co:exterior}). We henceforth discuss the central
+range $a\ge N^{-1/8000000}$. Write
+\[
+ \lambda=\log_2(1/a),\qquad W=\sqrt{m\lambda}.
+\]
+The dimension of a Reed--Muller code is a binomial sum. In our
+comparison of the sums before and after the shift, the cost includes
+a factor $\exp(82.5t^2/d)$, where $d$ is close to $m$.
+Lemma~\ref{co:shift} keeps this factor below $1/\min(p,1-p)$.
+At densities close to $R$ this allows the choice
+$t=\lfloor0.088W\rfloor$ with margin $\beta=2^{-0.0008W}$.
+For a fixed interior rate, $W$ is of order
+$\sqrt m$. The resulting error $2^{-0.043W}$ decays more slowly than
+any fixed power of $1/N$. This is a limitation of the estimate used
+here. The proof below needs that estimate only at the end of a
+sequence of smaller codes.
+
+\subsection{Why remove whole fibers?}\label{ov:fibers}
+
+Split the $m$ variables into a label $y$ of length $b$ and a free
+vector $x$ of length $d=m-b$. Fixing the label defines a fiber
+of $f=2^d$ points. We may forget all coordinates of a fiber
+(\emph{puncture}), or first require the word to vanish there and
+then forget those coordinates (\emph{shorten}). For example, with
+one free bit, a polynomial has the form $g(y)+x_1h(y)$. At a fixed
+label $z$, setting both values to zero gives
+\[
+ g(z)=0,\qquad g(z)+h(z)=0
+ \quad\Longleftrightarrow\quad g(z)=h(z)=0 .
+\]
+Setting just the second value to zero would couple the coefficients.
+With $d$ free bits, uniqueness of the multilinear expansion similarly
+separates all the coefficient conditions. What remains after any
+sequence of these operations is called a \emph{mixed minor}.
+
+This separation has three uses. Translations of $x$ still act on the
+minor, so probabilities of column dependence are constant within a
+fiber. The rate of the minor is an average of binomial tails whose
+index shifts are independent of the order, as in \eqref{co:mixture}.
+Finally, the words supported on a single surviving fiber form a
+Reed--Muller code there. This lets us measure how much rank we lose
+by forgetting the fiber.
+
+Removing arbitrary fibers could leave a small set $U$ carrying many
+independent words. If their space has dimension $k_H(U)$, observations
+outside $U$ give no equations on that space. The mean nullity is
+therefore at least $k_H(U)-p|U|$. Our deletion rule keeps
+$k_H(U)\le R_H|U|$ for every $U$ and, by duality,
+$k_{H^\perp}(U)\le (1-R_H)|U|$. We call a history satisfying the sufficient condition
+\eqref{bl:safe} \emph{safe}. Section~\ref{bl:history} proves the
+dimension bound and shows that, after $h$ steps, at most $h$ surviving
+labels must be avoided to preserve safety.
+
+\subsection{A smooth comparison and the choice of a fiber}\label{ov:smooth}
+
+A deletion moves the rate, hence the corner of $(p-R_H)_+$. We round
+that corner over a width $w>0$ using the softplus function
+$\operatorname{soft}(v)=\ln(1+\exp v)$. Define
+\[
+ \Psi(R_H,w,p)=w\operatorname{soft}((p-R_H)/w),\qquad
+ \Phi(H,w)=\max_{0\le p\le1}\{x_H(p)-\Psi(R_H,w,p)\}.
+\]
+The identity $\operatorname{soft}(v)-\operatorname{soft}(-v)=v$
+gives the exact rounding error
+\[
+ \Psi(R_H,w,p)-(p-R_H)_+
+      =w\operatorname{soft}(-|p-R_H|/w).
+\]
+The same identity explains the choice of softplus. Passing to the
+dual exchanges residual dimension with redundancy, and
+\[
+ x_H(p)-x_{H^\perp}(1-p)=p-R_H
+       =\Psi(R_H,w,p)-\Psi(1-R_H,w,1-p).
+\]
+The two changes cancel in the difference defining $\Phi$.
+Thus we may choose either orientation before a deletion.
+
+The maximization controls how sensitive the rank is to changes
+in density. A positive maximum occurs in the interior. There the
+two curves have the same slope $s$, and the second derivative of the
+lowered curve $x_H-\Phi(H,w)$ cannot exceed that of $\Psi$. In symbols,
+\[
+ v=(p-R_H)/w,\qquad s=x_H'(p)=\frac{e^v}{1+e^v},
+ \qquad 0\le x_H''(p)\le s(1-s)/w .
+\]
+Here convexity of $x_H$ follows because additional observations
+can only make a new equation more likely to be redundant. Passing
+to the dual replaces $s$ by $1-s$, so we can take $s\le1/2$.
+
+To see why curvature matters, let $T$ consist of observations that
+participate in some linear relation among the observed columns.
+A site belongs to $T$ if it is observed and its column is in the
+span of the other observed columns. Thus $\mathbb E|T|=pn x_H'(p)$,
+which equals $pns$ at the contact point. The derivative there,
+$n(s+px_H''(p))$, counts, in expectation, how many
+memberships in $T$ can change when a site is inserted, summed over
+insertion sites. The curvature bound controls these simultaneous
+changes. It is the input needed to handle dependence in
+Section~\ref{bl:recovery}.
+
+Let $w_h$ be the width after $h$ deletions. Its initial value $w_0$
+will also serve as a fixed threshold for the height of the maximum.
+At step $i=h+1$, assume the history is safe and $\Phi(H,w_h)>w_0$.
+Use $w=w_h$. Section~\ref{si:comparison}
+shows that these conditions put the maximizing density close enough
+to the starting rate in the chosen orientation for
+Proposition~\ref{bl:gainprop} to apply.
+
+For a site in a surviving fiber $z$, let $\chi_z$ be the probability
+that the other observations span its column when the site is hidden.
+Its probability of belonging to $T$ is $p\chi_z$. Averaging $\chi_z$
+over surviving labels gives $s$. We seek a fiber with
+$\chi_z\le(1+\tau_i)s$ at step $i$ for a small tolerance $\tau_i$.
+Such a fiber is called \emph{eligible}. The averaging argument in
+Section~\ref{si:comparison} gives at least $i$ eligible labels.
+Safety rules out at most $i-1$, so a choice is always possible.
+It depends on probabilities, before any mask is sampled.
+
+\subsection{How a deletion increases the maximum}\label{ov:gain}
+
+Only sites of $U=T\cap E_z$ on the chosen fiber $E_z$ can contribute
+to a loss of redundancy. Each other observed site on the fiber
+removes one equation and one unit of rank together. Let $Q_z$ be the
+code supported on $E_z$, of rate $L$. Even if every site outside the
+fiber were known, the observations on $U$ would supply $r_{Q_z}(U)$
+independent equations on $Q_z$. The loss of redundancy is therefore
+at most $|U|-r_{Q_z}(U)$.
+
+The key local estimate, Proposition~\ref{bl:gainprop}, is
+\[
+ \mathbb E r_{Q_z}(U)/f\ge (1+\kappa)L\chi_z-s\tau_i,
+ \qquad \kappa=2^{-16}a.
+\]
+To obtain it, we partition the fiber into cells by a random linear
+change of coordinates. Two distinct sites share a cell with probability
+at most $2^{-7b}$. This limits the interaction of two insertions in
+the sum of cell ranks. Together with the curvature bound it lets us
+compare the \emph{expected sum} with that for independent sites of
+the same marginal probability. No independence of the sites of $T$
+is assumed.
+
+Write $H_+$ for the code after the puncture and $w_+$ for its new
+width. Use $\Delta$ to denote new value minus old value.
+If $g$ fibers remain after the puncture, the change in rate satisfies
+$g\Delta R=R_H-L$ by dimension counting. The extra term $\kappa L\chi_z$
+in the rank estimate allows the width update
+\[
+ M\Delta w=\frac{\kappa L}{100m}-8\tau_i,\qquad M=2^b .
+\]
+For a fixed density, the partial derivative of $\Psi$ in the rate
+is $-s$. Compare the actual change in redundancy with the change in
+$\Psi$ at the old maximizing density. The terms proportional to $L$ cancel,
+and \eqref{si:smooth} gives
+\[
+ g\Phi(H_+,w_+)-(g+1)\Phi(H,w)
+ \ \ge\ w[\operatorname{soft}(v)-sv]+s\tau_i>0 .
+\]
+Thus a maximum above $w_0$ strictly increases. The width can decrease
+on a particular step. A separate count of the dimensions gained on
+the label cube gives a lower bound on its cumulative increase.
+
+\subsection{Two different accuracies at the endpoint}\label{ov:end}
+
+Keep the height threshold $w_0$ fixed while the width changes. We use
+\[
+ b=2\lfloor(28\mu m+5\lambda)/2\rfloor,\quad
+ w_0=2^{-(0.92b-3\lambda)},\quad w_*=2^{-0.042W}.
+\]
+The number $M$ of fibers must be large enough for a single deletion
+to move the rate by much less than $w_0$. Specifically,
+$Mw_0\tau_i\ge100m^2$ controls the quadratic error in the smooth
+comparison. At the same time the dimension $d-7b$ remaining inside
+each cell must be large. These constraints on $b$ and the earlier
+binomial comparison explain the small powers used in the proof.
+With this choice $w_0\le4N^{-25.76\mu}a^{1.6}$.
+
+Suppose $\Phi(C,w_0)>w_0$. Continue for $\lfloor M2^{-0.039W}\rfloor$
+deletions. The final width is at least $w_*$ by \eqref{si:terminal}.
+Recall from Section~\ref{ov:fibers} that a set $U$ gives a
+deterministic lower bound $k_H(U)-p|U|$ on the mean nullity.
+Lemma~\ref{co:comparison} bounds the excess over the largest such
+obstruction. Safety makes this maximum zero at $p=R_H$ for the
+last minor and at $1-R_H$ for its dual. Applying the lemma in both
+orientations gives
+\[
+ e_H(R_H)\le 2^{-0.043W}\le w_*\operatorname{soft}(-1),
+ \qquad e_H(R_H-w_*),\ e_H(R_H+w_*)\le w_0 .
+\]
+The two levels of accuracy come from two inductions. At the center,
+each reduction of the number of sites by a fraction $\beta$ costs
+a density change $\Delta_m(t)$ and a small error $\xi_m$ per site.
+The geometric sum costs at most $(\Delta_m(t)+\xi_m)/\beta$.
+At the shifted density the induction stays at that density, so the
+same sum costs only $\xi_m/\beta$. For the values of $\xi_m$ and $\beta$ in Section~\ref{ov:marks},
+this second bound is smaller than $w_0$.
+
+Within distance $w_*$ of the rate, the rounding error of $\Psi$
+covers even the peak of $e_H$. Farther away, monotonicity and the
+two outer estimates give $e_H(p)\le w_0$. Hence $\Phi(H,w)\le w_0$,
+contradicting strict increase. On the original code we conclude
+\[
+ J_C(R)/N=x_C(R)\le\Phi(C,w_0)+w_0\ln2\le(1+\ln2)w_0 .
+\]
+The polynomial accuracy comes from the \emph{initial} width.
+Only the final width has to accommodate the less precise central
+estimate. Section~\ref{recovery} then uses one threshold estimate
+for the marks and another for the event of any remaining ambiguity.
+
+\input{coarse}
+\input{blocks}
+\input{signed}
+\input{end}
+\end{document}

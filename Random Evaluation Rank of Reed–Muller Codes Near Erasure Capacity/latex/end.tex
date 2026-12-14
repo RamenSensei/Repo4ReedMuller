@@ -1,0 +1,536 @@
+\section{From mean nullity to block recovery}\label{recovery}
+We prove Proposition~\ref{reduction}. Keep $C=\mathrm{RM}(r,m)$.
+Let $Q=1-R$ denote the redundancy fraction. We first compare the two means. We then divide the
+available density increment into four equal parts. The first gives a
+bound on one mark, the second makes all marks unlikely, and the third
+uses minimum distance to improve the exponent. The last part allows
+us to condition on the sample size.
+
+\subsection{The critical sample size}
+Assume the critical mean bound \eqref{input}, written as
+\begin{equation}\label{rec:square}
+ J_C(R)/N\le8N^{-21\mu}.
+\end{equation}
+This includes $R=1$, where all sites are observed at criticality.
+For comparison, at complementary rates \eqref{co:excess} gives
+\begin{equation}\label{rec:duality}
+ J_{C^\perp}(1-R)=X_C(R)=J_C(R).
+\end{equation}
+This identity concerns means. The two failure probabilities need
+not agree.
+
+Choose a uniform ordering of all $N$ coordinates. Let
+$Z_R\sim\operatorname{Bin}(N,R)$ independently. The first $Z_R$ positions
+give the Bernoulli sample. Each particular $j$-set has probability
+$\Pr(Z_R=j)/\binom Nj=R^j(1-R)^{N-j}$.
+The first $K$ positions give the fixed-size sample. Each insertion
+changes rank by at most one. The expected nullities therefore differ
+by at most $\mathbb E|Z_R-K|\le\sqrt N/2$ by \eqref{app:count}.
+Both means are at most $9N^{1-21\mu}$.
+
+\subsection{The dual dimension after increasing the order}\label{rec:dual-sec}
+The sampling ranges in part~2 are nonempty exactly when
+$Q\ge\varepsilon$. For fixed size this uses integrality of $N-K$,
+since $\lceil N\varepsilon\rceil\le N-K$ is equivalent to
+$N\varepsilon\le N-K$. Assume this condition, so $r<m$.
+For $m\ge m_0(c_0)$ let
+\[
+ z_{\rm rec}=N^{0.1\mu}=2^{m/10^7}.
+\]
+Equation~\eqref{rec:mzero} gives $c_0\ge1/z_{\rm rec}$. Also $z_{\rm rec}\ge10^6m$,
+by $\exp(x)\ge x^2/2$ at $x=m(\ln 2)/10^7$ and $m\ge10^{24}$.
+For the tail estimates we will use
+\begin{equation}\label{rec:slack}
+ Q\ge\varepsilon\ge N^{-20.1\mu},\qquad
+ 20.1\mu\ln 2<0.000013934<2(0.00264)^2<18\mu .
+\end{equation}
+Here $\ln 2<0.6932$ suffices. Put
+\[
+ \begin{aligned}
+ t_{\rm rec}&=\lfloor44\mu m\rfloor,&
+ C^+&=\mathrm{RM}(r+t_{\rm rec},m),&
+ \rho&=\frac{\dim (C^+)^\perp}{N},\\
+ \delta_p&=\varepsilon/4,& p_i&=R+i\delta_p\quad (1\le i\le3).
+ \end{aligned}
+\]
+In particular $p_3<1$, even at equality $Q=\varepsilon$.
+Let $\pi_j=2^{-m}\binom mj$, extended by zero. Duality gives
+\[
+ Q=\sum_{j\le m-r-1}\pi_j,\qquad
+ \rho=\sum_{j\le m-r-1-t_{\rm rec}}\pi_j .
+\]
+The terms below $0.497m$ in the first sum total at most
+$\exp(-18\mu m)$ by \eqref{app:tails}. Dividing by $Q$ and using
+\eqref{rec:slack} bounds the discarded fraction by
+$\exp(-4\mu m)<1/2$.
+Each retained $j$ contributes at the distinct index $j-t_{\rm rec}$ in the
+second sum. We have
+\[
+ \frac{\pi_{j-t_{\rm rec}}}{\pi_j}
+ =\prod_{h=1}^{t_{\rm rec}}\frac{j-h+1}{m-j+h}
+ \ge \left(\frac{0.496956}{0.503044}\right)^{t_{\rm rec}}\ge N^{-0.8\mu}.
+\]
+Indeed $44\log_2(0.503044/0.496956)\le
+44(0.006088)/(0.496956\cdot 0.69)<0.8$. Thus
+\begin{equation}\label{rec:rho}
+ \rho\ge(Q/2)N^{-0.8\mu}.
+\end{equation}
+For each nonempty coordinate set $U$ the dual rank on $U$ is at
+least $\rho|U|$. Translate a basis of generator columns uniformly in
+the cube. Translation preserves independence. Its expected
+intersection size with $U$ is $\rho|U|$.
+
+\subsection{Two applications of the threshold estimate}\label{rec:two}
+By \eqref{co:derivative} and monotonicity,
+\[
+ \delta_p H_0(p_1)\le\int_R^{p_1}H_0(s)\,ds
+  =\frac{J_C(R)-J_C(p_1)}{N}\le J_C(R)/N .
+\]
+Since $\delta_p=c_0N^{-20\mu}/4$,
+\eqref{rec:square} gives $H_0(p_1)\le32c_0^{-1}N^{-\mu}$.
+Apply Lemma~\ref{co:marks} to the full cube, the case $b=0$ with one
+label and no deleted fibers. Use $C$ and $C^+$ with increment $t_{\rm rec}$.
+Translations preserve both codes and the sampling law, so all sites
+have the same mark probability. Thus
+$\Pr_{p_1}(i\in\mathcal G)=\mathbb E_{p_1}|\mathcal G|/N$.
+By \eqref{co:mark2} this probability is at most
+\begin{equation}\label{rec:marks}
+ \frac{(1-p_1)H_0(p_1)}{\rho}\le 2N^{0.8\mu}H_0(p_1)
+       \le 64c_0^{-1}N^{-0.2\mu}\le64/z_{\rm rec}<1/2.
+\end{equation}
+The factor $1-p_1\le Q$ cancels the small dual rate in
+\eqref{rec:rho}. This cancellation gives uniformity near rate one.
+
+Apply Lemma~\ref{co:threshold} to each mark with $A_{\rm piv}=2^{t_{\rm rec}+1}$.
+Positive nullity implies at least one mark. A union bound gives
+\begin{equation}\label{rec:first}
+ \Pr_{p_2}\{D>0\}
+ \le N\exp(-2^{t_{\rm rec}+1}\delta_p^2/1600)
+ \le N\exp(-z_{\rm rec}^{38}/25600)\le 1/2.
+\end{equation}
+In fact $2^{t_{\rm rec}+1}\ge N^{44\mu}$ and $\delta_p^2\ge N^{-40.2\mu}/16$.
+Subtracting the exponents leaves $3.8\mu$, so the exponent in the
+first bound is at least $z_{\rm rec}^{38}/25600\ge\ln(2N)$.
+The union bound needs no independence among marks.
+
+Now consider the event $\{D>0\}$ itself.
+If any insertion eliminates ambiguity, the old defect equals one.
+There is then a unique nonzero residual word. Its support is exactly
+the set of absent pivotal positions. This is the minimum-distance
+argument of Tillich and Z\'emor~\cite[Lemma~5.1]{tz}.
+By Lemma~\ref{co:rm} the support has size at least $d_r=2^{m-r}$.
+Equation~\eqref{rec:first} supplies the required starting probability.
+Apply Lemma~\ref{co:threshold} again to obtain
+\begin{equation}\label{rec:second}
+ \Pr_{p_3}\{D>0\}\le\exp(-d_r \delta_p^2/1600).
+\end{equation}
+
+\subsection{An exponent uniform in the order}
+For $r\ge m/2$, \eqref{app:tails} implies
+\[
+ c_0 N^{-\gamma}\le Q\le\exp(-2(r+1-m/2)^2/m).
+\]
+Take logarithms and use \eqref{rec:slack}. Then
+$2(r+1-m/2)^2/m\le20.1\mu m\ln2<2(0.00264)^2m$.
+Thus $r/m\le0.50264$, which holds also when $r<m/2$. It follows that
+$d_r\ge N^{0.49736}$. Consequently,
+\[
+ \frac{d_r\delta_p^2}{1600}
+ \ge\frac{N^{0.49736-40.2\mu}}{25600}
+ = N^{0.49731}\frac{z_{\rm rec}^{98}}{25600}\ge N^{0.49731}.
+\]
+Monotonicity extends \eqref{rec:second} to all $p\ge p_3$, in particular
+to $p\ge R+\varepsilon$.
+
+\lead{Transferring the tail to a fixed count.}
+Write $f(j)$ for the failure probability of a uniform $j$-set.
+The ordering coupling makes $f$ nonincreasing. For a feasible $\ell$,
+let $Z_3\sim\operatorname{Bin}(N,p_3)$. The last quarter of the gap
+gives $\ell-\mathbb E Z_3\ge N\delta_p$. Chebyshev's inequality yields
+\[
+ \Pr(Z_3>\ell)\le1/(4N\delta_p^2)\le4N^{-1+40.2\mu}\le4/z_{\rm rec}<1/2 .
+\]
+On every layer $j\le\ell$, failure has probability at least $f(\ell)$.
+Thus conditioning on the sample size gives
+\[
+ \Pr_{p_3}\{D>0\}=\sum_j\Pr(Z_3=j)f(j)
+ \ge \Pr(Z_3\le\ell)f(\ell)\ge f(\ell)/2.
+\]
+We have $N^{0.49731}-N^{0.4973}=N^{0.4973}(z_{\rm rec}^{100}-1)\ge\ln 2$.
+Hence $f(\ell)\le 2\exp(-N^{0.49731})\le\exp(-N^{0.4973})$.
+This proves Proposition~\ref{reduction}.\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $m\ge m_0(c_0)$. Put $a=\min(R,1-R)$.
+If $a\le N^{-1/8000000}$, Proposition~\ref{co:exterior} gives \eqref{input}.
+Otherwise $r<m$ and the comparison of Section~\ref{si:comparison}
+applies. By \eqref{bl:basics},
+\[
+ w_0\le4N^{-25.76\mu}a^{1.6}\le4N^{-21\mu}.
+\]
+Equation~\eqref{si:critical} gives \eqref{input}, since $1+\ln2<2$.
+Proposition~\ref{reduction} now supplies both conclusions.
+\end{proof}
+
+\appendices
+\section{A finite-difference proof of the support bound}\label{app:diff}
+The integral in Section~\ref{recovery} and the identity
+$\mathbb E_q|V|=(1-q)nH_0(q)$ imply
+$(q-p)\mathbb E_q|V|\le(1-q)(J_H(p)-J_H(q))$ for $p\le q$.
+Here is the direct argument used for this step in Lean.
+For a set $S$, write $\mathbb E_{S,p}$ for sampling each site of $S$
+with probability $p$. All other sites are absent.
+Let $g_i$ be decreasing and satisfy
+$g_i(O)\le f(O)-f(O\cup\{i\})$. For $0\le p\le q\le 1$,
+\[
+ (q-p)\sum_{i\in S}\mathbb E_{S,q}g_i
+ \le (1-q)(\mathbb E_{S,p}f-\mathbb E_{S,q}f).
+\]
+The empty case is immediate. To add $j\notin S$, put
+$f_0=f$ and $f_1(O)=f(O\cup\{j\})$. Define $g_{i,0},g_{i,1}$
+in the same way. Apply induction to the two sections with weights
+$1-q,q$. The remaining term on the right is
+$(q-p)(1-q)\mathbb E_{S,p}(f_0-f_1)$.
+It covers the new term on the left because $g_{j,1}\le0$ and
+\[
+ \mathbb E_{S\cup\{j\},q}g_j
+ \le (1-q)\mathbb E_{S,q}g_j
+ \le (1-q)\mathbb E_{S,p}g_j
+ \le (1-q)\mathbb E_{S,p}(f_0-f_1).
+\]
+For $f(O)=D(O)$ take $g_i(O)=\mathbf 1\{i\in V(O)\}$.
+Adding an active site strictly reduces the kernel dimension.
+Taking $S$ to be the full cube, $p=R$ and $q=p_1$ gives
+$\delta_p\mathbb E_{p_1}|V|\le(1-p_1)J_C(R)$.
+
+\lead{Counting marks on one information set.}
+Here is a direct variant of \eqref{rec:marks}. Put $d=m-1-r-t_{\rm rec}$.
+By \eqref{rec:rho} the raised dual is nonzero, so $d\ge0$.
+Let $\mathcal I$ be the set of points of weight at most $d$. It is an
+information set for $\mathrm{RM}(d,m)=(C^+)^\perp$. Indeed, evaluation
+there recovers the coefficients in increasing order of degree.
+In particular $|\mathcal I|=N\rho$. Fix a mask. Use generator columns of the raised dual. The columns on $\mathcal G\cap \mathcal I$
+are independent and lie in the span on $V$. Thus
+$|\mathcal G\cap \mathcal I|\le |V|$. Every coordinate has the same mark probability
+by translation invariance. Taking expectations gives
+\[
+ N\rho\,\Pr_{p_1}\{i\in\mathcal G\}\le\mathbb E_{p_1}|V|.
+\]
+Together with the finite-difference estimate this gives
+$\delta_p N\rho\,\Pr_{p_1}\{i\in\mathcal G\}\le(1-p_1)J_C(R)$.
+
+\section{Probability estimates}\label{app}
+For $Z\sim\operatorname{Bin}(n,1/2)$, $n\ge1$, the moment bound
+in \eqref{co:tails} and Markov's inequality at $\pm 4u/n$ give
+\begin{equation}\label{app:tails}
+ \max\{\Pr(Z-n/2\ge u),\Pr(Z-n/2\le-u)\}
+ \le e^{-2u^2/n}\qquad(u\ge0).
+\end{equation}
+Finally, $Z_p\sim\operatorname{Bin}(n,p)$ has variance $np(1-p)\le n/4$.
+Cauchy--Schwarz and Chebyshev's inequality imply
+\begin{equation}\label{app:count}
+ \mathbb E|Z_p-np|\le\sqrt n/2,\qquad
+ \Pr(|Z_p-np|\ge t)\le n/(4t^2)\quad(t>0).
+\end{equation}
+\section{Notation and scope of the formal proof}\label{app:notation}
+
+\subsection{Parameter guide}
+The original code has parameters $(N,K,R)$. On a surviving code $H$
+of length $n$ and rate $R_H$, the quantities $J_H,X_H,F_H,B_H$
+in \eqref{co:cuts} are measured in units of rank. Divide by $n$ to
+compare different lengths. In particular $x_H=X_H/n$ and
+$e_H(p)=x_H(p)-(p-R_H)_+$. The sets $V$ and $T$ are random.
+They consist of undetermined sites and observed sites participating
+in a dependency, respectively. The retained set
+$T_{\rm ret}$ in the two inductions is deterministic.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabular}{@{}p{0.20\linewidth}p{0.615\linewidth}p{0.13\linewidth}@{}}
+\toprule
+Symbol & Meaning and scale & Defined in\\
+\midrule
+$\mu,\gamma,\varepsilon$ & $10^{-6}$, $20\mu$, and the density gap $c_0N^{-\gamma}$ & \ref{result}\\
+$m_0(c_0)$ & $\max\{10^{24},\lceil10^7\log_2(1/c_0)\rceil\}$ & \eqref{rec:mzero}\\
+$\varepsilon_{\rm B}$ & BLRS redundancy parameter, at most $1-R$ & Cor.~\ref{blrs-cor}\\
+$a,\lambda,W$ & $\min(R,1-R)$, $\log_2(1/a)$, $\sqrt{m\lambda}$ in the central range & \ref{ov:marks}\\
+$b,d,M,f$ & $b=28\mu m+5\lambda+O(1)$ rounded down to an even integer,
+$d=m-b$, $M=2^b$ labels and $f=2^d$ sites per fiber & \ref{ov:fibers}, \ref{ov:gain}\\
+$w_0,w_*$ & $2^{-0.92b+3\lambda}$ initially and $2^{-0.042W}$ required at the endpoint & \ref{ov:end}\\
+$w_h$ & Actual width after $h$ deletions, always at least $w_0$ & \eqref{si:width}\\
+$a_p,t,\beta$ & $\min(p,1-p)$, order increment $\lfloor0.088W\rfloor$ and contraction fraction $2^{-0.0008W}$ for a mixed minor & Lem.~\ref{co:comparison}\\
+$e_\star$ & $2^{-0.043W}$, bound for excess per site & Lem.~\ref{co:comparison}\\
+$\Delta_m(t),\xi_m$ & $128m\,2^{-t/2}$ and $\exp(-4m^2)$, density cost and tail error. Replace $m$ by $d$ on a free cube & \ref{ov:marks}\\
+$\epsilon_{\rm out}$ & $N^{-21\mu}$, target scale for exterior rates & \ref{co:outer}\\
+\midrule
+$A,\theta,h_*$ & $0.039W$, $2^{-A}$ and $\lfloor M\theta\rfloor$ deletions & \eqref{bl:scales}\\
+$\delta,u,\kappa$ & $b/m$, $7b$ cell bits and gain coefficient $2^{-16}a$ & \eqref{bl:scales}, \ref{ov:gain}\\
+$j_0,U_0,\omega$ & $\lfloor b/2+0.08A\rfloor$, $M2^{-0.85A}$ and $a/5000$ in the safety condition & \eqref{bl:scales}, \eqref{bl:safe}\\
+$\mathfrak{s}$ & $\sqrt m/10^4$, slack in binary exponents & \eqref{bl:slack}\\
+$\nu_0,j_{\rm gap}$ & $W/m$ and $\lfloor0.0031W\rfloor$ for the binomial tail & \ref{bl:binsec}\\
+$\sigma$ & $(d-u)/(d+u)$ in the second moment of cell rates & \ref{bl:binsec}\\
+$t_z,L_z$ & Least label degree isolating $z$ on the minor and the supported rate $P_d(r_0-t_z)$ & \eqref{bl:slab}\\
+$\Lambda_i,\tau_i$ & $\log_2(M/i)$ and tolerance $2^{-3\lambda-400\delta\Lambda_i}$ & \eqref{bl:tau}\\
+$q,B_{\rm cls}$ & Collision bound $2^{-u}$ and class parameter $2^{u/3}$ & \ref{bl:avg}, \ref{bl:local}\\
+$\chi_z,s$ & Span probability on fiber $z$ and average slope $x'_H(p)$ & \ref{ov:smooth}\\
+$z_{\rm rec}$ & $N^{0.1\mu}$, with $c_0\ge1/z_{\rm rec}$ at the stated threshold & \ref{rec:dual-sec}\\
+$Q,\rho,t_{\rm rec}$ & $1-R$, raised dual rate, and final order shift $\lfloor44\mu m\rfloor$ & \ref{rec:dual-sec}\\
+$\delta_p,p_i$ & Recovery increment $\varepsilon/4$ and $R+i\delta_p$ for $i=1,2,3$ & \ref{rec:dual-sec}\\
+\bottomrule
+\end{tabular}\endgroup
+
+\subsection{What the formal statement says}\label{app:formal-scope}
+
+A point in the formalization is the set of its nonzero coordinates.
+For such a point $x$, the monomial indexed by $I$ equals one exactly
+when $I\subseteq x$. This explains the subset test in \texttt{RM.eval}.
+The map \texttt{RM.test} restricts evaluation to the observed set.
+Its image has dimension \texttt{RM.obsRank} and its kernel has
+dimension \texttt{RM.defect}.
+
+The conclusion \texttt{RM.paper} of \texttt{RM.main\_theorem} spells
+out four finite sums. For independent observations the weight of $O$
+is $p^{|O|}(1-p)^{N-|O|}$. For a fixed count $\ell$ it is
+$1/\binom N\ell$ on sets of size $\ell$ and zero elsewhere.
+The first two sums average $K-\operatorname{rank}G_O$. The last two
+average the indicator that two distinct messages agree on $O$.
+The theorem chooses the length threshold after $c_0$ and before $r$.
+The additional theorem \texttt{RM.Explicit.main\_theorem} proves
+the four bounds at the specific threshold \eqref{rec:mzero}.
+Its definition \texttt{RM.Explicit.cutoff} takes the ceiling into the
+natural numbers. Truncating a negative ceiling to zero has no effect
+on the maximum with $10^{24}$. The proof uses
+\texttt{RM.Explicit.power\_bound}, whose numerical hypotheses are
+$m\ge 10^{24}$ and $1\le c_0N^{1/10^7}$.
+The input \texttt{RM.square\_all} needs only $m\ge 10^{24}$.
+
+Two restatements help check the interpretation. In
+\texttt{RM.ExternalAudit.direct} the evaluation map and the collision
+event are written out again. After unfolding definitions the main
+theorem has the required type. In \texttt{RM.Specification.full},
+evaluation uses the products in \eqref{eval} and the defect is the
+dimension of the space of polynomials vanishing on $O$.
+The proofs of \texttt{evaluation}, \texttt{nullity} and \texttt{failure}
+in that namespace connect these definitions to the first formulation.
+Both restatements reuse the main proof.
+
+\subsection{Finding the arguments in Lean}\label{app:formal-map}
+
+The entries below omit the common prefix \texttt{RM.}. The separate namespace \texttt{Limits} is written in full. Each row gives
+declarations for the indicated argument. Some formal statements
+specialize a lemma to the case needed later. For a history,
+\texttt{History.Plan} numbers the first deletion zero. If $Z$ is the
+set already shortened, the rank of the surviving columns in $O$ is
+$\operatorname{rank}G_{Z\cup O}-\operatorname{rank}G_Z$.
+This is the rank of evaluation on $O$ restricted to the kernel
+of evaluation on $Z$.
+
+\begingroup
+\small
+\newcommand{\rmMapRow}[2]{%
+  \par\addvspace{4pt}\noindent
+  \parbox[t]{0.192\linewidth}{\raggedright\bfseries #1}\hfill
+  \parbox[t]{0.792\linewidth}{\raggedright #2\strut}\par}
+\rmMapRow{Theorem~\ref{main}}{%
+  \texttt{Explicit.main\_theorem} gives the stated cutoff via
+  \texttt{Explicit.power\_bound}. The existence version
+  \texttt{main\_theorem} follows from \texttt{uniform\_scaling} by
+  \texttt{uniform\_iff}. The equivalence at a fixed order is
+  \texttt{paper\_iff}.}
+\rmMapRow{Corollary~\ref{blrs-cor}}{%
+  \texttt{conjecture14\_proved}, \texttt{remark15\_proved} and
+  \texttt{conjecture16\_proved} give the three probability bounds.
+  For the common cutoff $10^{24}$, see \texttt{Limits.finite14},
+  \texttt{Limits.finite15} and \texttt{Limits.finite16} in the
+  supplementary file \texttt{checks/Limits.lean}.
+  \texttt{ExternalAudit.floor\_count} also treats a floor.}
+\rmMapRow{Proposition~\ref{reduction}}{%
+  \texttt{recovery\_from\_mean} assumes \texttt{Square} at the given
+  order. Its explicit version is \texttt{Explicit.recovery\_from\_mean}. The former uses \texttt{means}, \texttt{initial}, \texttt{mark\_to\_block},
+  \texttt{block\_tail} and \texttt{transfer\_event}.}
+\rmMapRow{Lemma~\ref{co:rm}}{%
+  \texttt{Pivotal.rm\_dual} covers $0\le r<m$.
+  \texttt{Pivotal.rm\_weight}, \texttt{Pivotal.rm\_weight\_attained}
+  and \texttt{Pivotal.interpolate} give the distance and interpolation.}
+\rmMapRow{Lemma~\ref{co:comparison}}{%
+  \texttt{Coarse.Piece.mixture} computes dimensions.
+  \texttt{Coarse.Piece.center\_bound} and \texttt{Coarse.Piece.shifted}
+  give the two inductions. \texttt{History.Contact.window\_schedule}
+  supplies their numerical parameters.}
+\rmMapRow{Lemma~\ref{co:marks}}{%
+  \texttt{Pivotal.mark\_pivots} gives the pivotal count.
+  \texttt{Coarse.Piece.expected\_mark} bounds the sum on a minor.
+  The full-cube estimate uses \texttt{Pivotal.mark\_vs\_active}
+  in place of the general rank hypothesis in \eqref{co:mark2}.}
+\rmMapRow{Lemma~\ref{co:threshold}}{%
+  \texttt{Iso.differential} gives the derivative inequality.
+  \texttt{threshold} applies \texttt{Iso.integrated} to
+  \texttt{Iso.rootProfile}.}
+\rmMapRow{Lemma~\ref{co:shift}}{%
+  \texttt{History.Contact.window\_pair} and
+  \texttt{History.Contact.window\_raise} give the two binomial bounds.}
+\rmMapRow{Lemma~\ref{co:cell}}{%
+  \texttt{Transitive.floor\_int} covers every integer order.
+  \texttt{Transitive.tail\_density} gives the simpler density condition.}
+\rmMapRow{Proposition~\ref{co:exterior}}{%
+  \texttt{square\_exterior} proves the exterior case of \eqref{input}.}
+\rmMapRow{Lemma~\ref{bl:dim}}{%
+  \texttt{Small.dimension\_bound} and \texttt{Small.power\_bound}
+  yield the estimate used in \texttt{History.Contact.small}.}
+\rmMapRow{Lemma~\ref{bl:regular}}{%
+  \texttt{History.Guard.Sparse.start} initializes safety.
+  \texttt{History.Guard.Safe.avoid} bounds the number of forbidden labels.}
+\rmMapRow{Lemma~\ref{bl:bin}}{%
+  \texttt{History.Contact.cutoff\_tail} and
+  \texttt{History.Contact.free\_rate} give \eqref{bl:lower}.
+  \texttt{History.Margin.binomial} gives both margins in \eqref{bl:margin}.}
+\rmMapRow{Proposition~\ref{bl:historycut}}{%
+  \texttt{History.Plan.Secure.rank} and
+  \texttt{History.Plan.Secure.shortening} give the cut bounds.
+  For the selected fiber, \texttt{History.Plan.Secure.order\_bound},
+  \texttt{History.Plan.fiberRank\_eq} and \texttt{History.Plan.supported}
+  give the order constraint, ranks on all subsets and rate.}
+\rmMapRow{Lemma~\ref{bl:couple}}{%
+  \texttt{Noise.Flags.covariance\_bound} and
+  \texttt{Noise.Test.comparison} control the replacement error.
+  \texttt{History.Plan.coupling} applies the comparison at a contact.}
+\rmMapRow{Lemma~\ref{bl:overlap}}{%
+  \texttt{Overlap.first\_moment} and \texttt{Overlap.second\_moment}
+  average over the binomial weight of a uniform cell label.}
+\rmMapRow{Proposition~\ref{bl:gainprop}}{%
+  At a selected contact, \texttt{History.LocalData.thinned} and
+  \texttt{Overlap.gain} give the rank estimate.
+  \texttt{Overlap.Margins.coefficient} gives strict positivity.
+  \texttt{History.LocalData.rank\_loss} combines the gain with projection.}
+\rmMapRow{Section~\ref{si:comparison}}{%
+  \texttt{History.Plan.central\_contacts} supplies a single history.
+  \texttt{History.Plan.last\_three} verifies its endpoint.
+  \texttt{Signed.Step.improves} and \texttt{Signed.finite\_comparison}
+  propagate the comparison. \texttt{central\_fibers} and
+  \texttt{critical\_iid} give the central case of \texttt{square\_all}.}
+\endgroup
+
+\lead{Where the proofs differ.}
+For the transition from the critical mean to a single mark in
+Section~\ref{recovery}, the formal proof uses
+\texttt{Support.finite\_difference} and \texttt{support\_difference}.
+With $p\le q$ these give
+\[
+ (q-p)\mathbb E_q|V|\le (1-q)\bigl(J_C(p)-J_C(q)\bigr).
+\]
+Counting marks on one information set as in Appendix~\ref{app:diff} gives
+\texttt{Pivotal.mark\_bound\_rate}. Taking $q=p_1$ retains the factor $1-p_1$ needed near rate one. The corresponding support inequality on a
+minor is \texttt{Coarse.Piece.support\_diff}. Derivatives still enter
+the threshold estimate and the contact argument, for example in
+\texttt{History.Plan.red\_deriv}. For the fixed sample size, Lean
+conditions on the number of observations in \texttt{transfer\_mean}
+and \texttt{transfer\_event}.
+
+\lead{Scope and trust.}
+Checking the source requires the Lean kernel and the intended
+interpretation of the definitions used in the statement, including
+Mathlib's finite-dimensional rank, real powers and exponential.
+The supplementary files pin Lean 4.33.1 and a Mathlib revision.
+The recorded axiom audit allows \texttt{propext}, \texttt{Quot.sound}
+and \texttt{Classical.choice}. A second checker, Nanoda, checks the
+declarations in the exported proof stream. Relating that check to the
+source also requires a faithful export by \texttt{lean4export}.
+A successful replay alone cannot verify the interpretation of the
+definitions or the correspondence of every displayed argument with
+a proof term. Historical claims and the operation count for elimination
+lie outside the formal theorem.
+
+\lead{How to inspect the proof.}
+Start with \texttt{Explicit.main\_theorem} and unfold \texttt{paper}.
+Check the quantifiers, the two sampling weights and the event in
+the last two bounds. To see how the two stages fit together, read \texttt{Explicit.power\_bound}.
+It passes the estimate from \texttt{square\_all} to
+\texttt{Explicit.recovery\_from\_mean}. Thus the two parts of the
+argument can be read separately. The offline index links these names
+to their source lines. Its arrows record references in exported terms,
+including type annotations. The reproduction instructions describe
+how to check the terms themselves.
+
+\clearpage
+\section*{Acknowledgment}
+\lead{Use of artificial intelligence.}
+The author used Astra-6.3-max to explore proof strategies, develop
+and check derivations in Sections~IV--IX and Appendices~A and~B,
+draft and revise the abstract, Sections~I--IX and Appendices~A--C,
+and write and test the supplementary Lean proofs and verification
+scripts. Gemini-4-Neon-Xhigh, accessed through Antigravity,
+also helped draft the abstract and the technical overview in Section~III.
+
+The author identified the research problem, wrote the initial prompts,
+monitored the agents' progress in real time, suggested theoretical
+directions as needed, and designed the machine verification protocol.
+The author is responsible for reviewing the entire manuscript and
+verifying the proofs and computational results, and takes full
+responsibility for the paper and its supplementary materials.
+
+\begin{thebibliography}{13}
+\small
+\bibitem{asw}
+E. Abbe, A. Shpilka, and A. Wigderson,
+``Reed--Muller codes for random erasures and errors,''
+\emph{IEEE Trans. Inf. Theory}, vol. 61, no. 10, pp. 5229--5252, Oct. 2015.
+\doi{10.1109/TIT.2015.2462817}.
+\bibitem{assy}
+E. Abbe, O. Sberlo, A. Shpilka, and M. Ye,
+\href{https://www.cs.tau.ac.il/~shpilka/publications/AMSS23.pdf}{``Reed--Muller codes,''}
+\emph{Found. Trends Commun. Inf. Theory}, vol. 20, nos. 1--2, pp. 1--156, 2023.
+\bibitem{kk}
+S. Kudekar, S. Kumar, M. Mondelli, H. D. Pfister, E. \c Sa\c so\u glu,
+and R. L. Urbanke, ``Reed--Muller codes achieve capacity on erasure
+channels,'' \emph{IEEE Trans. Inf. Theory}, vol. 63, no. 7,
+pp. 4298--4316, 2017.
+\href{https://doi.org/10.1109/TIT.2017.2673829}{doi:10.1109/TIT.2017.2673829}.
+\bibitem{blrs}
+J. B{\l}asiok, P. Lou, A. Rosen, and M. Sudan,
+``Expanders meet Reed--Muller: Easy instances of noisy $k$-XOR,''
+\href{https://arxiv.org/pdf/2604.04188v2\#page=9}{arXiv:2604.04188v2},
+2026.
+See also \href{https://eprint.iacr.org/2026/664}{Cryptology ePrint Archive, Paper 2026/664}.
+\bibitem{hk}
+H. Hassani, S. Kudekar, O. Ordentlich, Y. Polyanskiy, and R. Urbanke,
+``Almost optimal scaling of Reed--Muller codes on BEC and BSC channels,''
+in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2018, pp. 311--315.
+\doi{10.1109/ISIT.2018.8437453}.
+\bibitem{rp}
+G. Reeves and H. D. Pfister, ``Reed--Muller codes on BMS channels
+achieve vanishing bit-error probability for all rates below capacity,''
+\emph{IEEE Trans. Inf. Theory}, vol. 70, no. 2, pp. 920--949, Feb. 2024.
+\doi{10.1109/TIT.2023.3286452}.
+\bibitem{psz}
+H. D. Pfister, O. Sprumont, and G. Z\'emor, ``From bit to block:
+Decoding on erasure channels,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory},
+2025, pp. 1--6. \doi{10.1109/ISIT63088.2025.11195698}.
+\bibitem{as}
+E. Abbe and C. Sandon, ``A proof that Reed--Muller codes achieve Shannon
+capacity on symmetric channels,'' in \emph{Proc. IEEE FOCS}, 2023, pp. 177--193.
+\doi{10.1109/FOCS57990.2023.00020}.
+\bibitem{assv}
+E. Abbe, C. Sandon, V. Shashkov, and M. Viazovska,
+``Polynomial Freiman--Ruzsa, Reed--Muller codes and Shannon capacity,''
+\href{https://arxiv.org/abs/2411.13493v2}{arXiv:2411.13493v2}, Feb. 2026.
+\bibitem{gx}
+V. Guruswami and P. Xia, ``Polar codes: Speed of polarization and polynomial
+gap to capacity,'' \emph{IEEE Trans. Inf. Theory}, vol. 61, no. 1, pp. 3--16,
+Jan. 2015. \doi{10.1109/TIT.2014.2371819}.
+\bibitem{tz}
+J.-P. Tillich and G. Z\'emor,
+``Discrete isoperimetric inequalities and the probability of a decoding error,''
+\emph{Combin. Probab. Comput.}, vol. 9, no. 5, pp. 465--479, 2000.
+\href{https://doi.org/10.1017/S0963548300004466}{doi:10.1017/S0963548300004466}.
+\bibitem{bobkov}
+S. G. Bobkov, ``An isoperimetric inequality on the discrete cube, and an
+elementary proof of the isoperimetric inequality in Gauss space,''
+\emph{Ann. Probab.}, vol. 25, no. 1, pp. 206--214, 1997.
+\href{https://doi.org/10.1214/aop/1024404285}{doi:10.1214/aop/1024404285}.
+\bibitem{bonami}
+A. Bonami, ``\'Etude des coefficients de Fourier des fonctions de
+$L^p(G)$,'' \emph{Ann. Inst. Fourier}, vol. 20, no. 2,
+pp. 335--402, 1970.
+\href{https://doi.org/10.5802/aif.357}{doi:10.5802/aif.357}.
+\end{thebibliography}

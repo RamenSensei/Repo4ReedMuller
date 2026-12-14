@@ -1,0 +1,11 @@
+{
+  "name": "RM.main_theorem",
+  "line": 4810383,
+  "old_value": 4557609,
+  "new_value": 4541903,
+  "different_lines": [
+    4810383
+  ],
+  "broken_sha256": "72d7074fff9779aeac4ad22bf9b806930a6fe1bf7e1d824bfb6b8b00da963d55",
+  "original_sha256": "07b4b59825f964ec28191b064153c5da3c13aa2bd1807a54e1891f2bb6c13d8a"
+}

@@ -1,0 +1,57 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": 108,
+  "public_theorem_roots": 1286,
+  "roots_exported": 1286,
+  "nanoda_checked": 36859,
+  "export_sha256": "07b4b59825f964ec28191b064153c5da3c13aa2bd1807a54e1891f2bb6c13d8a",
+  "export_bytes": 258972693,
+  "exporter_sha256": "e775ccfbe86c08fa9fea1ec1fe45c46ed168cf48236ff8ba429aa28b05c0623e",
+  "nanoda_sha256": "44ad2c8398f1b6508cb1248fd35c067e924ff45b14b6a715667a17fc22a87b8f",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "negative_lean_exit": 1,
+  "negative_nanoda_exit": 101,
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorem_status": "unconditional",
+  "main": "RM.main_theorem",
+  "selected_checked_declarations": [
+    "RM.Explicit.main_theorem",
+    "RM.lower_mean",
+    "RM.square_all",
+    "RM.central_fibers",
+    "RM.uniform_scaling",
+    "RM.main_theorem",
+    "RM.conjecture14_proved",
+    "RM.conjecture16_proved",
+    "RM.remark15_proved",
+    "RM.History.Plan.central_contacts",
+    "RM.History.Plan.last_three",
+    "RM.History.Plan.coupling",
+    "RM.Noise.Test.comparison",
+    "RM.Coarse.Piece.shifted",
+    "RM.square_exterior",
+    "RM.Coarse.Piece.mixture",
+    "RM.threshold",
+    "RM.recovery_from_mean",
+    "RM.extended_exterior",
+    "RM.mask_duality",
+    "RM.critical_duality",
+    "RM.lower_nonempty"
+  ]
+}

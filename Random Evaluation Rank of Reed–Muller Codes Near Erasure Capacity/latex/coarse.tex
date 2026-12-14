@@ -1,0 +1,856 @@
+\section{Rank, shortening, and residual support}\label{co:linear}
+
+In this section all ranks and dimensions are over $\mathbb F_2$.
+A generator matrix has as rows a basis of the code. Its column at
+a coordinate records the linear functional that evaluates a message
+there. The dual $H^\perp$ consists of vectors having zero dot product
+with every word in $H$. Such a vector is a linear relation among
+the generator columns, also called a parity check.
+
+Let $H\subseteq\mathbb F_2^E$ be a linear code of length $n=|E|$.
+For $U\subseteq E$, let $H|_U$ be the restriction of $H$ to $U$.
+This operation punctures the coordinates in $E\setminus U$.
+Let $H[U]$ be the restriction to $U$ of the words that vanish on
+$E\setminus U$. This operation shortens on $E\setminus U$.
+Write $r_H(U)=\dim(H|_U)$ and $k_H(U)=\dim H[U]$.
+Thus $r_H(U)$ is the rank of the generator columns indexed by $U$.
+Rank--nullity gives
+\begin{equation}\label{co:rank}
+ k_H(U)=\dim H-r_H(E\setminus U),
+ \qquad k_{H^\perp}(U)=|U|-r_H(U).
+\end{equation}
+For the first identity, restrict a word to $E\setminus U$.
+The kernel consists exactly of the words supported in $U$, which we
+identify with their restrictions to $U$ by extending them by zero.
+For the second, multiply the generator submatrix on $U$ by a column
+vector of length $|U|$. Its kernel consists of all linear relations
+among those columns. For example, in the length-three repetition code
+$\{000,111\}$, puncturing one coordinate leaves dimension one, while
+shortening on the same coordinate leaves dimension zero.
+
+\subsection{Random and deterministic defects}
+
+Let $O$ contain each coordinate independently with probability $p$.
+Write $O^c=E\setminus O$. Define
+\begin{equation}\label{co:cuts}
+\begin{aligned}
+ J_H(p)&=\mathbb E k_H(O^c), &
+ X_H(p)&=\mathbb E[|O|-r_H(O)],\\
+ F_H(p)&=\max_{U\subseteq E}\{k_H(U)-p|U|\}, &
+ B_H(p)&=\max_{U\subseteq E}\{p|U|-r_H(U)\}.
+\end{aligned}
+\end{equation}
+For $n>0$ put $R_H=\dim H/n$ and $x_H=X_H/n$.
+All four quantities in \eqref{co:cuts} are unnormalized. They vanish
+for the empty code of length zero. We omit the subscript $H$ when clear.
+
+The expected residual dimension $J$ and the expected number $X$ of
+redundant equations satisfy
+\begin{equation}\label{co:excess}
+ J-X=F-B=\dim H-pn,\qquad
+ \mathcal E_H(p):=J-F=X-B\ge 0.
+\end{equation}
+The first difference follows by subtracting the two random counts
+before taking expectations. For the deterministic difference put
+$T=E\setminus U$. Then
+\[
+ k_H(U)-p|U|=\dim H-pn+p|T|-r_H(T).
+\]
+Taking the maximum over $U$ is the same as taking it over $T$.
+For each fixed $U$, we have $r_H(O)\le r_H(U)+|O\setminus U|$.
+Taking expectations gives $X\ge p|U|-r_H(U)$.
+Thus $F$ measures a deterministic obstruction to recovery.
+The excess $\mathcal E_H$ measures the cost of random sampling beyond
+this obstruction. By \eqref{co:rank}, replacing $(H,p)$ with
+$(H^\perp,1-p)$ interchanges $J$ with $X$ and $F$ with $B$.
+It preserves the excess.
+
+Assume $n>0$ for the rest of this section. For each coordinate $i$, let $h_i(p)$ be the probability that its
+column lies outside the span of the columns on $O\setminus\{i\}$.
+Let $H_0(p)=n^{-1}\sum_{i\in E}h_i(p)$. Then
+\begin{equation}\label{co:derivative}
+ -J'(p)/n=H_0(p),\qquad x_H'(p)=1-H_0(p).
+\end{equation}
+To see this, give each coordinate its own observation probability.
+Every expected function of $O$ is affine in each probability separately.
+The partial derivative at $i$ is the expected change on inserting $i$
+instead of omitting it. Sum these derivatives along the diagonal.
+Rank increases by one exactly on the event defining $h_i$.
+Adding observations enlarges each tested span. Hence $H_0$ is
+nonincreasing. The corresponding average for the dual at $1-p$
+equals $1-H_0(p)$ by differentiation of $X_H(p)=J_{H^\perp}(1-p)$.
+
+For example, if the generator has two equal nonzero columns and no
+others, each is new precisely when its partner is absent. Thus
+$H_0(p)=1-p$ and $J_H(p)=(1-p)^2$, in agreement with
+\eqref{co:derivative} for $n=2$. In general $J_H(1)=0$, so
+$J_H(p)/n=\int_p^1H_0(u)\,du$.
+
+Let $V$ be the union of supports of the words in $H$ that vanish on $O$.
+A coordinate $i$ belongs to $V$ precisely when it is absent and its
+column passes the preceding test. Indeed, a linear functional can
+annihilate the other observed columns and take value one at $i$ exactly
+when this column lies outside their span. The test is independent of
+the observation at $i$. Thus
+\begin{equation}\label{co:support}
+ \mathbb E|V|=(1-p)nH_0(p).
+\end{equation}
+
+\subsection{Interpolation on small sets}
+
+\begin{lemma}\label{co:rm}
+Use the zero code for negative order and the full space for order at
+least $s$. Then
+$\mathrm{RM}(j,s)^\perp=\mathrm{RM}(s-1-j,s)$.
+For $0\le j\le s$ the minimum distance is $2^{s-j}$.
+For any integer $t\ge0$, polynomials of degree at most $t$ realize
+every binary assignment on fewer than $2^{t+1}$ distinct points
+of $\mathbb F_2^s$.
+\end{lemma}
+\begin{proof}
+The inner product of $x_I$ and $x_J$ on the cube is
+$2^{s-|I\cup J|}$ modulo two. It vanishes unless $I\cup J=[s]$.
+This proves orthogonality at the two complementary orders. Matching
+each monomial with its complementary index set shows that the
+dimensions add to $2^s$.
+
+For distance, the two extreme orders $0$ and $s$ are immediate.
+For $0<j<s$, write the polynomial as $g+x_sh$ in the last variable.
+If $h=0$, a nonzero $g$ contributes twice its weight in $s-1$ variables.
+Otherwise the two halves $g$ and $g+h$ differ on the support of $h$.
+Induction gives the bounds $2\cdot 2^{s-1-j}$ and
+$2^{(s-1)-(j-1)}$, respectively. A monomial of degree $j$
+attains the bound.
+
+For $t<s$, failure of interpolation would yield a nonzero linear
+relation on the prescribed columns. Extending by zero gives a dual
+word of weight below $2^{t+1}$, a contradiction. For $t\ge s$ the
+code is full.
+\end{proof}
+
+\section{A rank estimate for mixed minors}\label{co:free}\label{sec:co}
+
+Split the $m=b+d$ variables into a label $y\in\mathbb F_2^b$ and
+a free vector $x\in\mathbb F_2^d$. A \emph{fiber} consists of the
+points with a common label. Partition the labels into $Y,S,P$.
+Keep the fibers in $Y$, shorten on those in $S$ and puncture those
+in $P$. The resulting mixed minor of $\mathrm{RM}(j,m)$ is
+\begin{equation}\label{co:product}
+ \begin{aligned}
+ H^{(j)}
+ &=\{f|_{Y\times\mathbb F_2^d}: f\in\mathrm{RM}(j,m),\
+                  f|_{S\times\mathbb F_2^d}=0\}\\
+ &=\left\{(y,x)\mapsto\sum_{I\subseteq[d]}x_Iv_I(y)
+       \ \middle|\ v_I\in V_{j-|I|}\right\},\\
+ V_k&=\{g|_Y:g\in\mathrm{RM}(k,b),\ g|_S=0\}.
+ \end{aligned}
+\end{equation}
+Indeed, vanishing on one fiber means that every free monomial has
+zero coefficient at its label. Each coefficient can be chosen
+independently. The length is $n=|Y|2^d$.
+
+\begin{lemma}[Comparison with the deterministic defect]\label{co:comparison}
+Let $m\ge10^{24}$ and let $R$ be the rate of $\mathrm{RM}(r,m)$.
+Put
+\[
+ a=\min(R,1-R)\ge N^{-1/8000000},\quad
+ \lambda=\log_2(1/a),\quad W=\sqrt{m\lambda}.
+\]
+Take $b=2\lfloor(28\mu m+5\lambda)/2\rfloor$ and $d=m-b$.
+Define
+\[
+ w_0=2^{-(0.92b-3\lambda)},\qquad
+ w_*=2^{-0.042W},\qquad e_\star=2^{-0.043W}.
+\]
+The two inductions use the order increment and contraction fraction
+\[
+ t=\lfloor0.088W\rfloor,\qquad \beta=2^{-0.0008W}.
+\]
+Let $H$ be any minor of positive length in \eqref{co:product} at order
+$r$ or $m-1-r$. Suppose
+$a_p=\min(p,1-p)$ satisfies $0.999999a\le a_p\le1.000001a$.
+Then
+\begin{align}
+ \mathcal E_H(p)/n&\le e_\star\le w_*\ln(1+\exp(-1)),\label{co:first}\\
+ F_H(p)=0\quad&\Longrightarrow\quad J_H(p+w_*)/n\le w_0.\label{co:second}
+\end{align}
+\end{lemma}
+
+The proof of Lemma~\ref{co:comparison} ends just before
+Section~\ref{co:whole}. We first compute the rate of a minor, then
+bound the number of pivotal coordinates for a mark and prove a
+threshold inequality. Section~\ref{co:cost} checks what the order
+increment costs in dimension. Section~\ref{co:induct} uses the resulting
+bounds twice, first at $p$ and then at $p+w_*$.
+
+The parameters depend on the original code. They stay fixed when
+we shorten a minor or pass to its dual. In particular $a$ need
+not equal the smaller of the two rates of a minor and its dual.
+We will also prove separate estimates on a full cube. These cover
+independent sampling inside a cell and rates outside the central range.
+
+\subsection{Closure properties and the rate formula}
+
+For any $v\in\mathbb F_2^d$, replacing $x$ by $x+v$ preserves
+degree and maps each shortened, punctured, or surviving fiber to
+itself. Applying the same substitution again recovers the original
+polynomial. Thus this permutation preserves the minor
+\eqref{co:product} in both directions. Further shortening
+on whole fibers moves their labels from $Y$ to $S$.
+Multiplication by any ambient polynomial of degree at most $t$
+sends $H^{(j)}$ into $H^{(j+t)}$. Multiply a lift before restricting.
+The product still vanishes on the shortened fibers.
+The dual has order $m-1-j$ with $P$ and $S$ exchanged.
+Indeed the dual of a puncture is the shortening of the dual.
+This follows by extending a test word by zero on the punctures.
+Taking duals gives the reverse rule. Apply Lemma~\ref{co:rm}.
+In particular, raising the dual order by $t$ gives $(H^{(j-t)})^\perp$.
+
+For an integer $k$, write $P_d(k)=\Pr\{\operatorname{Bin}(d,1/2)\le k\}$.
+Order the labels in $Y$ arbitrarily. Let $s_y$ be the least degree
+of a polynomial on the label cube that is one at $y$ and zero on
+$S$ and all earlier labels in $Y$. The indicator of $y$ shows that
+$s_y\le b$. Project onto successive prefixes of the list.
+The kernel of the projection that forgets the newest fiber $y$
+has image $\mathrm{RM}(j-s_y,d)$ on that fiber.
+Indeed, each coefficient of degree less than $s_y$ in the label
+variables must vanish there. The polynomial attaining $s_y$ times
+any free monomial of degree at most $j-s_y$ gives the converse.
+Rank--nullity now gives, for $Y\ne\varnothing$,
+\begin{equation}\label{co:mixture}
+ L_j:=R_{H^{(j)}}=\frac{1}{|Y|}\sum_{y\in Y}P_d(j-s_y).
+\end{equation}
+The same list of shifts works at every order.
+
+The rank function is submodular,
+\[
+ r_H(U)+r_H(T)\ge r_H(U\cup T)+r_H(U\cap T).
+\]
+The span on the intersection lies in the intersection of the spans.
+Their sum is the span on the union. Hence the maximizers of
+$c|U|-r_H(U)$ are closed under unions and intersections.
+Their union is the unique largest maximizer. A free translation
+preserves the minor, hence preserves every subset rank and permutes
+the maximizers. It fixes their union. As the translation orbits
+are precisely the fibers, that union consists of whole fibers. Complementation gives a maximizer of the
+same form for $F_H(c)$.
+
+\subsection{A larger event with many pivotal coordinates}\label{co:marksec}
+
+Fix a minor $H=H^{(j)}$ of positive length and an integer $t\ge1$.
+Put $E=Y\times\mathbb F_2^d$, $H^+=H^{(j+t)}$ and $L^+=R_{H^+}$.
+Let $b_i$ be the generator columns of $(H^+)^\perp$.
+For the residual support $V$ of $H$, define the set of marked
+coordinates by
+\[
+ \mathcal G=\{i\in E:b_i\in\operatorname{span}\{b_u:u\in V\}\}.
+\]
+Equivalently, every word of $(H^+)^\perp$ vanishing on $V$ must
+vanish at $i$. This follows by the same separation argument as in
+\eqref{co:support}. The marked set contains $V$. Each event $\{i\in\mathcal G\}$ decreases as $O$ grows.
+For a decreasing event, an absent coordinate is pivotal if adding it
+changes the event from true to false.
+
+\begin{lemma}\label{co:marks}
+At every mask, the number of absent pivotal coordinates for any
+one mark is zero or at least $2^{t+1}$. Moreover,
+\begin{align}
+ \mathbb E|\mathcal G|/n &\le L^++\mathbb E|V|/n, \label{co:mark1}\\
+ \mathbb E|\mathcal G|/n &\le (1-p)H_0(p)/\rho.\label{co:mark2}
+\end{align}
+The second bound requires $r_{(H^+)^\perp}(U)\ge\rho|U|$ for all
+$U\subseteq E$, with $\rho>0$.
+\end{lemma}
+\begin{proof}
+On the residual subspace of $H$, each coordinate defines a linear
+functional. Exactly the coordinates in $V$ give nonzero functionals.
+Observing $u\in V$ restricts the residual space to the kernel of its
+functional. The sites lost from $V$ are precisely the class $\mathcal C_u$ of
+sites with the same functional as $u$. Indeed, a nonzero functional
+vanishing on this kernel must be a nonzero multiple of the one at
+$u$. Over $\mathbb F_2$ they coincide. All sites in $\mathcal C_u$ are absent.
+Each gives the same restriction. Observing a site outside $V$
+changes nothing.
+
+Suppose the new observation destroys a mark at $i$.
+There is a word $h\in(H^+)^\perp$ vanishing on $V\setminus \mathcal C_u$
+with $h(i)=1$. The old mark forces $h$ to be nonzero somewhere on $V$,
+hence on $\mathcal C_u$. Take a residual word $w$ equal to one at $u$.
+It is one on $\mathcal C_u$. The pointwise product $hw$ is nonzero and supported
+on $\mathcal C_u$. For every ambient polynomial $f$ of degree at most $t$,
+\[
+ \langle hw,f\rangle=\langle h,wf\rangle=0
+\]
+since $wf\in H^+$. Extend $hw$ by zero to the ambient cube.
+Lemma~\ref{co:rm} gives $|\mathcal C_u|\ge|\operatorname{supp}(hw)|\ge 2^{t+1}$.
+Indeed, otherwise one could interpolate the indicator of one nonzero
+position on this support. Observing any site of $\mathcal C_u$ gives the same new residual
+space, so the entire class is pivotal.
+
+The columns on $\mathcal G$ have the same rank as those on $V$.
+Adding all unmarked columns increases that rank by at most
+$n-|\mathcal G|$. Thus $n(1-L^+)\le |V|+n-|\mathcal G|$.
+This proves \eqref{co:mark1}. The extra hypothesis in
+\eqref{co:mark2} gives $\rho|\mathcal G|\le |V|$.
+Apply \eqref{co:support}.
+\end{proof}
+
+\subsection{A threshold estimate uniform in the bias}
+
+For an event whose probability decreases with the observation
+density, we need a quantitative way to turn many possible pivotal
+insertions into a fast drop in probability.
+The following form of a threshold inequality suffices for both
+stages of the proof. See Tillich and Z\'emor~\cite[Th.~2.2]{tz} for
+a stronger estimate. We use the two-point method of Bobkov~\cite{bobkov}
+with an elementary function. Write
+\[
+ U(x)=\sqrt{1-\ln x},\qquad I(x)=x\bigl(U(x)-1\bigr)
+ \quad (0<x\le1),\qquad I(0)=0.
+\]
+
+\begin{lemma}\label{co:threshold}
+Let $g(p)$ be the probability of a decreasing event on finitely many
+independent Bernoulli-$p$ bits. Fix a positive integer $A_{\rm piv}$. Suppose
+each mask has zero or at least $A_{\rm piv}$ absent pivotal coordinates. Then for $0<p<1$,
+\begin{equation}\label{co:quantile}
+ I(g(p))\le -4g'(p)/\sqrt{A_{\rm piv}} .
+\end{equation}
+If $0\le p\le1$, $g(p)\le1/2$ and $0\le v\le1-p$, then
+$g(p+v)\le\exp(-A_{\rm piv}v^2/1600)$.
+\end{lemma}
+
+\begin{proof}
+Put $q=1-p$. For a decreasing $f$ with values in $[0,1]$ set
+$D_if(\omega)=(f(\omega)-f(\omega^{\oplus i}))_+$, where
+$\omega^{\oplus i}$ flips bit $i$. We first prove
+\begin{equation}\label{co:functional}
+ I(\mathbb E f)\le
+ \mathbb E\sqrt{I(f)^2+(4/q)^2\sum_i (D_if)^2}.
+\end{equation}
+
+The proof has three steps. We check the inequality for two values of
+$f$, extend it to any number of bits by averaging one bit at a time,
+then take $f$ to be the indicator of the event.
+
+\emph{One bit.} Let $x=f(0)\ge y=f(1)$, $h=x-y$ and $z=qx+py$.
+The case $h=0$ is immediate. Otherwise $z>0$.
+For any $a\in(0,1]$,
+\[
+ az\big(U(a)-U(z)\big)^2\le(a-z)^2.
+\]
+Indeed $U(a)+U(z)\ge2$. For $b=\max(a,z)$ and $c=\min(a,z)$,
+$|\ln a-\ln z|=2\ln\sqrt{b/c}\le 2(\sqrt{b/c}-1)$.
+Also $b(\sqrt b-\sqrt c)^2\le(b-c)^2$. The identity
+\[
+ 2U(z)(U(z)-U(a))=\ln(a/z)+(U(a)-U(z))^2
+\]
+and $\ln(a/z)\le a/z-1$ now give
+\[
+ 2zU(z)\,a(U(z)-U(a))\le z(a-z)+2(a-z)^2.
+\]
+Use the continuous extensions of $aU(a)$ and $a\ln a$ at zero.
+Average at $a=x,y$ with weights $q,p$. The linear term cancels, leaving
+\[
+ zU(z)\{I(z)-qI(x)-pI(y)\}\le pqh^2 .
+\]
+In the one-bit case $D_1f(0)=h$ and $D_1f(1)=0$. Thus the right
+side of \eqref{co:functional} is $\sqrt{q^2 I(x)^2+16h^2}+pI(y)$.
+Let $b_1=qI(x)$, $b_2=\sqrt{b_1^2+16h^2}$ and $b_3=zU(z)$.
+Since $x\ge z\ge qx$ and $U$ is decreasing, $b_1\le b_3$.
+Also $qh\le b_3$ and $b_2\le b_1+4h$. Thus $pq(b_2+b_1)\le6b_3$.
+Using $(b_2-b_1)(b_2+b_1)=16h^2$ yields $pqh^2\le b_3(b_2-b_1)$.
+Hence $I(z)\le b_2+pI(y)$, exactly \eqref{co:functional} on one bit.
+
+\emph{Induction.}
+Average over the last bit and write $f_*=\mathbb E_n f$. Then
+\[
+ I(f_*)\le\mathbb E_n\sqrt{I(f)^2+(4D_nf/q)^2},
+ \qquad D_if_*\le\mathbb E_n D_if\quad(i<n).
+\]
+The second inequality uses convexity of the positive part.
+Apply the induction hypothesis to $f_*$. For fixed first $n-1$
+bits form a vector with first entry
+$\sqrt{I(f)^2+(4D_nf/q)^2}$ and other entries $4D_if/q$ for $i<n$.
+The vector in the induction bound is bounded entry by entry by the
+last-bit average of this vector. All entries are nonnegative.
+The triangle inequality bounds the norm of that average by the
+average norm. This yields \eqref{co:functional}.
+
+\emph{Indicators.}
+Here $I(f)=0$ and $\sum_i(D_if)^2$ is the number $k$
+of absent pivotal coordinates. The differentiation rule in
+\eqref{co:derivative} gives $\mathbb E k=-qg'(p)$.
+The insertion test at each bit is independent of its own status.
+Since $\sqrt k\le k/\sqrt{A_{\rm piv}}$, \eqref{co:functional} gives
+\eqref{co:quantile}.
+
+For a nonconstant event every interior bias gives $0<g<1$.
+Once $g\le1/2$, we have $U(g)\ge5/4$ and
+\[
+ \frac{d}{dp}U(g(p))=\frac{-g'(p)}{2g(p)U(g(p))}
+ \ge\frac{\sqrt{A_{\rm piv}}}{8}\left(1-\frac1{U(g(p))}\right)
+ \ge\frac{\sqrt{A_{\rm piv}}}{40}.
+\]
+Thus $1-\ln g(p+v)\ge(1+v\sqrt{A_{\rm piv}}/40)^2$.
+This proves the tail bound. Continuity handles endpoints.
+The identically false event needs no logarithm.
+\end{proof}
+
+\begin{remark}[Constants in the tail bound]
+For comparison, Theorem~2.2 of Tillich and Z\'emor~\cite{tz}
+applies to the increasing event in the \emph{erasure} bits. Put
+$q=1-p$ and write $\Phi_{\rm G}$ for the standard normal distribution
+function. If $g(p)\le1/2$, the median erasure probability is at least
+$q$ for a nonconstant event. Their inequality therefore gives, for
+$0<v<q$,
+\[
+ g(p+v)\le\Phi_{\rm G}\!\left(-\sqrt{2A_{\rm piv}}\,
+     \bigl(\sqrt{-\ln(q-v)}-\sqrt{-\ln q}\bigr)\right)
+ \le \exp(-\mathrm e A_{\rm piv}v^2/2).
+\]
+For the last step, $x^2(-\ln x)\le1/(2\mathrm e)$ on $(0,1)$, so
+the absolute derivative of $\sqrt{-\ln x}$ is at least
+$\sqrt{\mathrm e/2}$. The normal tail bound follows by applying
+Markov's inequality to the exponential of a standard normal variable.
+We keep the elementary constants $4$ and $1600$ above so the later
+estimates depend only on the proof given here.
+\end{remark}
+
+\subsection{The cost of a change in order}\label{co:cost}
+
+We first record a consequence of the threshold estimate.
+Fix one mark from Lemma~\ref{co:marks}, with probability $g(s)$
+in ambient dimension $m$. Use the \emph{same} order increment $t$
+as in that lemma. Write
+\[
+ \Delta_m=\Delta_m(t)=128m\,2^{-t/2},\qquad \xi_m=\exp(-4m^2).
+\]
+For $0<\beta_0\le1$, $\ln(1/\beta_0)\le m$ and $0\le s\le s+\Delta_m\le1$, we have
+\begin{equation}\label{co:discard}
+ g(s)\le1-\beta_0\quad\Longrightarrow\quad g(s+\Delta_m)\le\xi_m.
+\end{equation}
+For $1/2\le u\le1$ we have $I(u)\ge(1-u)/6$.
+Indeed $-\ln u\ge1-u$ gives $U(u)\ge1+(1-u)/3$ by squaring.
+While $g\ge1/2$, Lemma~\ref{co:marks} and \eqref{co:quantile} give
+$(\ln(1-g))'\ge2^{(t+1)/2}/24$.
+Since $\Delta_m\,2^{(t+1)/2}/48\ge m$, we must have
+$g(s+\Delta_m/2)\le1/2$. Otherwise $\ln(1-g)$ reaches zero.
+Lemma~\ref{co:threshold} on the second half gives
+$g(s+\Delta_m)\le\exp(-2^{t+1}\Delta_m^2/6400)\le\xi_m$.
+
+For $d\ge1$, let $Z\sim\operatorname{Bin}(d,1/2)$ and let $\pi_i=\Pr(Z=i)$,
+extended by zero. For real $v$ and $u\ge0$,
+\begin{equation}\label{co:tails}
+ \mathbb E\exp(v(Z-d/2))\le\exp(dv^2/8),\qquad
+ \Pr(|Z-d/2|\ge u)\le 2\exp(-2u^2/d).
+\end{equation}
+The moment is $\cosh(v/2)^d$. Integrate $\tanh x\le x$ for $x\ge0$.
+Markov's inequality at $v=\pm4u/d$ bounds each tail by
+$\exp(-2u^2/d)$. We also use the ratio
+\[
+ \varrho(x)=\frac{1-6x}{1+6x},\qquad 0\le x\le1/200.
+\]
+If $0\le i\le i+t\le(1/2+3x)d$, then
+\begin{equation}\label{co:ratio}
+ \pi_{i+t}\ge \varrho(x)^t\pi_i,\qquad
+ \ln \varrho(x)\ge 1-1/\varrho(x)\ge-13x.
+\end{equation}
+Each successive ratio $(d-k+1)/k$ is at least $\varrho(x)$.
+
+We now specialize to the $t$ and $\beta$ of
+Lemma~\ref{co:comparison}. To compare the two orders we need bounds
+on both tails of the same binomial variable.
+Here and throughout the two inductions $a_p=\min(p,1-p)$ is
+unchanged if $p$ is replaced by $1-p$.
+We have $1\le\lambda\le m/8000000$, $0.999m\le d\le m$ and
+\begin{equation}\label{co:window}
+ W\ge10^{12},\quad W\le m/1000,\quad
+ \lambda\le W/2800,\quad 0.69\lambda\le-\ln a_p\le0.70\lambda.
+\end{equation}
+For example, the lower bound follows from
+$-\ln a_p\ge\lambda\ln 2-\ln(1.000001)\ge0.69\lambda$ since $\lambda\ge1$.
+Use $0.999999$ for the other direction.
+Both $r$ and $m-1-r$ exceed $0.499m$. Otherwise \eqref{co:tails}
+would bound the corresponding rate by $\exp(-2\mu m)<a$.
+Consequently $t\le j$ and $j+t<m$ in either orientation.
+
+\begin{lemma}\label{co:shift}
+For every integer $k$ under the preceding assumptions,
+\begin{align}
+ p(1-P_d(k+t))+(1-p)P_d(k-t)
+ &\ge p(1-p)+a_p^2/100,\label{co:pair}\\
+ 1-P_d(k+t)&\ge (1-P_d(k))a_p/2-a_p^2/4.\label{co:raise}
+\end{align}
+\end{lemma}
+\begin{proof}
+Put $\upsilon=\sqrt{a_p/(1-a_p)}$. The choice of $t$ and \eqref{co:window} give
+\[
+ t^2\le0.012d(-\ln a_p),\qquad -3\ln a_p+11\le0.33t.
+\]
+We compare individual binomial probabilities. Put
+$x=(i+t-d/2)/(3d)$. For every $i\ge0$,
+\begin{equation}\label{co:atom}
+ \upsilon\pi_i\le\pi_{i+t}+\frac{\upsilon^6}{12}\pi_i\exp(66tx).
+\end{equation}
+The advantage of the second term on the right is that we can sum
+it by the exponential moment bound, even for indices far out in the
+tail where a uniform ratio estimate fails.
+For $x\le0$, \eqref{co:atom} follows from $\upsilon\le1$ and unimodality.
+For $0<x\le1/200$ use \eqref{co:ratio} and
+\[
+ \upsilon\le\exp(-y)+(\upsilon^6/12)\exp(5y),\qquad y=13tx.
+\]
+Indeed $z\le1+z^6/12$ for $z\ge0$. The function $1+z^6/12-z$
+attains its positive minimum at $z=2^{1/5}<6/5$. Take $z=\upsilon\exp y$.
+For $x>1/200$ we have
+$\upsilon^6\exp(66tx)\ge a_p^3\exp(0.33t)\ge12$.
+This also covers $i+t>d$.
+
+At $i=Z$ the exponent $66tx$ is $(11t/d)(2Z-d+2t)$.
+The constant factor is $\exp(22t^2/d)$. Apply \eqref{co:tails} to
+the remaining term with $v=22t/d$. The mean of the exponential is at most
+\[
+ \exp\bigl((22+121/2)t^2/d\bigr)\le 1/a_p .
+\]
+Thus the last term of \eqref{co:atom} sums to at most
+$\upsilon^6/(12a_p)\le 2a_p^2/3=:\epsilon_{\rm bin}$.
+Sum over $i>k$ and use the injection $i\mapsto i+t$. This gives
+$\upsilon(1-P_d(k))\le1-P_d(k+t)+\epsilon_{\rm bin}$.
+Reflection $1-P_d(k)=P_d(d-1-k)$ yields
+\begin{equation}\label{co:retention}
+ \upsilon P_d(k+t)\le P_d(k)+\epsilon_{\rm bin} .
+\end{equation}
+
+Suppose first that $p=a_p$. Apply \eqref{co:retention} at $k$ and $k-t$.
+As $(1-a_p)\upsilon^2=a_p$,
+\[
+ a_p P_d(k+t)\le (1-a_p)P_d(k-t)+(1-a_p)(1+\upsilon)\epsilon_{\rm bin}.
+\]
+Now $(1-a_p)(1+\upsilon)\le5/4$ by $(\upsilon-1/2)^2\ge0$.
+The error is at most $5a_p^2/6$. Subtract the last bound on
+$a_p P_d(k+t)$ from $a_p$ and add $(1-a_p)P_d(k-t)$. The result is at least
+$a_p-5a_p^2/6=a_p(1-a_p)+a_p^2/6$, which proves \eqref{co:pair}.
+For $p=1-a_p$ reflect the order at $d-1-k$.
+Finally $\upsilon\ge2a_p$ since $4a_p(1-a_p)\le1$.
+Use the upper-tail estimate before reflection and
+$1-P_d(k+t)\ge0$. Taking one quarter of that estimate gives
+\eqref{co:raise}.
+\end{proof}
+
+\subsection{Choosing the orientation and shortening}\label{co:induct}
+
+For the minor $H=H^{(j)}$, define
+\[
+ C_H=n(1-L_{j+t}),\qquad S_H(s)=\mathbb E_s|V|.
+\]
+Here $C_H$ counts independent checks of the raised code.
+We have $C_{H^\perp}=nL_{j-t}$ by duality.
+Averaging \eqref{co:pair} over \eqref{co:mixture} gives
+\[
+ pC_H+(1-p)C_{H^\perp}\ge n\bigl(p(1-p)+a_p^2/100\bigr).
+\]
+By \eqref{co:derivative} and \eqref{co:support},
+\[
+ pS_H(p)+(1-p)S_{H^\perp}(1-p)=np(1-p).
+\]
+Subtracting these two weighted averages shows that at least one
+orientation has at least $na_p^2/100$ more checks than the expected
+residual support. To see that this suffices, note that
+\[
+ \ln(200\beta)=\ln 200-0.0008W\ln 2
+ \le5.30-0.000552W\le-1.4\lambda\le2\ln a_p .
+\]
+In particular $2\beta\le a_p^2/100$.
+Thus for $(H^\circ,s)=(H,p)$ or $(H^\perp,1-p)$,
+\begin{equation}\label{co:choose}
+ S_{H^\circ}(s)+2\beta n\le C_{H^\circ}.
+\end{equation}
+A second consequence of \eqref{co:mixture} and \eqref{co:raise} is
+\begin{equation}\label{co:checks}
+ F_H(p)=0\quad\Longrightarrow\quad
+ C_H/n\ge(1-L_j)a_p/2-a_p^2/4\ge a_p^2/4\ge3\beta .
+\end{equation}
+Indeed, the constraint on the full set implies $L_j\le p$.
+
+We record the numerical bounds used in the recursion,
+\begin{equation}\label{co:budget}
+ \begin{gathered}
+ w_*\le\beta\le a_p,\qquad \ln(1/\beta)\le m,\qquad
+ 2e_\star\le\beta w_*,\qquad e_\star\le w_*\ln(1+\exp(-1)),\\
+ \Delta_m+\xi_m\le\beta e_\star,\qquad
+ \Delta_m\le w_*/2,\qquad \xi_m\le\beta w_0 .
+ \end{gathered}
+\end{equation}
+The first line follows from \eqref{co:window}, the bound on $2\beta$
+and $\ln(1+\exp(-1))\ge1/8$.
+For the second, $512m\le2^{W/5000}$. To see this, set
+$z=\sqrt m/40000$ and use $512m\le z^4\le\exp(4z)$.
+As $t\ge0.088W-1$, this gives
+$\Delta_m\le128\sqrt2\,m\,2^{-0.044W}\le\beta e_\star/2$.
+Also $\xi_m\le2^{-3m}\le\min(\beta e_\star/2,\beta w_0)$,
+using $b\le m$ and $W\le m/1000$.
+
+\lead{The set on which to recurse.}
+We want to discard a positive fraction of coordinates at a small
+cost in expected residual dimension. We decide which ones to retain
+using their probabilities. Thus the set is fixed before sampling.
+
+Suppose \eqref{co:choose} holds for a minor $H^\circ$ at density $s$.
+For any $s+\Delta_m\le u\le1$ retain the deterministic set
+\[
+ T_{\rm ret}=\{i:\Pr_u(i\in V)>\xi_m\}.
+\]
+Simultaneously translating the mask and all words preserves the
+product probabilities and carries the residual support to its
+translate. Thus $T_{\rm ret}$ is a union of
+fibers. Each retained coordinate has mark probability greater than
+$1-\beta$ at $s$, by \eqref{co:discard} with $\beta_0=\beta$ and $V\subseteq\mathcal G$.
+Equations \eqref{co:mark1} and \eqref{co:choose} imply
+\[
+ (1-\beta)|T_{\rm ret}|\le n-C_{H^\circ}+S_{H^\circ}(s)\le(1-2\beta)n .
+\]
+Hence $|T_{\rm ret}|\le(1-\beta)n$. At any fixed mask, project the residual
+space onto the coordinates outside $T_{\rm ret}$. The kernel is the residual
+space for $H^\circ[T_{\rm ret}]$ with the restricted mask. The image has dimension
+at most $|V\setminus T_{\rm ret}|$. Thus
+\begin{equation}\label{co:projection}
+ J_{H^\circ}(u)\le J_{H^\circ[T_{\rm ret}]}(u)+n\xi_m .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{co:comparison}]
+\emph{First induction.}
+We prove $\mathcal E_H(p)\le ne_\star$ for every admissible density and both
+orientations at once, by strong induction on the surviving length $n$.
+The length-zero case has zero excess. For $n>0$, proceed as follows.
+Choose $(H^\circ,s)$ as in \eqref{co:choose} and take $u=s+\Delta_m$.
+This lies in $[0,1]$ by \eqref{co:budget}.
+We compare at $s$, although the retained set was defined at $u$.
+Since $-J_{H^\circ}'\le n$, changing from $s$ to $u$ costs at most $n\Delta_m$.
+The shorter code has $J_{H^\circ[T_{\rm ret}]}(u)\le J_{H^\circ[T_{\rm ret}]}(s)$. Thus
+\eqref{co:projection} gives
+\[
+ J_{H^\circ}(s)\le J_{H^\circ[T_{\rm ret}]}(s)+n(\Delta_m+\xi_m).
+\]
+Every subcode supported in $T_{\rm ret}$ is available in $H^\circ$, so
+$F_{H^\circ}(s)\ge F_{H^\circ[T_{\rm ret}]}(s)$. The excess is unchanged by duality.
+The induction hypothesis at the original or complementary density
+therefore gives
+\[
+ \mathcal E_H(p)\le |T_{\rm ret}|e_\star+n(\Delta_m+\xi_m)\le ne_\star .
+\]
+This proves \eqref{co:first}.
+
+\emph{Second induction.}
+Assume $F_H(p)=0$. Our stronger induction claim is
+$J_H(p+w_*)\le n\xi_m/\beta$. It holds at length zero.
+Every shortening inherits the constraint $F_H(p)=0$, since any word supported on a subset of the shortened code extends by zero
+to a word on that same subset of $H$. In particular the first induction
+gives $J_H(p)\le ne_\star$. We will keep the new density fixed and
+avoid the $n\Delta_m$ cost.
+For $s=p+w_*/2$, monotonicity of $H_0$ gives
+\[
+ \frac{w_*}{2} S_H(s)\le J_H(p)-J_H(s)\le ne_\star .
+\]
+Here $S_H(s)=(1-s)nH_0(s)\le nH_0(s)$, and
+$H_0(v)\ge H_0(s)$ throughout $[p,s]$. The budget
+$2e_\star\le\beta w_*$ gives $S_H(s)\le\beta n$. By \eqref{co:checks}, condition
+\eqref{co:choose} holds for $H$ itself at $s$.
+Use $u=p+w_*$ in \eqref{co:projection}.
+The induction hypothesis now applies to $H[T_{\rm ret}]$ at precisely the
+same shifted density. Starting with zero at length zero gives
+\[
+ J_H(p+w_*)\le |T_{\rm ret}|\frac{\xi_m}{\beta}+n\xi_m
+       \le (1-\beta)n\frac{\xi_m}{\beta}+n\xi_m
+       =n\frac{\xi_m}{\beta}\le nw_0.
+\]
+We state the weaker last bound because $w_0$ is the height required
+at the two outer test points in Section~\ref{si:comparison}.
+\end{proof}
+
+For the terminal application, take $p=R_H$ in the allowed range.
+Suppose $F_H(p)=F_{H^\perp}(1-p)=0$. Then
+\begin{equation}\label{co:three}
+ x_H(p)\le e_\star,\qquad x_H(p-w_*)\le w_0,\qquad
+ x_H(p+w_*)-w_*\le w_0 .
+\end{equation}
+Use \eqref{co:excess} and apply \eqref{co:second} in both orientations.
+The function $x_H(u)-(u-p)_+$ is nondecreasing up to $p$ and
+nonincreasing thereafter by \eqref{co:derivative}.
+Hence the two outer bounds still hold for any larger width whose
+corresponding test point belongs to $[0,1]$. The center bound then
+also implies $x_H(p)\le w'\ln(1+\exp(-1))$ for every $w'\ge w_*$.
+
+\subsection{Independent observations on a full cube}\label{co:whole}
+
+The full cube has an advantage. Translation invariance makes all mark
+probabilities equal. A single choice of orientation then controls the
+whole residual space. Here $d$ is the dimension of this cube,
+$n=2^d$ and $H=\mathrm{RM}(j,d)$. We use $\Delta_d=128d\,2^{-t/2}$
+and $\xi_d=\exp(-4d^2)$ in \eqref{co:discard}.
+
+\begin{lemma}\label{co:cell}
+Let $d\ge5\cdot10^{23}$, $j\in\mathbb Z$ and $\ell=P_d(j)$.
+Include each point in $O$ independently with probability $c$.
+If $\min(c,1-c)\ge10\exp(-d/40000)$, then
+\begin{equation}\label{co:floor}
+ \mathbb E_c r_H(O)/n\ge\min(\ell,c)-10^{-5}\ell(1-\ell).
+\end{equation}
+In particular the bound holds when $\min(c,1-c)\ge2^{-22\mu d}$.
+\end{lemma}
+
+We first give an estimate that we can also use for exterior rates.
+In this full-cube argument $a$ stands for a trial rate in $(0,1/2]$.
+The factor $\mathfrak{b}$ measures how much of a binomial tail remains
+after shifting the cutoff.
+Suppose $t\ge1$ and $0<\mathfrak{b}\le1$ satisfy
+\begin{equation}\label{co:full}
+ \begin{gathered}
+ \mathfrak{b}^2\ge 6a/5,\qquad
+ \mathfrak{b}(1-P_d(k)-a/100)\le 1-P_d(k+t)\quad(k\ge0),\\
+ \Delta_d\le10^{-7}a,\qquad \ln(100/a)\le d .
+ \end{gathered}
+\end{equation}
+If $\ell=a$, we claim
+\begin{equation}\label{co:fullmean}
+ J_H(a)\le n^2\xi_d+n\Delta_d.
+\end{equation}
+Write $u_+=P_d(j+t)$ and $u_-=P_d(j-t)$.
+The second inequality in \eqref{co:full} at $j$ gives $u_+<1$.
+At $d-1-j$ it gives $u_-\ge0.99a\mathfrak{b}>0$.
+In particular both raised orders are below $d$.
+Take $k=d-1-j-t\ge0$ in \eqref{co:full}. By binomial symmetry,
+$1-P_d(k)=u_+$ and $1-P_d(k+t)=a$, so $\mathfrak{b}(u_+-a/100)\le a$.
+Consequently
+\[
+ a(1-u_+)+(1-a)u_-\ge a(1-a)+a^2/10 .
+\]
+To verify this, subtract $a(1-a)+a^2/10$ from the left side.
+The result is $0.9a^2-au_++(1-a)u_-$. Substitute the upper bound
+$u_+\le a/\mathfrak{b}+a/100$ and the lower bound $u_-\ge0.99a\mathfrak{b}$.
+Multiplication by $\mathfrak{b}$ gives a lower bound of
+\[
+ (0.89\mathfrak{b}-1)a^2+0.99a(1-a)\mathfrak{b}^2
+ \ge (0.188+0.89\mathfrak{b}-0.99\mathfrak{b}^2)a^2\ge0.
+\]
+
+The last quadratic is concave in $\mathfrak{b}$ and positive at both endpoints
+of $[0,1]$.
+
+For any code on the full cube preserved by translations, the rank
+on a subset is at least its rate times the subset size.
+Translate a basis of generator columns uniformly. Each translate
+is independent. Its mean intersection size with the subset gives
+the bound. Apply this to the dual of the raised code.
+Let $g$ and $g^\perp$ denote the common mark probabilities for
+$H$ at $a$ and $H^\perp$ at $1-a$, respectively.
+By \eqref{co:mark2} and the complementary derivative identity,
+\[
+ a(1-u_+)g+(1-a)u_- g^\perp\le a(1-a).
+\]
+Since $(1-a/100)(a(1-a)+a^2/10)>a(1-a)$, one probability is
+at most $1-a/100$. In that orientation, increase the sampling
+density by $\Delta_d\le a$. Equation \eqref{co:discard} with failure margin $a/100$ bounds each mark
+probability by $\xi_d$. A nonzero residual word requires a mark.
+A union bound and the dimension bound $n$ give mean residual
+dimension at most $n^2\xi_d$. Returning to the original density
+costs at most $n\Delta_d$. At their respective rates the two residual
+means coincide by \eqref{co:excess}. This proves \eqref{co:fullmean}.
+
+\begin{proof}[Proof of Lemma~\ref{co:cell}]
+Put $a_*=\exp(-d/40000)$. For any $a_*\le a\le1/2$, set
+\[
+ x=\sqrt{(-\ln a)/d},\qquad D_{\rm cell}=xd,\qquad
+ t=\lfloor D_{\rm cell}/50\rfloor,\qquad \mathfrak{b}=\varrho(x)^t.
+\]
+We verify \eqref{co:full}. Since $x\le1/200$, \eqref{co:ratio}
+gives $\ln \mathfrak{b}^2\ge-26xt\ge0.52\ln a$. Thus $\mathfrak{b}^2\ge 6a/5$.
+The mass above $z=(1/2+2.5x)d$ is at most
+$a^{12.5}\le a/100$ by \eqref{co:tails}.
+For $k<i\le z$, we have $i+t\le(1/2+3x)d$.
+Sum \eqref{co:ratio} on these indices to get the second inequality
+of \eqref{co:full}. For the remaining bounds use
+\[
+ D_{\rm cell}^2\ge d/2,\qquad -\ln a\le D_{\rm cell}/200,\qquad
+ 128\cdot10^7d\le (D_{\rm cell}/3000)^4\le\exp(4D_{\rm cell}/3000).
+\]
+Indeed $t\ge D_{\rm cell}/50-1$ gives
+$\ln(10^7\Delta_d)\le4D_{\rm cell}/3000-(D_{\rm cell}/50-1)(\ln2)/2\le-D_{\rm cell}/200$.
+Also $\ln(100/a)\le\ln100+d/40000\le d$.
+
+The zero code and the full space give equality in \eqref{co:floor}.
+Replacing $(H,\ell,c)$ by $(H^\perp,1-\ell,1-c)$ exchanges
+$J$ and $X$ by \eqref{co:excess}, preserving their minimum and
+$\ell(1-\ell)$. We may thus suppose $0<\ell\le1/2$.
+If $\ell\ge a_*$, apply \eqref{co:fullmean} at $a=\ell$.
+Since $n^2\xi_d\le10^{-7}$, this gives
+\[
+ J_H(\ell)=X_H(\ell)\le10^{-7}(1+n\ell).
+\]
+For $c\ge\ell$ the same bound holds for $J_H(c)$.
+For $c\le\ell$ it holds for $X_H(c)$.
+
+If $\ell<a_*$, choose the shift for $a=a_*$.
+Applying \eqref{co:full} at $j$ gives $P_d(j+t)<1$, since
+$1-\ell-a/100>0$. Hence $j+t<d$. Reflecting the same bound at
+$d-1-j-t$ gives $\mathfrak{b}(P_d(j+t)-a/100)\le\ell$.
+Now $a\le1/100$ and $\mathfrak{b}^2\ge6a/5$ imply $\mathfrak{b}\ge5a$.
+Hence $P_d(j+t)\le1/2$.
+At $s=c/2$ we have $s-\ell\ge4a$.
+By \eqref{co:derivative},
+\[
+ (s-\ell)nH_0(s)\le J_H(\ell)\le na .
+\]
+Apply \eqref{co:mark2} with $\rho=1-P_d(j+t)\ge1/2$.
+Every mark has probability at most $1/2$ at $s$.
+Since $s+\Delta_d\le c$, use \eqref{co:discard} with failure margin $a/100$ to get
+$J_H(c)\le n^2\xi_d\le10^{-7}$.
+
+In either case $\min(J_H(c),X_H(c))\le10^{-7}(1+n\ell)$.
+This is at most $10^{-5}n\ell(1-\ell)$ since $n\ell\ge1$.
+The minimum equals $n\min(\ell,c)-\mathbb E_c r_H(O)$.
+Finally $10\exp(-d/40000)\le2^{-22\mu d}$ in the stated range.
+\end{proof}
+
+\subsection{Rates outside the central range}\label{co:outer}
+
+\begin{proposition}\label{co:exterior}
+For $m\ge5\cdot10^{23}$, let $C=\mathrm{RM}(r,m)$ have rate $R$.
+If $a=\min(R,1-R)\le N^{-1/8000000}$, then
+\[
+ J_C(R)\le8N^{1-21\mu}.
+\]
+\end{proposition}
+\begin{proof}
+Set $\epsilon_{\rm out}=N^{-21\mu}$. We have $J_C(R)\le Na$ by
+\eqref{co:excess} and the dimension bounds on the code and its dual.
+This suffices for $a\le\epsilon_{\rm out}$. Otherwise take the orientation of
+rate $a$. We verify \eqref{co:full} with $d=m$ and the linear shift
+\[
+ x=\sqrt{(-\ln a)/m},\qquad
+ t=\lfloor0.0000421m\rfloor,\qquad \mathfrak{b}=\varrho(0.285x)^t.
+\]
+Since $\ln2>0.693$, we have
+$x^2\ge(\ln2)/8000000>(0.000294)^2$.
+The assumed range gives $0.000294\le x\le1/200$,
+$-\ln a\ge10^5$ and $\ln(100/a)\le m$.
+We have $t\le0.1433xm$.
+For $y=0.285x\le0.001425$ we obtain
+$\ln \varrho(y)\ge-12y/(1-6y)\ge-12.12y$.
+Thus $\ln \mathfrak{b}^2\ge0.995\ln a$ since
+$2\cdot12.12\cdot0.285\cdot0.1433<0.995$.
+In particular $\mathfrak{b}^2\ge6a/5$.
+
+The mass above $(1/2+0.71x)m$ is at most
+$a^{2(0.71)^2}\le a/100$ by \eqref{co:tails}.
+Shifting the retained indices by $t$ keeps them below
+$(1/2+3y)m$. Summing \eqref{co:ratio} again gives the required
+upper-tail comparison. Finally
+\[
+ \Delta_m=128m\,2^{-t/2}\le10^{-7}\epsilon_{\rm out} .
+\]
+Indeed $128\cdot10^7m\le(m/(2\cdot10^8))^3\le\exp(3m/(2\cdot10^8))$
+and $t/2\ge21.05\mu m-1/2$.
+Equation \eqref{co:fullmean} and critical duality now give
+$J_C(R)\le10^{-7}(1+N\epsilon_{\rm out})\le8N\epsilon_{\rm out}$.
+\end{proof}

@@ -1,0 +1,4229 @@
+{
+  "script_version": 3,
+  "scope": [
+    "Numerical margins in the five indicated sources. Selected literal parameters are read from TeX and listed in source_numbers. The remaining formulas are manually transcribed.",
+    "The anchors locate the relevant arguments. A hash change requires reviewing the transcription.",
+    "The proof steps reducing the mathematics to the formulas, the uniformity of small errors and the derivation of the sufficient cutoff require a separate proof."
+  ],
+  "method": [
+    "The formula parser treats finite decimals and rational operations exactly. A caret denotes exponentiation.",
+    "Square roots, natural logs and exponentials use 80-digit Decimal inputs rounded outwards. The correctly rounded result at each endpoint is widened by one adjacent number.",
+    "Other real powers use the composition of natural log and exponential.",
+    "Displayed bounds use 25 significant digits rounded outwards. The underlying tests compare the rational endpoints before display rounding.",
+    "A two-element array means a closed interval. Slack is lhs minus rhs for > or >= and rhs minus lhs otherwise. Only a singleton zero passes an equality.",
+    "The kind 'exact' records an identity. 'bound' records a numerical inequality. 'limit' records a coefficient after vanishing corrections are omitted."
+  ],
+  "source_sha256": {
+    "tit.tex": "23b9492caa24a7a4900a5bf66c82e9446ee9ffc0f7964b97817a0f3876684a30",
+    "coarse.tex": "c4f255f369dae4a3ac1ee2afa4ea8d26d6dddd14f4292236b23674aa7cb8f0c6",
+    "blocks.tex": "76a57b9d3ec32bf706f108d56b245010e53c35423f7e997df35ad3f66bbc7eb1",
+    "signed.tex": "e37d1bb421d57ad836bc8a17ba56a6b9a6e9118eeb3106eae3e42a74e3546b7a",
+    "end.tex": "a876e66107282486420c520ce3dda057bdd1807a05a0690aa92c7a7a01fba203"
+  },
+  "source_numbers": [
+    {
+      "source": "tit.tex",
+      "line": 185,
+      "anchor": "\\mu=10^{-6}",
+      "literal": "6"
+    },
+    {
+      "source": "tit.tex",
+      "line": 185,
+      "anchor": "\\gamma=20\\mu=1/",
+      "literal": "20"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 699,
+      "anchor": "\\ge2^{-22\\mu d}",
+      "literal": "22"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 825,
+      "anchor": "\\epsilon_{\\rm out}=N^{-21\\mu}",
+      "literal": "21"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 156,
+      "anchor": "\\ge N^{-1/8000000}",
+      "literal": "8000000"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 153,
+      "anchor": "Let $m\\ge10^{24}",
+      "literal": "24"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 693,
+      "anchor": "Let $d\\ge5\\cdot10^{23}",
+      "literal": "23"
+    },
+    {
+      "source": "blocks.tex",
+      "line": 37,
+      "anchor": "\\kappa&=2^{-16}a",
+      "literal": "16"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 167,
+      "anchor": "t=\\lfloor0.088W\\rfloor",
+      "literal": "0.088"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 167,
+      "anchor": "\\beta=2^{-0.0008W}",
+      "literal": "0.0008"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 163,
+      "anchor": "w_*=2^{-0.042W}",
+      "literal": "0.042"
+    },
+    {
+      "source": "coarse.tex",
+      "line": 163,
+      "anchor": "e_\\star=2^{-0.043W}",
+      "literal": "0.043"
+    },
+    {
+      "source": "blocks.tex",
+      "line": 36,
+      "anchor": "A&=0.039W,",
+      "literal": "0.039"
+    },
+    {
+      "source": "blocks.tex",
+      "line": 244,
+      "anchor": "(1+6\\delta)\\le0.000406$",
+      "literal": "0.000406"
+    },
+    {
+      "source": "blocks.tex",
+      "line": 636,
+      "anchor": "|p-R_0|\\le a/2000000,",
+      "literal": "2000000"
+    },
+    {
+      "source": "signed.tex",
+      "line": 87,
+      "anchor": "w_*=2^{-0.042W}",
+      "literal": "0.042"
+    },
+    {
+      "source": "end.tex",
+      "line": 50,
+      "anchor": "t_{\\rm rec}&=\\lfloor44\\mu m\\rfloor",
+      "literal": "44"
+    },
+    {
+      "source": "end.tex",
+      "line": 160,
+      "anchor": "\\le 2\\exp(-N^{0.49731})\\le",
+      "literal": "0.49731"
+    },
+    {
+      "source": "end.tex",
+      "line": 160,
+      "anchor": "\\le\\exp(-N^{0.4973})",
+      "literal": "0.4973"
+    },
+    {
+      "source": "tit.tex",
+      "line": 204,
+      "anchor": "\\le\\exp(-N^{0.4973})",
+      "literal": "0.4973"
+    },
+    {
+      "source": "tit.tex",
+      "line": 191,
+      "anchor": "\\left\\lceil 10^7\\log_2(1/c_0)",
+      "literal": "7"
+    }
+  ],
+  "definitions": {
+    "bad4": "Number of size-four masks of rank below 4 for RM(1,3)",
+    "badAll": "Number of all masks of rank below 4 for RM(1,3)",
+    "ln2": "ln(2)",
+    "mu": "10^(-6)",
+    "gamma": "20*mu",
+    "T": "22*mu",
+    "hi": "21*mu",
+    "cent": "1/8000000",
+    "mmin": "10^24",
+    "dmin": "5*10^23",
+    "Wmin": "10^12",
+    "dl": "29*mu",
+    "ep": "1/2500",
+    "kfac": "2^(-16)",
+    "shift": "0.088",
+    "beta": "0.0008",
+    "width": "0.042",
+    "err": "0.043",
+    "db": "28*mu+5*cent",
+    "ds": "27*mu",
+    "A": "0.039",
+    "Amin": "10^10",
+    "slackUnit": "1/10000",
+    "sigloss": "0.000406",
+    "near": "1/2000000",
+    "lastShift": "44",
+    "preSize": "0.49731",
+    "conclusion": "0.4973",
+    "claim": "0.4973",
+    "loss": "1/10^7",
+    "worst": "gamma+loss"
+  },
+  "values": {
+    "bad4": "14",
+    "badAll": "107",
+    "ln2": [
+      "0.6931471805599453094172321",
+      "0.6931471805599453094172322"
+    ],
+    "mu": "0.000001",
+    "gamma": "0.00002",
+    "T": "0.000022",
+    "hi": "0.000021",
+    "cent": "1.25E-7",
+    "mmin": "1000000000000000000000000",
+    "dmin": "500000000000000000000000",
+    "Wmin": "1000000000000",
+    "dl": "0.000029",
+    "ep": "0.0004",
+    "kfac": "0.0000152587890625",
+    "shift": "0.088",
+    "beta": "0.0008",
+    "width": "0.042",
+    "err": "0.043",
+    "db": "0.000028625",
+    "ds": "0.000027",
+    "A": "0.039",
+    "Amin": "10000000000",
+    "slackUnit": "0.0001",
+    "sigloss": "0.000406",
+    "near": "5E-7",
+    "lastShift": "44",
+    "preSize": "0.49731",
+    "conclusion": "0.4973",
+    "claim": "0.4973",
+    "loss": "1E-7",
+    "worst": "0.0000201"
+  },
+  "example_bad_masks_by_size": [
+    1,
+    8,
+    28,
+    56,
+    14,
+    0,
+    0,
+    0,
+    0
+  ],
+  "summary": {
+    "checks": 265,
+    "passed": 265,
+    "failed": 0,
+    "by_source": {
+      "tit.tex": 5,
+      "coarse.tex": 87,
+      "blocks.tex": 99,
+      "signed.tex": 34,
+      "end.tex": 40
+    },
+    "by_kind": {
+      "exact": 90,
+      "bound": 175,
+      "limit": 0
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "source": "tit.tex",
+      "line": 113,
+      "anchor": "\\lead{Example.}",
+      "purpose": "Uniform four-set failure from exhaustive binary rank enumeration",
+      "kind": "exact",
+      "formula": "bad4/70 = 1/5",
+      "lhs": "0.2",
+      "rhs": "0.2",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "source": "tit.tex",
+      "line": 113,
+      "anchor": "\\lead{Example.}",
+      "purpose": "Bernoulli half-density failure from all masks",
+      "kind": "exact",
+      "formula": "badAll/256 = 107/256",
+      "lhs": "0.41796875",
+      "rhs": "0.41796875",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "source": "tit.tex",
+      "line": 194,
+      "anchor": "\\label{main}",
+      "purpose": "Gap exponent",
+      "kind": "exact",
+      "formula": "gamma = 1/50000",
+      "lhs": "0.00002",
+      "rhs": "0.00002",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "source": "tit.tex",
+      "line": 194,
+      "anchor": "\\label{main}",
+      "purpose": "Number of additional variables per halving",
+      "kind": "exact",
+      "formula": "gamma*50000 = 1",
+      "lhs": "1",
+      "rhs": "1",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "source": "tit.tex",
+      "line": 194,
+      "anchor": "\\label{main}",
+      "purpose": "Square-root coupling error is lower order",
+      "kind": "bound",
+      "formula": "1-21*mu > 1/2",
+      "lhs": "0.999979",
+      "rhs": "0.5",
+      "slack": "0.499979",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "source": "coarse.tex",
+      "line": 327,
+      "anchor": "\\label{co:functional}",
+      "purpose": "Bound on pq(b_2+b_1)/b_3 after rationalizing b_2-b_1",
+      "kind": "bound",
+      "formula": "2+4 <= 4^2",
+      "lhs": "6",
+      "rhs": "16",
+      "slack": "10",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "source": "coarse.tex",
+      "line": 316,
+      "anchor": "\\label{co:quantile}",
+      "purpose": "Lower bound on U when g <= 1/2",
+      "kind": "bound",
+      "formula": "sqrt(1+ln2) > 5/4",
+      "lhs": [
+        "1.301209891047537845074285",
+        "1.301209891047537845074286"
+      ],
+      "rhs": "1.25",
+      "slack": [
+        "0.05120989104753784507428566",
+        "0.05120989104753784507428567"
+      ],
+      "pass": true
+    },
+    {
+      "id": 8,
+      "source": "coarse.tex",
+      "line": 316,
+      "anchor": "\\label{co:quantile}",
+      "purpose": "Integrated slope multiplier",
+      "kind": "exact",
+      "formula": "(1-4/5)/8 = 1/40",
+      "lhs": "0.025",
+      "rhs": "0.025",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 9,
+      "source": "coarse.tex",
+      "line": 316,
+      "anchor": "\\label{co:quantile}",
+      "purpose": "Tail denominator",
+      "kind": "exact",
+      "formula": "40^2 = 1600",
+      "lhs": "1600",
+      "rhs": "1600",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "Squared lower bound on U when 1-g <= 1/2",
+      "kind": "bound",
+      "formula": "2/3+(1/2)/9 <= 1",
+      "lhs": [
+        "0.7222222222222222222222222",
+        "0.7222222222222222222222223"
+      ],
+      "rhs": "1",
+      "slack": [
+        "0.2777777777777777777777777",
+        "0.2777777777777777777777778"
+      ],
+      "pass": true
+    },
+    {
+      "id": 11,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "Linear lower bound on the profile",
+      "kind": "exact",
+      "formula": "(1/2)/3 = 1/6",
+      "lhs": [
+        "0.1666666666666666666666666",
+        "0.1666666666666666666666667"
+      ],
+      "rhs": [
+        "0.1666666666666666666666666",
+        "0.1666666666666666666666667"
+      ],
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "Logarithmic slope denominator",
+      "kind": "exact",
+      "formula": "4*6 = 24",
+      "lhs": "24",
+      "rhs": "24",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "Half-interval denominator",
+      "kind": "exact",
+      "formula": "2*24 = 48",
+      "lhs": "48",
+      "rhs": "48",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "First half covers the full log-reciprocal budget of m",
+      "kind": "bound",
+      "formula": "128*sqrt(2)/48 > 1",
+      "lhs": [
+        "3.771236166328253463471169",
+        "3.771236166328253463471170"
+      ],
+      "rhs": "1",
+      "slack": [
+        "2.771236166328253463471169",
+        "2.771236166328253463471170"
+      ],
+      "pass": true
+    },
+    {
+      "id": 15,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "Second half of the threshold shift",
+      "kind": "exact",
+      "formula": "4*1600 = 6400",
+      "lhs": "6400",
+      "rhs": "6400",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "source": "coarse.tex",
+      "line": 430,
+      "anchor": "\\label{co:discard}",
+      "purpose": "Quadratic tail constant",
+      "kind": "bound",
+      "formula": "2*128^2/6400 > 4",
+      "lhs": "5.12",
+      "rhs": "4",
+      "slack": "1.12",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "source": "coarse.tex",
+      "line": 455,
+      "anchor": "\\label{co:ratio}",
+      "purpose": "Logarithmic loss per step on the full strip",
+      "kind": "bound",
+      "formula": "12/(1-6/200) < 13",
+      "lhs": [
+        "12.37113402061855670103092",
+        "12.37113402061855670103093"
+      ],
+      "rhs": "13",
+      "slack": [
+        "0.6288659793814432989690721",
+        "0.6288659793814432989690722"
+      ],
+      "pass": true
+    },
+    {
+      "id": 18,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Minimum W squared at depth one",
+      "kind": "exact",
+      "formula": "Wmin^2 = mmin",
+      "lhs": "1000000000000000000000000",
+      "rhs": "1000000000000000000000000",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 19,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Available free coordinates in a mixed minor",
+      "kind": "bound",
+      "formula": "1-dl > .999",
+      "lhs": "0.999971",
+      "rhs": "0.999",
+      "slack": "0.000971",
+      "pass": true
+    },
+    {
+      "id": 20,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Upper bound on W/m",
+      "kind": "bound",
+      "formula": "sqrt(cent) < 1/1000",
+      "lhs": [
+        "0.0003535533905932737622004221",
+        "0.0003535533905932737622004222"
+      ],
+      "rhs": "0.001",
+      "slack": [
+        "0.0006464466094067262377995778",
+        "0.0006464466094067262377995779"
+      ],
+      "pass": true
+    },
+    {
+      "id": 21,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Upper bound on lambda/W",
+      "kind": "bound",
+      "formula": "sqrt(cent) < 1/2800",
+      "lhs": [
+        "0.0003535533905932737622004221",
+        "0.0003535533905932737622004222"
+      ],
+      "rhs": [
+        "0.0003571428571428571428571428",
+        "0.0003571428571428571428571429"
+      ],
+      "slack": [
+        "0.000003589466549583380656720676",
+        "0.000003589466549583380656720677"
+      ],
+      "pass": true
+    },
+    {
+      "id": 22,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Lower bound on -ln(a)/lambda for lambda >= 1",
+      "kind": "bound",
+      "formula": "ln2-ln(1.000001) > .69",
+      "lhs": [
+        "0.6931461805604453090838990",
+        "0.6931461805604453090838991"
+      ],
+      "rhs": "0.69",
+      "slack": [
+        "0.003146180560445309083899038",
+        "0.003146180560445309083899039"
+      ],
+      "pass": true
+    },
+    {
+      "id": 23,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Upper bound on -ln(a)/lambda for lambda >= 1",
+      "kind": "bound",
+      "formula": "ln2-ln(.999999) < .70",
+      "lhs": [
+        "0.6931481805604453097505657",
+        "0.6931481805604453097505658"
+      ],
+      "rhs": "0.7",
+      "slack": [
+        "0.006851819439554690249434295",
+        "0.006851819439554690249434296"
+      ],
+      "pass": true
+    },
+    {
+      "id": 24,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Rate tail if either order is too small",
+      "kind": "exact",
+      "formula": "2*(.5-.499)^2 = 2*mu",
+      "lhs": "0.000002",
+      "rhs": "0.000002",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 25,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "The discarded tail is below the central cutoff",
+      "kind": "bound",
+      "formula": "2*mu > cent*ln2",
+      "lhs": "0.000002",
+      "rhs": [
+        "8.664339756999316367715401E-8",
+        "8.664339756999316367715402E-8"
+      ],
+      "slack": [
+        "0.000001913356602430006836322845",
+        "0.000001913356602430006836322846"
+      ],
+      "pass": true
+    },
+    {
+      "id": 26,
+      "source": "coarse.tex",
+      "line": 467,
+      "anchor": "\\label{co:window}",
+      "purpose": "Both order changes fit on the cube",
+      "kind": "bound",
+      "formula": "shift/1000 < .499",
+      "lhs": "0.000088",
+      "rhs": "0.499",
+      "slack": "0.498912",
+      "pass": true
+    },
+    {
+      "id": 27,
+      "source": "coarse.tex",
+      "line": 478,
+      "anchor": "\\label{co:shift}",
+      "purpose": "Quadratic cost of the terminal order change",
+      "kind": "bound",
+      "formula": "shift^2 < .012*.69*.999",
+      "lhs": "0.007744",
+      "rhs": "0.00827172",
+      "slack": "0.00052772",
+      "pass": true
+    },
+    {
+      "id": 28,
+      "source": "coarse.tex",
+      "line": 478,
+      "anchor": "\\label{co:shift}",
+      "purpose": "Large-atom bound with the integer floor loss",
+      "kind": "bound",
+      "formula": "3*.70/2800+11/Wmin < .33*(shift-1/Wmin)",
+      "lhs": "0.000750000011",
+      "rhs": "0.02903999999967",
+      "slack": "0.02828999998867",
+      "pass": true
+    },
+    {
+      "id": 29,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Positive minimum of 1+z^6/12-z",
+      "kind": "bound",
+      "formula": "2^(1/5) < 6/5",
+      "lhs": [
+        "1.148698354997035006798626",
+        "1.148698354997035006798627"
+      ],
+      "rhs": "1.2",
+      "slack": [
+        "0.05130164500296499320137305",
+        "0.05130164500296499320137306"
+      ],
+      "pass": true
+    },
+    {
+      "id": 30,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Exponential majorant for the ratio remainder",
+      "kind": "bound",
+      "formula": "5*13 < 66",
+      "lhs": "65",
+      "rhs": "66",
+      "slack": "1",
+      "pass": true
+    },
+    {
+      "id": 31,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Exponent at the end of the ratio strip",
+      "kind": "exact",
+      "formula": "66/200 = .33",
+      "lhs": "0.33",
+      "rhs": "0.33",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 32,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Constant in the large-atom bound",
+      "kind": "bound",
+      "formula": "ln(12) < 11",
+      "lhs": [
+        "2.484906649788000310229709",
+        "2.484906649788000310229710"
+      ],
+      "rhs": "11",
+      "slack": [
+        "8.515093350211999689770290",
+        "8.515093350211999689770291"
+      ],
+      "pass": true
+    },
+    {
+      "id": 33,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Slope in the moment generating function",
+      "kind": "exact",
+      "formula": "66/3 = 2*11",
+      "lhs": "22",
+      "rhs": "22",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 34,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Quadratic moment generating function coefficient",
+      "kind": "exact",
+      "formula": "22^2/8 = 121/2",
+      "lhs": "60.5",
+      "rhs": "60.5",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 35,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Exponential moment is at most 1/a",
+      "kind": "bound",
+      "formula": "(22+121/2)*.012 < 1",
+      "lhs": "0.99",
+      "rhs": "1",
+      "slack": "0.01",
+      "pass": true
+    },
+    {
+      "id": 36,
+      "source": "coarse.tex",
+      "line": 493,
+      "anchor": "\\label{co:atom}",
+      "purpose": "Remainder after summation and q^2 <= 2a",
+      "kind": "exact",
+      "formula": "2^3/12 = 2/3",
+      "lhs": [
+        "0.6666666666666666666666666",
+        "0.6666666666666666666666667"
+      ],
+      "rhs": [
+        "0.6666666666666666666666666",
+        "0.6666666666666666666666667"
+      ],
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 37,
+      "source": "coarse.tex",
+      "line": 482,
+      "anchor": "\\label{co:pair}",
+      "purpose": "Majorant of (1+q)/(1+q^2) from the square at 1/2",
+      "kind": "exact",
+      "formula": "1+1/4 = 5/4",
+      "lhs": "1.25",
+      "rhs": "1.25",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 38,
+      "source": "coarse.tex",
+      "line": 482,
+      "anchor": "\\label{co:pair}",
+      "purpose": "Remaining two-orientation margin per a^2",
+      "kind": "bound",
+      "formula": "1-(5/4)*(2/3) > 1/100",
+      "lhs": [
+        "0.1666666666666666666666666",
+        "0.1666666666666666666666667"
+      ],
+      "rhs": "0.01",
+      "slack": [
+        "0.1566666666666666666666666",
+        "0.1566666666666666666666667"
+      ],
+      "pass": true
+    },
+    {
+      "id": 39,
+      "source": "coarse.tex",
+      "line": 483,
+      "anchor": "\\label{co:raise}",
+      "purpose": "Upper-tail coefficient after q >= 2a",
+      "kind": "exact",
+      "formula": "2/4 = 1/2",
+      "lhs": "0.5",
+      "rhs": "0.5",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 40,
+      "source": "coarse.tex",
+      "line": 483,
+      "anchor": "\\label{co:raise}",
+      "purpose": "Permitted additive loss on the raised tail",
+      "kind": "bound",
+      "formula": "(2/3)/4 < 1/4",
+      "lhs": [
+        "0.1666666666666666666666666",
+        "0.1666666666666666666666667"
+      ],
+      "rhs": "0.25",
+      "slack": [
+        "0.08333333333333333333333333",
+        "0.08333333333333333333333334"
+      ],
+      "pass": true
+    },
+    {
+      "id": 41,
+      "source": "coarse.tex",
+      "line": 566,
+      "anchor": "\\label{co:choose}",
+      "purpose": "Logarithmic decay of beta per W",
+      "kind": "exact",
+      "formula": "beta*.69 = .000552",
+      "lhs": "0.000552",
+      "rhs": "0.000552",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 42,
+      "source": "coarse.tex",
+      "line": 566,
+      "anchor": "\\label{co:choose}",
+      "purpose": "Fixed loss converting 2 beta to a^2/100",
+      "kind": "bound",
+      "formula": "ln(200) < 5.30",
+      "lhs": [
+        "5.298317366548036677453215",
+        "5.298317366548036677453216"
+      ],
+      "rhs": "5.3",
+      "slack": [
+        "0.001682633451963322546784969",
+        "0.001682633451963322546784970"
+      ],
+      "pass": true
+    },
+    {
+      "id": 43,
+      "source": "coarse.tex",
+      "line": 566,
+      "anchor": "\\label{co:choose}",
+      "purpose": "Uniform exponent margin for the orientation choice",
+      "kind": "bound",
+      "formula": "5.30/Wmin-.000552 < -1.4/2800",
+      "lhs": "-0.0005519999947",
+      "rhs": "-0.0005",
+      "slack": "0.0000519999947",
+      "pass": true
+    },
+    {
+      "id": 44,
+      "source": "coarse.tex",
+      "line": 570,
+      "anchor": "\\label{co:checks}",
+      "purpose": "Available checks after imposing the deterministic constraint",
+      "kind": "bound",
+      "formula": "1/2-1/4 > 3/200",
+      "lhs": "0.25",
+      "rhs": "0.015",
+      "slack": "0.235",
+      "pass": true
+    },
+    {
+      "id": 45,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Displacement is at most beta",
+      "kind": "bound",
+      "formula": "beta < width",
+      "lhs": "0.0008",
+      "rhs": "0.042",
+      "slack": "0.0412",
+      "pass": true
+    },
+    {
+      "id": 46,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Log-reciprocal budget for discarded sites",
+      "kind": "bound",
+      "formula": "beta*ln2/1000 < 1",
+      "lhs": [
+        "5.545177444479562475337856E-7",
+        "5.545177444479562475337857E-7"
+      ],
+      "rhs": "1",
+      "slack": [
+        "0.9999994454822555520437524",
+        "0.9999994454822555520437525"
+      ],
+      "pass": true
+    },
+    {
+      "id": 47,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Twice the center error fits in beta times the displacement",
+      "kind": "bound",
+      "formula": "err-beta-width > 1/Wmin",
+      "lhs": "0.0002",
+      "rhs": "1E-12",
+      "slack": "0.000199999999",
+      "pass": true
+    },
+    {
+      "id": 48,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Smoothing gain at distance one in units of width",
+      "kind": "bound",
+      "formula": "ln(1+exp(-1)) > 1/8",
+      "lhs": [
+        "0.3132616875182228340489954",
+        "0.3132616875182228340489955"
+      ],
+      "rhs": "0.125",
+      "slack": [
+        "0.1882616875182228340489954",
+        "0.1882616875182228340489955"
+      ],
+      "pass": true
+    },
+    {
+      "id": 49,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Center error is at most one eighth of the displacement",
+      "kind": "bound",
+      "formula": "err-width > 3/Wmin",
+      "lhs": "0.001",
+      "rhs": "3E-12",
+      "slack": "0.000999999997",
+      "pass": true
+    },
+    {
+      "id": 50,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Fourth-power majorant of the polynomial prefactor per variable",
+      "kind": "bound",
+      "formula": "mmin/40000^4 > 512",
+      "lhs": "390625",
+      "rhs": "512",
+      "slack": "390113",
+      "pass": true
+    },
+    {
+      "id": 51,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Exponential majorant of the fourth power",
+      "kind": "bound",
+      "formula": "4/40000 < ln2/5000",
+      "lhs": "0.0001",
+      "rhs": [
+        "0.0001386294361119890618834464",
+        "0.0001386294361119890618834465"
+      ],
+      "slack": [
+        "0.00003862943611198906188344642",
+        "0.00003862943611198906188344643"
+      ],
+      "pass": true
+    },
+    {
+      "id": 52,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Exponential budget for the shift",
+      "kind": "exact",
+      "formula": "shift/2-1/5000 = beta+err",
+      "lhs": "0.0438",
+      "rhs": "0.0438",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 53,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Multiplicative budget for the integer floor in t",
+      "kind": "bound",
+      "formula": "128*sqrt(2)/512 < 1/2",
+      "lhs": [
+        "0.3535533905932737622004221",
+        "0.3535533905932737622004222"
+      ],
+      "rhs": "0.5",
+      "slack": [
+        "0.1464466094067262377995778",
+        "0.1464466094067262377995779"
+      ],
+      "pass": true
+    },
+    {
+      "id": 54,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Gaussian tail below 2^(-3m)",
+      "kind": "bound",
+      "formula": "4*mmin > 3*ln2",
+      "lhs": "4000000000000000000000000",
+      "rhs": [
+        "2.079441541679835928251696",
+        "2.079441541679835928251697"
+      ],
+      "slack": [
+        "3999999999999999999999997",
+        "3999999999999999999999998"
+      ],
+      "pass": true
+    },
+    {
+      "id": 55,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Gaussian tail fits in half the center budget",
+      "kind": "bound",
+      "formula": "3 > (beta+err)/1000+1/mmin",
+      "lhs": "3",
+      "rhs": "0.000043800000000000000001",
+      "slack": "2.999956199999999999999999",
+      "pass": true
+    },
+    {
+      "id": 56,
+      "source": "coarse.tex",
+      "line": 577,
+      "anchor": "\\label{co:budget}",
+      "purpose": "Gaussian tail fits in the outer budget even with b=m",
+      "kind": "bound",
+      "formula": "3 > beta/1000+.92",
+      "lhs": "3",
+      "rhs": "0.9200008",
+      "slack": "2.0799992",
+      "pass": true
+    },
+    {
+      "id": 57,
+      "source": "coarse.tex",
+      "line": 715,
+      "anchor": "\\label{co:fullmean}",
+      "purpose": "Coefficient of the retention factor in the weighted rate margin",
+      "kind": "exact",
+      "formula": "1-1/100-1/10 = .89",
+      "lhs": "0.89",
+      "rhs": "0.89",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 58,
+      "source": "coarse.tex",
+      "line": 715,
+      "anchor": "\\label{co:fullmean}",
+      "purpose": "Constant left by the squared retention factor in the weighted rate margin",
+      "kind": "exact",
+      "formula": ".99*6/5-1 = .188",
+      "lhs": "0.188",
+      "rhs": "0.188",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 59,
+      "source": "coarse.tex",
+      "line": 715,
+      "anchor": "\\label{co:fullmean}",
+      "purpose": "Minimum of the concave quadratic at the two endpoints",
+      "kind": "bound",
+      "formula": "min(.188,.188+.89-.99) > 0",
+      "lhs": "0.088",
+      "rhs": "0",
+      "slack": "0.088",
+      "pass": true
+    },
+    {
+      "id": 60,
+      "source": "coarse.tex",
+      "line": 715,
+      "anchor": "\\label{co:fullmean}",
+      "purpose": "Strict mark deficit after multiplying by 1-a/100",
+      "kind": "bound",
+      "formula": ".1*(1-.5/100)-1/100 > 0",
+      "lhs": "0.0895",
+      "rhs": "0",
+      "slack": "0.0895",
+      "pass": true
+    },
+    {
+      "id": 61,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Exact upper bound on x squared in the cell argument",
+      "kind": "exact",
+      "formula": "(1/200)^2 = 1/40000",
+      "lhs": "0.000025",
+      "rhs": "0.000025",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 62,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Logarithmic loss in the retained ratio squared",
+      "kind": "exact",
+      "formula": "26/50 = .52",
+      "lhs": "0.52",
+      "rhs": "0.52",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 63,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Smallest retained ratio squared relative to a",
+      "kind": "bound",
+      "formula": "2^(1-.52) > 6/5",
+      "lhs": [
+        "1.394743666350405420275491",
+        "1.394743666350405420275492"
+      ],
+      "rhs": "1.2",
+      "slack": [
+        "0.1947436663504054202754917",
+        "0.1947436663504054202754918"
+      ],
+      "pass": true
+    },
+    {
+      "id": 64,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Exponent of the discarded binomial mass",
+      "kind": "exact",
+      "formula": "2*2.5^2 = 12.5",
+      "lhs": "12.5",
+      "rhs": "12.5",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 65,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Discarded mass relative to a",
+      "kind": "bound",
+      "formula": "2^(-(12.5-1)) < 1/100",
+      "lhs": [
+        "0.0003452669830012439083988497",
+        "0.0003452669830012439083988498"
+      ],
+      "rhs": "0.01",
+      "slack": [
+        "0.009654733016998756091601150",
+        "0.009654733016998756091601151"
+      ],
+      "pass": true
+    },
+    {
+      "id": 66,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Shifted indices stay inside the ratio strip",
+      "kind": "bound",
+      "formula": "2.5+1/50 < 3",
+      "lhs": "2.52",
+      "rhs": "3",
+      "slack": "0.48",
+      "pass": true
+    },
+    {
+      "id": 67,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "D_cell squared is at least d/2",
+      "kind": "bound",
+      "formula": "ln2 > 1/2",
+      "lhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "rhs": "0.5",
+      "slack": [
+        "0.1931471805599453094172321",
+        "0.1931471805599453094172322"
+      ],
+      "pass": true
+    },
+    {
+      "id": 68,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Fourth-power majorant per free variable",
+      "kind": "bound",
+      "formula": "dmin/(4*3000^4) > 128*10^7",
+      "lhs": [
+        "1543209876.543209876543209",
+        "1543209876.543209876543210"
+      ],
+      "rhs": "1280000000",
+      "slack": [
+        "263209876.5432098765432098",
+        "263209876.5432098765432099"
+      ],
+      "pass": true
+    },
+    {
+      "id": 69,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Discard shift including floor loss, normalized by D_cell",
+      "kind": "bound",
+      "formula": "4/3000-(1/50-1/sqrt(dmin/2))*ln2/2 < -1/200",
+      "lhs": [
+        "-0.005598138471572972580279043",
+        "-0.005598138471572972580279042"
+      ],
+      "rhs": "-0.005",
+      "slack": [
+        "0.0005981384715729725802790425",
+        "0.0005981384715729725802790426"
+      ],
+      "pass": true
+    },
+    {
+      "id": 70,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "Full-cube mark budget",
+      "kind": "bound",
+      "formula": "ln(100)/dmin+1/40000 < 1",
+      "lhs": [
+        "0.00002500000000000000000921034",
+        "0.00002500000000000000000921035"
+      ],
+      "rhs": "1",
+      "slack": [
+        "0.9999749999999999999999907",
+        "0.9999749999999999999999908"
+      ],
+      "pass": true
+    },
+    {
+      "id": 71,
+      "source": "coarse.tex",
+      "line": 692,
+      "anchor": "\\label{co:cell}",
+      "purpose": "n squared times the Gaussian tail is below 10^(-7)",
+      "kind": "bound",
+      "formula": "4*dmin-2*ln2 > 7*ln(10)/dmin",
+      "lhs": [
+        "1999999999999999999999998",
+        "1999999999999999999999999"
+      ],
+      "rhs": [
+        "3.223619130191663957625188E-23",
+        "3.223619130191663957625189E-23"
+      ],
+      "slack": [
+        "1999999999999999999999998",
+        "1999999999999999999999999"
+      ],
+      "pass": true
+    },
+    {
+      "id": 72,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "Low-rate cutoff below one percent",
+      "kind": "bound",
+      "formula": "dmin/40000 > ln(100)",
+      "lhs": "12500000000000000000",
+      "rhs": [
+        "4.605170185988091368035982",
+        "4.605170185988091368035983"
+      ],
+      "slack": [
+        "12499999999999999995.39482",
+        "12499999999999999995.39483"
+      ],
+      "pass": true
+    },
+    {
+      "id": 73,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "The retention factor is at least 5a for tiny rates",
+      "kind": "bound",
+      "formula": "6/5 > 5^2/100",
+      "lhs": "1.2",
+      "rhs": "0.25",
+      "slack": "0.95",
+      "pass": true
+    },
+    {
+      "id": 74,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "Raised rate in the tiny-rate argument",
+      "kind": "bound",
+      "formula": "1/5+1/10000 < 1/2",
+      "lhs": "0.2001",
+      "rhs": "0.5",
+      "slack": "0.2999",
+      "pass": true
+    },
+    {
+      "id": 75,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "Density gap in units of the tiny-rate cutoff",
+      "kind": "exact",
+      "formula": "10/2-1 = 4",
+      "lhs": "4",
+      "rhs": "4",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 76,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "Per-site mark at half the sampling density",
+      "kind": "exact",
+      "formula": "1/(4*(1/2)) = 1/2",
+      "lhs": "0.5",
+      "rhs": "0.5",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 77,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "Error conversion for n times the smaller rate at least one",
+      "kind": "bound",
+      "formula": "2*10^(-7) < 10^(-5)/2",
+      "lhs": "2E-7",
+      "rhs": "0.000005",
+      "slack": "0.0000048",
+      "pass": true
+    },
+    {
+      "id": 78,
+      "source": "coarse.tex",
+      "line": 696,
+      "anchor": "\\label{co:floor}",
+      "purpose": "Sufficient sampling range in the cell estimate",
+      "kind": "bound",
+      "formula": "1/40000-T*ln2 > ln(10)/dmin",
+      "lhs": [
+        "0.000009750762027681203192820893",
+        "0.000009750762027681203192820894"
+      ],
+      "rhs": [
+        "4.605170185988091368035982E-24",
+        "4.605170185988091368035983E-24"
+      ],
+      "slack": [
+        "0.000009750762027681203188215723",
+        "0.000009750762027681203188215724"
+      ],
+      "pass": true
+    },
+    {
+      "id": 79,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Upper endpoint for x squared in the exterior range",
+      "kind": "bound",
+      "formula": "hi*ln2 < 1/40000",
+      "lhs": [
+        "0.00001455609079175885149776187",
+        "0.00001455609079175885149776188"
+      ],
+      "rhs": "0.000025",
+      "slack": [
+        "0.00001044390920824114850223812",
+        "0.00001044390920824114850223813"
+      ],
+      "pass": true
+    },
+    {
+      "id": 80,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Lower endpoint for x squared in the exterior range",
+      "kind": "bound",
+      "formula": "cent*ln2 > .000294^2",
+      "lhs": [
+        "8.664339756999316367715401E-8",
+        "8.664339756999316367715402E-8"
+      ],
+      "rhs": "8.6436E-8",
+      "slack": [
+        "2.073975699931636771540151E-10",
+        "2.073975699931636771540152E-10"
+      ],
+      "pass": true
+    },
+    {
+      "id": 81,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Minimum negative logarithm of the exterior rate",
+      "kind": "bound",
+      "formula": "dmin*cent*ln2 > 10^5",
+      "lhs": [
+        "43321698784996581.83857700",
+        "43321698784996581.83857701"
+      ],
+      "rhs": "100000",
+      "slack": [
+        "43321698784896581.83857700",
+        "43321698784896581.83857701"
+      ],
+      "pass": true
+    },
+    {
+      "id": 82,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Linear order increment fits the exterior strip",
+      "kind": "bound",
+      "formula": ".0000421 < .1433*.000294",
+      "lhs": "0.0000421",
+      "rhs": "0.0000421302",
+      "slack": "3.02E-8",
+      "pass": true
+    },
+    {
+      "id": 83,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Maximum rescaled strip parameter",
+      "kind": "exact",
+      "formula": ".285/200 = .001425",
+      "lhs": "0.001425",
+      "rhs": "0.001425",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 84,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Refined one-step comparison",
+      "kind": "bound",
+      "formula": "12/(1-6*.001425) < 12.12",
+      "lhs": [
+        "12.10348479499722628473447",
+        "12.10348479499722628473448"
+      ],
+      "rhs": "12.12",
+      "slack": [
+        "0.01651520500277371526552019",
+        "0.01651520500277371526552020"
+      ],
+      "pass": true
+    },
+    {
+      "id": 85,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Retained ratio squared exponent",
+      "kind": "bound",
+      "formula": "2*12.12*.285*.1433 < .995",
+      "lhs": "0.98997372",
+      "rhs": "0.995",
+      "slack": "0.00502628",
+      "pass": true
+    },
+    {
+      "id": 86,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Conversion from a^.995 to 6a/5",
+      "kind": "bound",
+      "formula": ".005*10^5 > ln(6/5)",
+      "lhs": "500",
+      "rhs": [
+        "0.1823215567939546262117180",
+        "0.1823215567939546262117181"
+      ],
+      "slack": [
+        "499.8176784432060453737882",
+        "499.8176784432060453737883"
+      ],
+      "pass": true
+    },
+    {
+      "id": 87,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Exterior tail loss relative to a",
+      "kind": "bound",
+      "formula": "(2*.71^2-1)*10^5 > ln(100)",
+      "lhs": "820",
+      "rhs": [
+        "4.605170185988091368035982",
+        "4.605170185988091368035983"
+      ],
+      "slack": [
+        "815.3948298140119086319640",
+        "815.3948298140119086319641"
+      ],
+      "pass": true
+    },
+    {
+      "id": 88,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Shifted exterior indices stay inside the refined strip",
+      "kind": "bound",
+      "formula": ".71+.1433 < 3*.285",
+      "lhs": "0.8533",
+      "rhs": "0.855",
+      "slack": "0.0017",
+      "pass": true
+    },
+    {
+      "id": 89,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Third-power majorant per ambient variable",
+      "kind": "bound",
+      "formula": "dmin^2/(2*10^8)^3 > 128*10^7",
+      "lhs": "31250000000000000000000",
+      "rhs": "1280000000",
+      "slack": "31249999999998720000000",
+      "pass": true
+    },
+    {
+      "id": 90,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Linear decay exponent before floor correction",
+      "kind": "exact",
+      "formula": ".0000421/2 = 21.05*mu",
+      "lhs": "0.00002105",
+      "rhs": "0.00002105",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 91,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Slack after absorbing the prefactor and integer floor",
+      "kind": "bound",
+      "formula": "3/(2*10^8)+ln2/(2*dmin) < .05*mu*ln2",
+      "lhs": [
+        "1.500000000000000069314718E-8",
+        "1.500000000000000069314719E-8"
+      ],
+      "rhs": [
+        "3.465735902799726547086160E-8",
+        "3.465735902799726547086161E-8"
+      ],
+      "slack": [
+        "1.965735902799726477771442E-8",
+        "1.965735902799726477771443E-8"
+      ],
+      "pass": true
+    },
+    {
+      "id": 92,
+      "source": "coarse.tex",
+      "line": 817,
+      "anchor": "\\label{co:exterior}",
+      "purpose": "Critical mean prefactor when N times the scale is at least one",
+      "kind": "bound",
+      "formula": "2*10^(-7) < 8",
+      "lhs": "2E-7",
+      "rhs": "8",
+      "slack": "7.9999998",
+      "pass": true
+    },
+    {
+      "id": 93,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Label fraction after rounding down to an even integer",
+      "kind": "bound",
+      "formula": "28*mu-2/mmin > ds",
+      "lhs": "0.000027999999999999999998",
+      "rhs": "0.000027",
+      "slack": "9.99999999999999998E-7",
+      "pass": true
+    },
+    {
+      "id": 94,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Largest central label fraction",
+      "kind": "exact",
+      "formula": "db = 28.625*mu",
+      "lhs": "0.000028625",
+      "rhs": "0.000028625",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 95,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Slack in the rounded label-fraction bound",
+      "kind": "bound",
+      "formula": "db < dl",
+      "lhs": "0.000028625",
+      "rhs": "0.000029",
+      "slack": "3.75E-7",
+      "pass": true
+    },
+    {
+      "id": 96,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Fraction of free bits after cell subdivision",
+      "kind": "bound",
+      "formula": "1-8*dl > .99",
+      "lhs": "0.999768",
+      "rhs": "0.99",
+      "slack": "0.009768",
+      "pass": true
+    },
+    {
+      "id": 97,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Coefficient of mu times m in the initial exponent",
+      "kind": "exact",
+      "formula": ".92*28 = 25.76",
+      "lhs": "25.76",
+      "rhs": "25.76",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 98,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Coefficient of lambda in the initial exponent",
+      "kind": "exact",
+      "formula": ".92*5-3 = 1.6",
+      "lhs": "1.6",
+      "rhs": "1.6",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 99,
+      "source": "blocks.tex",
+      "line": 49,
+      "anchor": "\\label{bl:basics}",
+      "purpose": "Even-floor correction in the width exponent",
+      "kind": "bound",
+      "formula": ".92*2 < 2",
+      "lhs": "1.84",
+      "rhs": "2",
+      "slack": "0.16",
+      "pass": true
+    },
+    {
+      "id": 100,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "Largest ratio of W to m or lambda to W",
+      "kind": "bound",
+      "formula": "sqrt(cent) < 1/2700",
+      "lhs": [
+        "0.0003535533905932737622004221",
+        "0.0003535533905932737622004222"
+      ],
+      "rhs": [
+        "0.0003703703703703703703703703",
+        "0.0003703703703703703703703704"
+      ],
+      "slack": [
+        "0.00001681697977709660816994818",
+        "0.00001681697977709660816994819"
+      ],
+      "pass": true
+    },
+    {
+      "id": 101,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "Strip bound used for the hazard estimates",
+      "kind": "bound",
+      "formula": "1/2700 < ep",
+      "lhs": [
+        "0.0003703703703703703703703703",
+        "0.0003703703703703703703703704"
+      ],
+      "rhs": "0.0004",
+      "slack": [
+        "0.00002962962962962962962962962",
+        "0.00002962962962962962962962963"
+      ],
+      "pass": true
+    },
+    {
+      "id": 102,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "Minimum scale of A",
+      "kind": "bound",
+      "formula": "A*Wmin > Amin",
+      "lhs": "39000000000",
+      "rhs": "10000000000",
+      "slack": "29000000000",
+      "pass": true
+    },
+    {
+      "id": 103,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "The cap on A is inactive in the whole central range",
+      "kind": "bound",
+      "formula": "A/2700 < .8*ds",
+      "lhs": [
+        "0.00001444444444444444444444444",
+        "0.00001444444444444444444444445"
+      ],
+      "rhs": "0.0000216",
+      "slack": [
+        "0.000007155555555555555555555555",
+        "0.000007155555555555555555555556"
+      ],
+      "pass": true
+    },
+    {
+      "id": 104,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "Depth is at most one percent of A",
+      "kind": "bound",
+      "formula": "1/2700 < A/100",
+      "lhs": [
+        "0.0003703703703703703703703703",
+        "0.0003703703703703703703703704"
+      ],
+      "rhs": "0.00039",
+      "slack": [
+        "0.00001962962962962962962962962",
+        "0.00001962962962962962962962963"
+      ],
+      "pass": true
+    },
+    {
+      "id": 105,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "Minimum of A squared over b times lambda",
+      "kind": "bound",
+      "formula": "A^2/db > 53",
+      "lhs": [
+        "53.13537117903930131004366",
+        "53.13537117903930131004367"
+      ],
+      "rhs": "53",
+      "slack": [
+        "0.1353711790393013100436681",
+        "0.1353711790393013100436682"
+      ],
+      "pass": true
+    },
+    {
+      "id": 106,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "At least two unrounded steps even with the cap on A",
+      "kind": "bound",
+      "formula": "(1-.8)*ds*mmin > 1",
+      "lhs": "5400000000000000000",
+      "rhs": "1",
+      "slack": "5399999999999999999",
+      "pass": true
+    },
+    {
+      "id": 107,
+      "source": "blocks.tex",
+      "line": 61,
+      "anchor": "\\label{bl:uncapped}",
+      "purpose": "Small-set cutoff U_0 is at least one",
+      "kind": "bound",
+      "formula": "(1-.85*.8)*ds*mmin > 0",
+      "lhs": "8640000000000000000",
+      "rhs": "0",
+      "slack": "8640000000000000000",
+      "pass": true
+    },
+    {
+      "id": 108,
+      "source": "blocks.tex",
+      "line": 72,
+      "anchor": "\\label{bl:slack}",
+      "purpose": "Fourth power of sqrt(m)/200000 dominates m",
+      "kind": "bound",
+      "formula": "mmin > 200000^4",
+      "lhs": "1000000000000000000000000",
+      "rhs": "1600000000000000000000",
+      "slack": "998400000000000000000000",
+      "pass": true
+    },
+    {
+      "id": 109,
+      "source": "blocks.tex",
+      "line": 72,
+      "anchor": "\\label{bl:slack}",
+      "purpose": "Exponential budget for the fourth power",
+      "kind": "bound",
+      "formula": "4/200000 < slackUnit*ln2/2",
+      "lhs": "0.00002",
+      "rhs": [
+        "0.00003465735902799726547086160",
+        "0.00003465735902799726547086161"
+      ],
+      "slack": [
+        "0.00001465735902799726547086160",
+        "0.00001465735902799726547086161"
+      ],
+      "pass": true
+    },
+    {
+      "id": 110,
+      "source": "blocks.tex",
+      "line": 72,
+      "anchor": "\\label{bl:slack}",
+      "purpose": "Power of two reserved after absorbing m",
+      "kind": "bound",
+      "formula": "Wmin*slackUnit/2 > 256",
+      "lhs": "50000000",
+      "rhs": "256",
+      "slack": "49999744",
+      "pass": true
+    },
+    {
+      "id": 111,
+      "source": "blocks.tex",
+      "line": 72,
+      "anchor": "\\label{bl:slack}",
+      "purpose": "Initial exponent minus depth in units of sqrt(m)",
+      "kind": "bound",
+      "formula": "25.76*mu*Wmin-2/Wmin > slackUnit",
+      "lhs": "25759999.999999999998",
+      "rhs": "0.0001",
+      "slack": "25759999.999899999998",
+      "pass": true
+    },
+    {
+      "id": 112,
+      "source": "blocks.tex",
+      "line": 72,
+      "anchor": "\\label{bl:slack}",
+      "purpose": "Both the deletion fraction and its ratio to u_0 beat the depth",
+      "kind": "bound",
+      "formula": "(1-.85-.01)*A > slackUnit",
+      "lhs": "0.00546",
+      "rhs": "0.0001",
+      "slack": "0.00536",
+      "pass": true
+    },
+    {
+      "id": 113,
+      "source": "blocks.tex",
+      "line": 72,
+      "anchor": "\\label{bl:slack}",
+      "purpose": "Power budget for h_* relative to a U_0/m",
+      "kind": "bound",
+      "formula": "2^256 > 10^6",
+      "lhs": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "rhs": "1000000",
+      "slack": "115792089237316195423570985008687907853269984665640564039457584007913128639936",
+      "pass": true
+    },
+    {
+      "id": 114,
+      "source": "blocks.tex",
+      "line": 102,
+      "anchor": "\\label{bl:drift}",
+      "purpose": "Rate drift prefactor when theta <= 1/2",
+      "kind": "exact",
+      "formula": "1/(1-1/2) = 2",
+      "lhs": "2",
+      "rhs": "2",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 115,
+      "source": "blocks.tex",
+      "line": 135,
+      "anchor": "\\label{bl:small}",
+      "purpose": "Sign of the log-size discount before the tilt",
+      "kind": "bound",
+      "formula": ".85*Amin > 2",
+      "lhs": "8500000000",
+      "rhs": "2",
+      "slack": "8499999998",
+      "pass": true
+    },
+    {
+      "id": 116,
+      "source": "blocks.tex",
+      "line": 135,
+      "anchor": "\\label{bl:small}",
+      "purpose": "Tilted log dimension per A squared over b, including the factor four",
+      "kind": "bound",
+      "formula": ".08*1.36+1.36^2/8-(.85-2/Amin)*1.36/2 < -.23",
+      "lhs": "-0.237999999864",
+      "rhs": "-0.23",
+      "slack": "0.007999999864",
+      "pass": true
+    },
+    {
+      "id": 117,
+      "source": "blocks.tex",
+      "line": 135,
+      "anchor": "\\label{bl:small}",
+      "purpose": "Uniform shortening bound after division by the support size",
+      "kind": "bound",
+      "formula": ".23*53 > ln2+ln(20000)",
+      "lhs": "12.19",
+      "rhs": [
+        "10.59663473309607335490643",
+        "10.59663473309607335490644"
+      ],
+      "slack": [
+        "1.593365266903926645093569",
+        "1.593365266903926645093570"
+      ],
+      "pass": true
+    },
+    {
+      "id": 118,
+      "source": "blocks.tex",
+      "line": 135,
+      "anchor": "\\label{bl:small}",
+      "purpose": "Small-set bound as a fraction of omega",
+      "kind": "exact",
+      "formula": "1/20000 = (1/5000)/4",
+      "lhs": "0.00005",
+      "rhs": "0.00005",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 119,
+      "source": "blocks.tex",
+      "line": 181,
+      "anchor": "\\label{bl:regular}",
+      "purpose": "Support size budget for a maximal exceptional set and deleted labels",
+      "kind": "exact",
+      "formula": "1+3 = 4",
+      "lhs": "4",
+      "rhs": "4",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 120,
+      "source": "blocks.tex",
+      "line": 181,
+      "anchor": "\\label{bl:regular}",
+      "purpose": "Exceptional labels per previously deleted label",
+      "kind": "exact",
+      "formula": "(1/2)/(1/4)-1 = 1",
+      "lhs": "1",
+      "rhs": "1",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 121,
+      "source": "blocks.tex",
+      "line": 181,
+      "anchor": "\\label{bl:regular}",
+      "purpose": "A positive integer jump covers one extra label",
+      "kind": "bound",
+      "formula": "1/2/5000/2 < 1",
+      "lhs": "0.00005",
+      "rhs": "1",
+      "slack": "0.99995",
+      "pass": true
+    },
+    {
+      "id": 122,
+      "source": "blocks.tex",
+      "line": 248,
+      "anchor": "\\label{bl:lower}",
+      "purpose": "Codimension bound at depth x plus three",
+      "kind": "bound",
+      "formula": "2 > ln2",
+      "lhs": "2",
+      "rhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "slack": [
+        "1.306852819440054690582767",
+        "1.306852819440054690582768"
+      ],
+      "pass": true
+    },
+    {
+      "id": 123,
+      "source": "blocks.tex",
+      "line": 248,
+      "anchor": "\\label{bl:lower}",
+      "purpose": "Lower bound on both original orders",
+      "kind": "bound",
+      "formula": "2*.35 > ln2",
+      "lhs": "0.7",
+      "rhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "slack": [
+        "0.006852819440054690582767878",
+        "0.006852819440054690582767879"
+      ],
+      "pass": true
+    },
+    {
+      "id": 124,
+      "source": "blocks.tex",
+      "line": 281,
+      "anchor": "\\label{bl:atoms}",
+      "purpose": "Minimum denominator in the binomial mass ratio",
+      "kind": "exact",
+      "formula": "1/2-1/40 = 19/40",
+      "lhs": "0.475",
+      "rhs": "0.475",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 125,
+      "source": "blocks.tex",
+      "line": 281,
+      "anchor": "\\label{bl:atoms}",
+      "purpose": "Linear loss in each shift of the binomial atom",
+      "kind": "bound",
+      "formula": "2/(19/40) < 17/4",
+      "lhs": [
+        "4.210526315789473684210526",
+        "4.210526315789473684210527"
+      ],
+      "rhs": "4.25",
+      "slack": [
+        "0.03947368421052631578947368",
+        "0.03947368421052631578947369"
+      ],
+      "pass": true
+    },
+    {
+      "id": 126,
+      "source": "blocks.tex",
+      "line": 281,
+      "anchor": "\\label{bl:atoms}",
+      "purpose": "Quadratic shift cost after summation",
+      "kind": "exact",
+      "formula": "(17/4)/2 = 17/8",
+      "lhs": "2.125",
+      "rhs": "2.125",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 127,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Mass of the lower half within one square-root length",
+      "kind": "bound",
+      "formula": ".5-exp(-2) > 1/4",
+      "lhs": [
+        "0.3646647167633873081060005",
+        "0.3646647167633873081060006"
+      ],
+      "rhs": "0.25",
+      "slack": [
+        "0.1146647167633873081060005",
+        "0.1146647167633873081060006"
+      ],
+      "pass": true
+    },
+    {
+      "id": 128,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Positive determinant in the weighted square bound",
+      "kind": "bound",
+      "formula": "(1.15-1)*(8-1) > 1",
+      "lhs": "1.05",
+      "rhs": "1",
+      "slack": "0.05",
+      "pass": true
+    },
+    {
+      "id": 129,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Coefficient of m times lambda in the square bound",
+      "kind": "bound",
+      "formula": "1.15*.35 < .41",
+      "lhs": "0.4025",
+      "rhs": "0.41",
+      "slack": "0.0075",
+      "pass": true
+    },
+    {
+      "id": 130,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Coefficient of bx in the remaining square for x >= 1",
+      "kind": "exact",
+      "formula": "2*(1+3) = 8",
+      "lhs": "8",
+      "rhs": "8",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 131,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Coefficient of d including the ceiling error",
+      "kind": "bound",
+      "formula": "2*(1+3/sqrt(.999*mmin))^2 < 8",
+      "lhs": [
+        "2.000000000012006004503771",
+        "2.000000000012006004503772"
+      ],
+      "rhs": "8",
+      "slack": [
+        "5.999999999987993995496228",
+        "5.999999999987993995496229"
+      ],
+      "pass": true
+    },
+    {
+      "id": 132,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Shift remains within d/40 for x <= b",
+      "kind": "bound",
+      "formula": ".41*cent+64*dl^2+64/mmin < (.999/40)^2",
+      "lhs": "1.05074000000000064E-7",
+      "rhs": "0.000623750625",
+      "slack": "0.000623645550999999999936",
+      "pass": true
+    },
+    {
+      "id": 133,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Constant logarithmic loss after shifting atoms",
+      "kind": "bound",
+      "formula": "(17/8)*64 < 222*.69",
+      "lhs": "136",
+      "rhs": "153.18",
+      "slack": "17.18",
+      "pass": true
+    },
+    {
+      "id": 134,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Loss per unit depth",
+      "kind": "bound",
+      "formula": "(17/8)*.41/.999 < 1.5*.69",
+      "lhs": [
+        "0.8721221221221221221221221",
+        "0.8721221221221221221221222"
+      ],
+      "rhs": "1.035",
+      "slack": [
+        "0.1628778778778778778778778",
+        "0.1628778778778778778778779"
+      ],
+      "pass": true
+    },
+    {
+      "id": 135,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Loss per delta times x",
+      "kind": "bound",
+      "formula": "(17/8)*64/.999 < 220*.69",
+      "lhs": [
+        "136.1361361361361361361361",
+        "136.1361361361361361361362"
+      ],
+      "rhs": "151.8",
+      "slack": [
+        "15.66386386386386386386386",
+        "15.66386386386386386386387"
+      ],
+      "pass": true
+    },
+    {
+      "id": 136,
+      "source": "blocks.tex",
+      "line": 290,
+      "anchor": "\\label{bl:tailshift}",
+      "purpose": "Additional two binary powers for the lower quarter of the mass",
+      "kind": "exact",
+      "formula": "222+2 = 224",
+      "lhs": "224",
+      "rhs": "224",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 137,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Starting distance below the mode in units of W",
+      "kind": "bound",
+      "formula": "sqrt(.35) < .7",
+      "lhs": [
+        "0.5916079783099616042567328",
+        "0.5916079783099616042567329"
+      ],
+      "rhs": "0.7",
+      "slack": [
+        "0.1083920216900383957432671",
+        "0.1083920216900383957432672"
+      ],
+      "pass": true
+    },
+    {
+      "id": 138,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Large-depth shift including ceiling loss",
+      "kind": "bound",
+      "formula": ".1+1/sqrt(8)+3/Wmin < .46",
+      "lhs": [
+        "0.4535533905962737622004221",
+        "0.4535533905962737622004222"
+      ],
+      "rhs": "0.46",
+      "slack": [
+        "0.006446609403726237799577818",
+        "0.006446609403726237799577819"
+      ],
+      "pass": true
+    },
+    {
+      "id": 139,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Validity of the large-depth atom comparison",
+      "kind": "bound",
+      "formula": ".46*ep < 1/40",
+      "lhs": "0.000184",
+      "rhs": "0.025",
+      "slack": "0.024816",
+      "pass": true
+    },
+    {
+      "id": 140,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Cost in the lower tail at large depth",
+      "kind": "bound",
+      "formula": "(17/8)*.46^2 < .46",
+      "lhs": "0.44965",
+      "rhs": "0.46",
+      "slack": "0.01035",
+      "pass": true
+    },
+    {
+      "id": 141,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Contradiction from the lower tail for every depth at least eight",
+      "kind": "bound",
+      "formula": "8*(ln2-.46) > ln(4)",
+      "lhs": [
+        "1.865177444479562475337856",
+        "1.865177444479562475337857"
+      ],
+      "rhs": [
+        "1.386294361119890618834464",
+        "1.386294361119890618834465"
+      ],
+      "slack": [
+        "0.4788830833596718565033927",
+        "0.4788830833596718565033928"
+      ],
+      "pass": true
+    },
+    {
+      "id": 142,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Index remains below the mode after the hazard shift",
+      "kind": "bound",
+      "formula": ".1-.0031 > .09",
+      "lhs": "0.0969",
+      "rhs": "0.09",
+      "slack": "0.0069",
+      "pass": true
+    },
+    {
+      "id": 143,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Geometric-series hazard below the mode",
+      "kind": "bound",
+      "formula": "2*.09/(.5+.09*ep+1/mmin) > .3",
+      "lhs": [
+        "0.3599740818661056403938909",
+        "0.3599740818661056403938910"
+      ],
+      "rhs": "0.3",
+      "slack": [
+        "0.05997408186610564039389091",
+        "0.05997408186610564039389092"
+      ],
+      "pass": true
+    },
+    {
+      "id": 144,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Largest positive displacement in square-root units at small depth",
+      "kind": "bound",
+      "formula": ".0031*sqrt(8) < .011",
+      "lhs": [
+        "0.008768124086713189302570470",
+        "0.008768124086713189302570471"
+      ],
+      "rhs": "0.011",
+      "slack": [
+        "0.002231875913286810697429529",
+        "0.002231875913286810697429530"
+      ],
+      "pass": true
+    },
+    {
+      "id": 145,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Backward geometric bound at the start of the small-depth strip",
+      "kind": "bound",
+      "formula": ".5+.5/Wmin+1/mmin < .52",
+      "lhs": "0.500000000000500000000001",
+      "rhs": "0.52",
+      "slack": "0.019999999999499999999999",
+      "pass": true
+    },
+    {
+      "id": 146,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Maximum rescaled fall of consecutive atom masses",
+      "kind": "bound",
+      "formula": "2*.011/(.5-.011/Wmin) < .05",
+      "lhs": [
+        "0.04400000000000096800000000",
+        "0.04400000000000096800000001"
+      ],
+      "rhs": "0.05",
+      "slack": [
+        "0.005999999999999031999999999",
+        "0.005999999999999032000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 147,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "One-step increment in the cumulative-to-atom ratio",
+      "kind": "exact",
+      "formula": "1+2*.05 = 1.1",
+      "lhs": "1.1",
+      "rhs": "1.1",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 148,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Width of the small-depth strip",
+      "kind": "bound",
+      "formula": ".5+.011 < .52",
+      "lhs": "0.511",
+      "rhs": "0.52",
+      "slack": "0.009",
+      "pass": true
+    },
+    {
+      "id": 149,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Integer ceiling in the number of steps",
+      "kind": "bound",
+      "formula": ".52+1/Wmin < .53",
+      "lhs": "0.520000000001",
+      "rhs": "0.53",
+      "slack": "0.009999999999",
+      "pass": true
+    },
+    {
+      "id": 150,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Cumulative ratio remains within its bootstrap bound",
+      "kind": "bound",
+      "formula": ".52+1.1*.53 < 1.12",
+      "lhs": "1.103",
+      "rhs": "1.12",
+      "slack": "0.017",
+      "pass": true
+    },
+    {
+      "id": 151,
+      "source": "blocks.tex",
+      "line": 328,
+      "anchor": "\\label{bl:hazard}",
+      "purpose": "Uniform small-depth hazard",
+      "kind": "bound",
+      "formula": ".3*1.12*sqrt(8) < 1",
+      "lhs": [
+        "0.9503515139147198727947348",
+        "0.9503515139147198727947349"
+      ],
+      "rhs": "1",
+      "slack": [
+        "0.04964848608528012720526517",
+        "0.04964848608528012720526518"
+      ],
+      "pass": true
+    },
+    {
+      "id": 152,
+      "source": "blocks.tex",
+      "line": 373,
+      "anchor": "\\label{bl:drop}",
+      "purpose": "Effective order shift after the integer floor",
+      "kind": "bound",
+      "formula": ".0031-1/Wmin > .00309",
+      "lhs": "0.003099999999",
+      "rhs": "0.00309",
+      "slack": "0.000009999999",
+      "pass": true
+    },
+    {
+      "id": 153,
+      "source": "blocks.tex",
+      "line": 373,
+      "anchor": "\\label{bl:drop}",
+      "purpose": "Logarithmic drop after the full shift",
+      "kind": "exact",
+      "formula": ".3*.00309 = .000927",
+      "lhs": "0.000927",
+      "rhs": "0.000927",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 154,
+      "source": "blocks.tex",
+      "line": 382,
+      "anchor": "\\label{bl:length}",
+      "purpose": "Smallest index in the consecutive ratio estimate",
+      "kind": "bound",
+      "formula": ".999/2-ep > .49",
+      "lhs": "0.4991",
+      "rhs": "0.49",
+      "slack": "0.0091",
+      "pass": true
+    },
+    {
+      "id": 155,
+      "source": "blocks.tex",
+      "line": 382,
+      "anchor": "\\label{bl:length}",
+      "purpose": "Coefficient of W/m in the one-step mass growth",
+      "kind": "bound",
+      "formula": "2/.49 < 5",
+      "lhs": [
+        "4.081632653061224489795918",
+        "4.081632653061224489795919"
+      ],
+      "rhs": "5",
+      "slack": [
+        "0.9183673469387755102040816",
+        "0.9183673469387755102040817"
+      ],
+      "pass": true
+    },
+    {
+      "id": 156,
+      "source": "blocks.tex",
+      "line": 382,
+      "anchor": "\\label{bl:length}",
+      "purpose": "The entire block of preceding ratios stays in range",
+      "kind": "bound",
+      "formula": ".7+1/5 < 1",
+      "lhs": "0.9",
+      "rhs": "1",
+      "slack": "0.1",
+      "pass": true
+    },
+    {
+      "id": 157,
+      "source": "blocks.tex",
+      "line": 382,
+      "anchor": "\\label{bl:length}",
+      "purpose": "Atom over cumulative mass from the block sum",
+      "kind": "exact",
+      "formula": "5*2 = 10",
+      "lhs": "10",
+      "rhs": "10",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 158,
+      "source": "blocks.tex",
+      "line": 382,
+      "anchor": "\\label{bl:length}",
+      "purpose": "Cost of two extra fair bits in units of (W/m) squared",
+      "kind": "bound",
+      "formula": "5*10/4 < 13",
+      "lhs": "12.5",
+      "rhs": "13",
+      "slack": "0.5",
+      "pass": true
+    },
+    {
+      "id": 159,
+      "source": "blocks.tex",
+      "line": 382,
+      "anchor": "\\label{bl:length}",
+      "purpose": "Total log cost per lambda over b/2 changes",
+      "kind": "bound",
+      "formula": "13*dl/2 < .00019",
+      "lhs": "0.0001885",
+      "rhs": "0.00019",
+      "slack": "0.0000015",
+      "pass": true
+    },
+    {
+      "id": 160,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Maximum permitted loss from the overlap exponent",
+      "kind": "exact",
+      "formula": "14*dl = sigloss",
+      "lhs": "0.000406",
+      "rhs": "0.000406",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 161,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "The shifted index is nonnegative",
+      "kind": "bound",
+      "formula": "dl/2+.0031*ep < .5-.7*ep",
+      "lhs": "0.00001574",
+      "rhs": "0.49972",
+      "slack": "0.49970426",
+      "pass": true
+    },
+    {
+      "id": 162,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Each admissible label degree supplies the hazard shift",
+      "kind": "bound",
+      "formula": ".08*A > .0031",
+      "lhs": "0.00312",
+      "rhs": "0.0031",
+      "slack": "0.00002",
+      "pass": true
+    },
+    {
+      "id": 163,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Exponent for the lower-rate orientation",
+      "kind": "bound",
+      "formula": "sigloss*ln2-.000927*(1-sigloss) < -.0005",
+      "lhs": [
+        "-0.0006452058826926622043766038",
+        "-0.0006452058826926622043766037"
+      ],
+      "rhs": "-0.0005",
+      "slack": [
+        "0.0001452058826926622043766037",
+        "0.0001452058826926622043766038"
+      ],
+      "pass": true
+    },
+    {
+      "id": 164,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Lower-rate power margin",
+      "kind": "bound",
+      "formula": "exp(-.0005) < 1-1/4000",
+      "lhs": [
+        "0.9995001249791692705729383",
+        "0.9995001249791692705729384"
+      ],
+      "rhs": "0.99975",
+      "slack": [
+        "0.0002498750208307294270616334",
+        "0.0002498750208307294270616335"
+      ],
+      "pass": true
+    },
+    {
+      "id": 165,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Reflected gain after changing the length",
+      "kind": "exact",
+      "formula": ".000927-.00019 = .000737",
+      "lhs": "0.000737",
+      "rhs": "0.000737",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 166,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Convert the reflected logarithmic gain to a linear gain",
+      "kind": "bound",
+      "formula": "exp(-.000737) < 1-.00073",
+      "lhs": [
+        "0.9992632715177930323783376",
+        "0.9992632715177930323783377"
+      ],
+      "rhs": "0.99927",
+      "slack": [
+        "0.000006728482206967621662397185",
+        "0.000006728482206967621662397186"
+      ],
+      "pass": true
+    },
+    {
+      "id": 167,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Remaining reflected gain after the tangent estimate",
+      "kind": "exact",
+      "formula": ".00073-sigloss = .000324",
+      "lhs": "0.000324",
+      "rhs": "0.000324",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 168,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Common power margin in the higher-rate orientation",
+      "kind": "bound",
+      "formula": ".000324 > 1/4000",
+      "lhs": "0.000324",
+      "rhs": "0.00025",
+      "slack": "0.000074",
+      "pass": true
+    },
+    {
+      "id": 169,
+      "source": "blocks.tex",
+      "line": 252,
+      "anchor": "\\label{bl:margin}",
+      "purpose": "Common linear gap after the power bound",
+      "kind": "bound",
+      "formula": "1/4000 > 11/50000",
+      "lhs": "0.00025",
+      "rhs": "0.00022",
+      "slack": "0.00003",
+      "pass": true
+    },
+    {
+      "id": 170,
+      "source": "blocks.tex",
+      "line": 452,
+      "anchor": "\\label{bl:cut}",
+      "purpose": "Slack for rank drift on small unions",
+      "kind": "exact",
+      "formula": "11/50000-1/5000 = 1/50000",
+      "lhs": "0.00002",
+      "rhs": "0.00002",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 171,
+      "source": "blocks.tex",
+      "line": 452,
+      "anchor": "\\label{bl:cut}",
+      "purpose": "Maximum drift relative to a on small unions",
+      "kind": "bound",
+      "formula": "2/2^256 < 1/50000",
+      "lhs": [
+        "1.727233711018888925077270E-77",
+        "1.727233711018888925077271E-77"
+      ],
+      "rhs": "0.00002",
+      "slack": [
+        "0.00001999999999999999999999999",
+        "0.00002000000000000000000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 172,
+      "source": "blocks.tex",
+      "line": 500,
+      "anchor": "\\label{bl:pair}",
+      "purpose": "Gain on unions occupying at most half the cube",
+      "kind": "exact",
+      "formula": "(1-.5)/2 = 1/4",
+      "lhs": "0.25",
+      "rhs": "0.25",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 173,
+      "source": "blocks.tex",
+      "line": 500,
+      "anchor": "\\label{bl:pair}",
+      "purpose": "Large-union gain after deletions and drift, relative to a/m",
+      "kind": "bound",
+      "formula": "1/4-1/10^6 > 2/2^256",
+      "lhs": "0.249999",
+      "rhs": [
+        "1.727233711018888925077270E-77",
+        "1.727233711018888925077271E-77"
+      ],
+      "slack": [
+        "0.2499989999999999999999999",
+        "0.2499990000000000000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 174,
+      "source": "blocks.tex",
+      "line": 600,
+      "anchor": "\\label{bl:tau}",
+      "purpose": "Tau squared relative to the smaller rate",
+      "kind": "bound",
+      "formula": "(2*3-1+800*ds*A*Wmin)*ln2 > ln(100000)",
+      "lhs": [
+        "583907188.3694338314528028",
+        "583907188.3694338314528029"
+      ],
+      "rhs": [
+        "11.51292546497022842008995",
+        "11.51292546497022842008996"
+      ],
+      "slack": [
+        "583907176.8565083664825744",
+        "583907176.8565083664825745"
+      ],
+      "pass": true
+    },
+    {
+      "id": 175,
+      "source": "blocks.tex",
+      "line": 607,
+      "anchor": "\\label{bl:taylor}",
+      "purpose": "Taylor exponent divided by m at the first deletion",
+      "kind": "bound",
+      "formula": "(.08-400*dl)*ds > 1/(2*10^6)",
+      "lhs": "0.0000018468",
+      "rhs": "5E-7",
+      "slack": "0.0000013468",
+      "pass": true
+    },
+    {
+      "id": 176,
+      "source": "blocks.tex",
+      "line": 607,
+      "anchor": "\\label{bl:taylor}",
+      "purpose": "Power-of-two majorant of (m/10^7)^3",
+      "kind": "bound",
+      "formula": "ln2/(2*10^6) > 3/10^7",
+      "lhs": [
+        "3.465735902799726547086160E-7",
+        "3.465735902799726547086161E-7"
+      ],
+      "rhs": "3E-7",
+      "slack": [
+        "4.657359027997265470861606E-8",
+        "4.657359027997265470861607E-8"
+      ],
+      "pass": true
+    },
+    {
+      "id": 177,
+      "source": "blocks.tex",
+      "line": 607,
+      "anchor": "\\label{bl:taylor}",
+      "purpose": "Cubic majorant of 100m squared",
+      "kind": "bound",
+      "formula": "mmin/(10^7)^3 > 100",
+      "lhs": "1000",
+      "rhs": "100",
+      "slack": "900",
+      "pass": true
+    },
+    {
+      "id": 178,
+      "source": "blocks.tex",
+      "line": 608,
+      "anchor": "\\label{bl:edit}",
+      "purpose": "Remaining cell-size exponent after paying for M squared",
+      "kind": "exact",
+      "formula": "7/3-2 = 1/3",
+      "lhs": [
+        "0.3333333333333333333333333",
+        "0.3333333333333333333333334"
+      ],
+      "rhs": [
+        "0.3333333333333333333333333",
+        "0.3333333333333333333333334"
+      ],
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 179,
+      "source": "blocks.tex",
+      "line": 608,
+      "anchor": "\\label{bl:edit}",
+      "purpose": "Four binary powers retained after the factor a",
+      "kind": "bound",
+      "formula": "ds/3-cent > 4/mmin",
+      "lhs": "0.000008875",
+      "rhs": "4E-24",
+      "slack": "0.000008874999999999999996",
+      "pass": true
+    },
+    {
+      "id": 180,
+      "source": "blocks.tex",
+      "line": 838,
+      "anchor": "\\label{bl:bessel}",
+      "purpose": "Both biases stay above alpha = a/2",
+      "kind": "bound",
+      "formula": "1-near > 1/2",
+      "lhs": "0.9999995",
+      "rhs": "0.5",
+      "slack": "0.4999995",
+      "pass": true
+    },
+    {
+      "id": 181,
+      "source": "blocks.tex",
+      "line": 752,
+      "anchor": "\\label{bl:couple}",
+      "purpose": "Cancellation in B cubed times the collision probability",
+      "kind": "exact",
+      "formula": "3*(1/3)-1 = 0",
+      "lhs": "0",
+      "rhs": "0",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 182,
+      "source": "blocks.tex",
+      "line": 752,
+      "anchor": "\\label{bl:couple}",
+      "purpose": "Large-class and small-class contributions after the change of variable",
+      "kind": "exact",
+      "formula": "2*(1+1) = 4",
+      "lhs": "4",
+      "rhs": "4",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 183,
+      "source": "blocks.tex",
+      "line": 752,
+      "anchor": "\\label{bl:couple}",
+      "purpose": "Covariance bound, class sum and inverse alpha in the cell budget",
+      "kind": "exact",
+      "formula": "4*2*2 = 16",
+      "lhs": "16",
+      "rhs": "16",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 184,
+      "source": "blocks.tex",
+      "line": 989,
+      "anchor": "\\label{bl:cell}",
+      "purpose": "Base density relative to the smaller rate",
+      "kind": "exact",
+      "formula": ".5*.5 = 1/4",
+      "lhs": "0.25",
+      "rhs": "0.25",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 185,
+      "source": "blocks.tex",
+      "line": 989,
+      "anchor": "\\label{bl:cell}",
+      "purpose": "Sampling density after both thinnings in the admissible cell range",
+      "kind": "bound",
+      "formula": "cent+2/mmin < .99*T",
+      "lhs": "1.25000000000000002E-7",
+      "rhs": "0.00002178",
+      "slack": "0.000021654999999999999998",
+      "pass": true
+    },
+    {
+      "id": 186,
+      "source": "blocks.tex",
+      "line": 989,
+      "anchor": "\\label{bl:cell}",
+      "purpose": "Minimum cell dimension",
+      "kind": "bound",
+      "formula": ".99*mmin > dmin",
+      "lhs": "990000000000000000000000",
+      "rhs": "500000000000000000000000",
+      "slack": "490000000000000000000000",
+      "pass": true
+    },
+    {
+      "id": 187,
+      "source": "blocks.tex",
+      "line": 639,
+      "anchor": "\\label{bl:gain}",
+      "purpose": "Positive rate gap after the density drift and gain",
+      "kind": "bound",
+      "formula": "11/50000-near > kfac",
+      "lhs": "0.0002195",
+      "rhs": "0.0000152587890625",
+      "slack": "0.0002042412109375",
+      "pass": true
+    },
+    {
+      "id": 188,
+      "source": "blocks.tex",
+      "line": 639,
+      "anchor": "\\label{bl:gain}",
+      "purpose": "Room for the density drift in the power ratio",
+      "kind": "bound",
+      "formula": "(1/4000-1/5000)/2 > near",
+      "lhs": "0.000025",
+      "rhs": "5E-7",
+      "slack": "0.0000245",
+      "pass": true
+    },
+    {
+      "id": 189,
+      "source": "blocks.tex",
+      "line": 639,
+      "anchor": "\\label{bl:gain}",
+      "purpose": "Gain after subtracting tau squared and enlarging the denominator",
+      "kind": "bound",
+      "formula": "(1/5000-1/100000)/4 > 1/25000",
+      "lhs": "0.0000475",
+      "rhs": "0.00004",
+      "slack": "0.0000075",
+      "pass": true
+    },
+    {
+      "id": 190,
+      "source": "blocks.tex",
+      "line": 639,
+      "anchor": "\\label{bl:gain}",
+      "purpose": "Gain left after the independent cell rank error",
+      "kind": "exact",
+      "formula": "1/25000-2*10^(-5) = 1/50000",
+      "lhs": "0.00002",
+      "rhs": "0.00002",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 191,
+      "source": "blocks.tex",
+      "line": 639,
+      "anchor": "\\label{bl:gain}",
+      "purpose": "Final gain exceeds kappa per unit a",
+      "kind": "bound",
+      "formula": "1/50000 > kfac",
+      "lhs": "0.00002",
+      "rhs": "0.0000152587890625",
+      "slack": "0.0000047412109375",
+      "pass": true
+    },
+    {
+      "id": 192,
+      "source": "signed.tex",
+      "line": 5,
+      "anchor": "\\label{si:critical}",
+      "purpose": "Terminal displacement is identical in both sections",
+      "kind": "exact",
+      "formula": "0.042 = width",
+      "lhs": "0.042",
+      "rhs": "0.042",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 193,
+      "source": "signed.tex",
+      "line": 5,
+      "anchor": "\\label{si:critical}",
+      "purpose": "Central prefactor after rounding the initial width",
+      "kind": "bound",
+      "formula": "4*(1+ln2) < 8",
+      "lhs": [
+        "6.772588722239781237668928",
+        "6.772588722239781237668929"
+      ],
+      "rhs": "8",
+      "slack": [
+        "1.227411277760218762331071",
+        "1.227411277760218762331072"
+      ],
+      "pass": true
+    },
+    {
+      "id": 194,
+      "source": "signed.tex",
+      "line": 38,
+      "anchor": "\\label{si:sum}",
+      "purpose": "Summed nullity increments after two codimension losses",
+      "kind": "exact",
+      "formula": "1-2/8 = 3/4",
+      "lhs": "0.75",
+      "rhs": "0.75",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 195,
+      "source": "signed.tex",
+      "line": 38,
+      "anchor": "\\label{si:sum}",
+      "purpose": "Slack in the cumulative supported rate",
+      "kind": "bound",
+      "formula": "3/4 > 1/2",
+      "lhs": "0.75",
+      "rhs": "0.5",
+      "slack": "0.25",
+      "pass": true
+    },
+    {
+      "id": 196,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "Lower bound on the net width increase after summation",
+      "kind": "exact",
+      "formula": "1/(2*100)-1/400 = 1/400",
+      "lhs": "0.0025",
+      "rhs": "0.0025",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 197,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "Depth exponent available for the negative width increments",
+      "kind": "exact",
+      "formula": "3-1-1.5 = .5",
+      "lhs": "0.5",
+      "rhs": "0.5",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 198,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "Residual exponent per delta times log horizon ratio",
+      "kind": "exact",
+      "formula": "400-220 = 180",
+      "lhs": "180",
+      "rhs": "180",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 199,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "Constant cost of the rate lower bound and kappa",
+      "kind": "exact",
+      "formula": "224+16 = 240",
+      "lhs": "240",
+      "rhs": "240",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 200,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "Prefactor to absorb when comparing the negative increments",
+      "kind": "exact",
+      "formula": "8*400 = 3200",
+      "lhs": "3200",
+      "rhs": "3200",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 201,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "Logarithmic slack in units of sqrt(m)",
+      "kind": "bound",
+      "formula": "180*ds*A > slackUnit",
+      "lhs": "0.00018954",
+      "rhs": "0.0001",
+      "slack": "0.00008954",
+      "pass": true
+    },
+    {
+      "id": 202,
+      "source": "signed.tex",
+      "line": 81,
+      "anchor": "\\label{si:interval}",
+      "purpose": "The common size bound absorbs the prefactor",
+      "kind": "bound",
+      "formula": "3200*2^240 < 2^256",
+      "lhs": "5653910607290829854666552002377339250647948470001980665989139844136383283200",
+      "rhs": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "slack": "110138178630025365568904433006310568602622036195638583373468444163776746356736",
+      "pass": true
+    },
+    {
+      "id": 203,
+      "source": "signed.tex",
+      "line": 86,
+      "anchor": "\\label{si:terminal}",
+      "purpose": "Depth multiplier after including kappa",
+      "kind": "exact",
+      "formula": "1+1.5 = 2.5",
+      "lhs": "2.5",
+      "rhs": "2.5",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 204,
+      "source": "signed.tex",
+      "line": 86,
+      "anchor": "\\label{si:terminal}",
+      "purpose": "Worst terminal exponent per W before rounding and logarithms",
+      "kind": "bound",
+      "formula": "(1+220*dl+2.5/100)*A < .0418",
+      "lhs": "0.04022382",
+      "rhs": "0.0418",
+      "slack": "0.00157618",
+      "pass": true
+    },
+    {
+      "id": 205,
+      "source": "signed.tex",
+      "line": 86,
+      "anchor": "\\label{si:terminal}",
+      "purpose": "Size budget for all fixed factors and the rounded horizon",
+      "kind": "bound",
+      "formula": "1+220*dl+240+log2(400) < 256",
+      "lhs": [
+        "249.6502361897747246957406",
+        "249.6502361897747246957407"
+      ],
+      "rhs": "256",
+      "slack": [
+        "6.349763810225275304259361",
+        "6.349763810225275304259362"
+      ],
+      "pass": true
+    },
+    {
+      "id": 206,
+      "source": "signed.tex",
+      "line": 86,
+      "anchor": "\\label{si:terminal}",
+      "purpose": "Terminal width dominates the displacement in the coarse estimate",
+      "kind": "bound",
+      "formula": ".0418+slackUnit < width",
+      "lhs": "0.0419",
+      "rhs": "0.042",
+      "slack": "0.0001",
+      "pass": true
+    },
+    {
+      "id": 207,
+      "source": "signed.tex",
+      "line": 132,
+      "anchor": "\\label{si:logratio}",
+      "purpose": "Natural logarithm of the inverse starting width divided by m",
+      "kind": "bound",
+      "formula": ".92*dl*ln2 < 1",
+      "lhs": [
+        "0.00001849316677733934085525175",
+        "0.00001849316677733934085525176"
+      ],
+      "rhs": "1",
+      "slack": [
+        "0.9999815068332226606591447",
+        "0.9999815068332226606591448"
+      ],
+      "pass": true
+    },
+    {
+      "id": 208,
+      "source": "signed.tex",
+      "line": 132,
+      "anchor": "\\label{si:logratio}",
+      "purpose": "Contact density stays within the local rank margin",
+      "kind": "bound",
+      "formula": "(2+2/mmin)/2^256 < near",
+      "lhs": [
+        "1.727233711018888925077272E-77",
+        "1.727233711018888925077273E-77"
+      ],
+      "rhs": "5E-7",
+      "slack": [
+        "4.999999999999999999999999E-7",
+        "5.000000000000000000000000E-7"
+      ],
+      "pass": true
+    },
+    {
+      "id": 209,
+      "source": "signed.tex",
+      "line": 178,
+      "anchor": "\\label{si:actual}",
+      "purpose": "Loss from eligibility and the rank comparison in units of s times tau",
+      "kind": "exact",
+      "formula": "1+1 = 2",
+      "lhs": "2",
+      "rhs": "2",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 210,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Entropy upper bound in units of m times the contact slope",
+      "kind": "bound",
+      "formula": "2/mmin+1 < 2",
+      "lhs": "1.000000000000000000000002",
+      "rhs": "2",
+      "slack": "0.999999999999999999999998",
+      "pass": true
+    },
+    {
+      "id": 211,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Positive entropy correction relative to s times kappa times L",
+      "kind": "bound",
+      "formula": "2/100 < 1",
+      "lhs": "0.02",
+      "rhs": "1",
+      "slack": "0.98",
+      "pass": true
+    },
+    {
+      "id": 212,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Guaranteed negative entropy correction per s times tau",
+      "kind": "exact",
+      "formula": "8/2 = 4",
+      "lhs": "4",
+      "rhs": "4",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 213,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Positive part of M times the width change",
+      "kind": "bound",
+      "formula": "kfac/(100*mmin) < 8",
+      "lhs": "1.52587890625E-31",
+      "rhs": "8",
+      "slack": [
+        "7.999999999999999999999999",
+        "8.000000000000000000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 214,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Perturbation coefficient for the scaled log odds",
+      "kind": "exact",
+      "formula": "2+8 = 10",
+      "lhs": "10",
+      "rhs": "10",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 215,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Required quadratic error budget",
+      "kind": "exact",
+      "formula": "10^2 = 100",
+      "lhs": "100",
+      "rhs": "100",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 216,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "The perturbed argument stays in the Taylor range",
+      "kind": "bound",
+      "formula": "10/(100*mmin) < 1",
+      "lhs": "1E-25",
+      "rhs": "1",
+      "slack": "0.9999999999999999999999999",
+      "pass": true
+    },
+    {
+      "id": 217,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Remainder on the unit interval after factoring out t squared",
+      "kind": "bound",
+      "formula": "exp(1)-2 < 1",
+      "lhs": [
+        "0.7182818284590452353602874",
+        "0.7182818284590452353602875"
+      ],
+      "rhs": "1",
+      "slack": [
+        "0.2817181715409547646397125",
+        "0.2817181715409547646397126"
+      ],
+      "pass": true
+    },
+    {
+      "id": 218,
+      "source": "signed.tex",
+      "line": 223,
+      "anchor": "\\label{si:smooth}",
+      "purpose": "Strict residual gain after Taylor and actual rank losses",
+      "kind": "exact",
+      "formula": "4-1-2 = 1",
+      "lhs": "1",
+      "rhs": "1",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 219,
+      "source": "signed.tex",
+      "line": 251,
+      "anchor": "\\subsection{A safe sequence of eligible punctures}",
+      "purpose": "Eligible fraction of all labels per unit tau",
+      "kind": "exact",
+      "formula": "(1/2)/(1+1) = 1/4",
+      "lhs": "0.25",
+      "rhs": "0.25",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 220,
+      "source": "signed.tex",
+      "line": 251,
+      "anchor": "\\subsection{A safe sequence of eligible punctures}",
+      "purpose": "Eligible labels exceed the number of excluded labels",
+      "kind": "bound",
+      "formula": "(1-400*dl-3/100)*Amin > 2",
+      "lhs": "9584000000",
+      "rhs": "2",
+      "slack": "9583999998",
+      "pass": true
+    },
+    {
+      "id": 221,
+      "source": "signed.tex",
+      "line": 267,
+      "anchor": "\\subsection{The terminal bound}",
+      "purpose": "Terminal rate drift relative to the original smaller rate",
+      "kind": "bound",
+      "formula": "2/(mmin*2^256) < 10^(-6)",
+      "lhs": [
+        "1.727233711018888925077270E-101",
+        "1.727233711018888925077271E-101"
+      ],
+      "rhs": "0.000001",
+      "slack": [
+        "9.999999999999999999999999E-7",
+        "0.000001000000000000000000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 222,
+      "source": "signed.tex",
+      "line": 267,
+      "anchor": "\\subsection{The terminal bound}",
+      "purpose": "Lower endpoint in the coarse comparison",
+      "kind": "exact",
+      "formula": "1-10^(-6) = .999999",
+      "lhs": "0.999999",
+      "rhs": "0.999999",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 223,
+      "source": "signed.tex",
+      "line": 267,
+      "anchor": "\\subsection{The terminal bound}",
+      "purpose": "Upper endpoint in the coarse comparison",
+      "kind": "exact",
+      "formula": "1+10^(-6) = 1.000001",
+      "lhs": "1.000001",
+      "rhs": "1.000001",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 224,
+      "source": "signed.tex",
+      "line": 267,
+      "anchor": "\\subsection{The terminal bound}",
+      "purpose": "Terminal test displacement is below the deletion fraction",
+      "kind": "bound",
+      "formula": "width > A",
+      "lhs": "0.042",
+      "rhs": "0.039",
+      "slack": "0.003",
+      "pass": true
+    },
+    {
+      "id": 225,
+      "source": "signed.tex",
+      "line": 267,
+      "anchor": "\\subsection{The terminal bound}",
+      "purpose": "Both terminal sampling densities belong to the unit interval",
+      "kind": "bound",
+      "formula": "1/2^256 < .999999",
+      "lhs": [
+        "8.636168555094444625386351E-78",
+        "8.636168555094444625386352E-78"
+      ],
+      "rhs": "0.999999",
+      "slack": [
+        "0.9999989999999999999999999",
+        "0.9999990000000000000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 226,
+      "source": "end.tex",
+      "line": 169,
+      "anchor": "w_0\\le4N",
+      "purpose": "The exterior and recovery exponents agree",
+      "kind": "exact",
+      "formula": "hi = 21*mu",
+      "lhs": "0.000021",
+      "rhs": "0.000021",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 227,
+      "source": "end.tex",
+      "line": 169,
+      "anchor": "w_0\\le4N",
+      "purpose": "Initial exponent dominates the critical estimate",
+      "kind": "bound",
+      "formula": "25.76*mu > 21*mu",
+      "lhs": "0.00002576",
+      "rhs": "0.000021",
+      "slack": "0.00000476",
+      "pass": true
+    },
+    {
+      "id": 228,
+      "source": "end.tex",
+      "line": 169,
+      "anchor": "w_0\\le4N",
+      "purpose": "Critical prefactor with the two-bit rounding correction",
+      "kind": "bound",
+      "formula": "2^2*(1+ln2) < 8",
+      "lhs": [
+        "6.772588722239781237668928",
+        "6.772588722239781237668929"
+      ],
+      "rhs": "8",
+      "slack": [
+        "1.227411277760218762331071",
+        "1.227411277760218762331072"
+      ],
+      "pass": true
+    },
+    {
+      "id": 229,
+      "source": "end.tex",
+      "line": 29,
+      "anchor": "Both means are at most",
+      "purpose": "Prefactor after coupling to fixed size",
+      "kind": "bound",
+      "formula": "8+.5 < 9",
+      "lhs": "8.5",
+      "rhs": "9",
+      "slack": "0.5",
+      "pass": true
+    },
+    {
+      "id": 230,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Third shifted bias remains interior at feasibility equality",
+      "kind": "bound",
+      "formula": "3/4 < 1",
+      "lhs": "0.75",
+      "rhs": "1",
+      "slack": "0.25",
+      "pass": true
+    },
+    {
+      "id": 231,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Discarded mass exponent before raising the order",
+      "kind": "exact",
+      "formula": "2*(.5-.497)^2 = .000018",
+      "lhs": "0.000018",
+      "rhs": "0.000018",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 232,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Discarded mass is negligible compared with the dual rate",
+      "kind": "bound",
+      "formula": ".000018 > gamma*ln2",
+      "lhs": "0.000018",
+      "rhs": [
+        "0.00001386294361119890618834464",
+        "0.00001386294361119890618834465"
+      ],
+      "slack": [
+        "0.000004137056388801093811655357",
+        "0.000004137056388801093811655358"
+      ],
+      "pass": true
+    },
+    {
+      "id": 233,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Lower bound on the shifted numerator",
+      "kind": "exact",
+      "formula": ".497-lastShift*mu = .496956",
+      "lhs": "0.496956",
+      "rhs": "0.496956",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 234,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Upper bound on the shifted denominator",
+      "kind": "exact",
+      "formula": ".503+lastShift*mu = .503044",
+      "lhs": "0.503044",
+      "rhs": "0.503044",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 235,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Difference used in the logarithm estimate",
+      "kind": "exact",
+      "formula": ".503044-.496956 = .006088",
+      "lhs": "0.006088",
+      "rhs": "0.006088",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 236,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Lower estimate for the logarithmic conversion factor",
+      "kind": "bound",
+      "formula": "ln2 > .69",
+      "lhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "rhs": "0.69",
+      "slack": [
+        "0.003147180559945309417232121",
+        "0.003147180559945309417232122"
+      ],
+      "pass": true
+    },
+    {
+      "id": 237,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Upper bound for the dual-rate exponent in units of mu",
+      "kind": "bound",
+      "formula": "lastShift*log2(.503044/.496956) < lastShift*.006088/(.496956*.69)",
+      "lhs": [
+        "0.7729247612422266756019461",
+        "0.7729247612422266756019462"
+      ],
+      "rhs": [
+        "0.7811965040266592289219084",
+        "0.7811965040266592289219085"
+      ],
+      "slack": [
+        "0.008271742784432553319962330",
+        "0.008271742784432553319962331"
+      ],
+      "pass": true
+    },
+    {
+      "id": 238,
+      "source": "end.tex",
+      "line": 75,
+      "anchor": "\\label{rec:rho}",
+      "purpose": "Slack after bounding the logarithm",
+      "kind": "bound",
+      "formula": "lastShift*.006088/(.496956*.69) < .8",
+      "lhs": [
+        "0.7811965040266592289219084",
+        "0.7811965040266592289219085"
+      ],
+      "rhs": "0.8",
+      "slack": [
+        "0.01880349597334077107809153",
+        "0.01880349597334077107809154"
+      ],
+      "pass": true
+    },
+    {
+      "id": 239,
+      "source": "end.tex",
+      "line": 97,
+      "anchor": "\\label{rec:marks}",
+      "purpose": "Decay exponent after the first density increment",
+      "kind": "exact",
+      "formula": "21*mu-gamma = mu",
+      "lhs": "0.000001",
+      "rhs": "0.000001",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 240,
+      "source": "end.tex",
+      "line": 97,
+      "anchor": "\\label{rec:marks}",
+      "purpose": "Decay exponent after division by the raised dual rate",
+      "kind": "exact",
+      "formula": "21*mu-gamma-.8*mu = .2*mu",
+      "lhs": "2E-7",
+      "rhs": "2E-7",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 241,
+      "source": "end.tex",
+      "line": 106,
+      "anchor": "\\label{rec:first}",
+      "purpose": "First threshold exponent after paying for the squared displacement",
+      "kind": "exact",
+      "formula": "lastShift*mu-2*gamma = 4*mu",
+      "lhs": "0.000004",
+      "rhs": "0.000004",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 242,
+      "source": "end.tex",
+      "line": 106,
+      "anchor": "\\label{rec:first}",
+      "purpose": "Denominator after substituting delta_p",
+      "kind": "exact",
+      "formula": "1600*4^2 = 25600",
+      "lhs": "25600",
+      "rhs": "25600",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 243,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Power paid to absorb an arbitrary fixed gap constant",
+      "kind": "exact",
+      "formula": "loss = .1*mu",
+      "lhs": "1E-7",
+      "rhs": "1E-7",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 244,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Uniform lower bound on z_rec/m from the quadratic term of exp",
+      "kind": "bound",
+      "formula": "(.69*loss)^2*mmin/2 > 10^6",
+      "lhs": "2380500000",
+      "rhs": "1000000",
+      "slack": "2379500000",
+      "pass": true
+    },
+    {
+      "id": 245,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Upper bound on ln(2) for the explicit cutoff",
+      "kind": "bound",
+      "formula": "ln2 < .6932",
+      "lhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "rhs": "0.6932",
+      "slack": [
+        "0.00005281944005469058276787854",
+        "0.00005281944005469058276787855"
+      ],
+      "pass": true
+    },
+    {
+      "id": 246,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Feasibility exponent in natural logarithms",
+      "kind": "bound",
+      "formula": "worst*.6932 < .000013934",
+      "lhs": "0.00001393332",
+      "rhs": "0.000013934",
+      "slack": "6.8E-10",
+      "pass": true
+    },
+    {
+      "id": 247,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Uniform exponent margin for the minimum distance",
+      "kind": "bound",
+      "formula": ".000013934 < 2*.00264^2",
+      "lhs": "0.000013934",
+      "rhs": "0.0000139392",
+      "slack": "5.2E-9",
+      "pass": true
+    },
+    {
+      "id": 248,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Discarded mass relative to Q",
+      "kind": "bound",
+      "formula": ".000018-worst*ln2 > 4*mu",
+      "lhs": [
+        "0.000004067741670745099280713634",
+        "0.000004067741670745099280713635"
+      ],
+      "rhs": "0.000004",
+      "slack": [
+        "6.774167074509928071363435E-8",
+        "6.774167074509928071363436E-8"
+      ],
+      "pass": true
+    },
+    {
+      "id": 249,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Discarded mass is below half of Q",
+      "kind": "bound",
+      "formula": "4*mu*mmin > ln2",
+      "lhs": "4000000000000000000",
+      "rhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "slack": [
+        "3999999999999999999.306852",
+        "3999999999999999999.306853"
+      ],
+      "pass": true
+    },
+    {
+      "id": 250,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Mark probability exponent after all losses",
+      "kind": "exact",
+      "formula": "21*mu-worst-.8*mu = loss",
+      "lhs": "1E-7",
+      "rhs": "1E-7",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 251,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Initial mark probability",
+      "kind": "bound",
+      "formula": "64/(10^6*mmin) < 1/2",
+      "lhs": "6.4E-29",
+      "rhs": "0.5",
+      "slack": [
+        "0.4999999999999999999999999",
+        "0.5000000000000000000000000"
+      ],
+      "pass": true
+    },
+    {
+      "id": 252,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "First threshold exponent including c_0",
+      "kind": "exact",
+      "formula": "44*mu-2*worst = 38*loss",
+      "lhs": "0.0000038",
+      "rhs": "0.0000038",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 253,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "z_rec^38/25600 dominates ln(2N) already using z_rec >= 10^6 m",
+      "kind": "bound",
+      "formula": "10^6/25600 > 2*ln2",
+      "lhs": "39.0625",
+      "rhs": [
+        "1.386294361119890618834464",
+        "1.386294361119890618834465"
+      ],
+      "slack": [
+        "37.67620563888010938116553",
+        "37.67620563888010938116554"
+      ],
+      "pass": true
+    },
+    {
+      "id": 254,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Upper bound on the order ratio",
+      "kind": "exact",
+      "formula": ".5+.00264 = .50264",
+      "lhs": "0.50264",
+      "rhs": "0.50264",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 255,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Minimum distance exponent",
+      "kind": "exact",
+      "formula": "1-.50264 = .49736",
+      "lhs": "0.49736",
+      "rhs": "0.49736",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 256,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Second threshold exponent after the squared shift",
+      "kind": "exact",
+      "formula": ".49736-2*gamma = .49732",
+      "lhs": "0.49732",
+      "rhs": "0.49732",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 257,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Reserve in powers of z_rec before conditioning",
+      "kind": "exact",
+      "formula": ".49736-2*worst-preSize = 98*loss",
+      "lhs": "0.0000098",
+      "rhs": "0.0000098",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 258,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Enough to absorb the tail prefactor using z_rec alone",
+      "kind": "bound",
+      "formula": "10^6*mmin > 25600",
+      "lhs": "1000000000000000000000000000000",
+      "rhs": "25600",
+      "slack": "999999999999999999999999974400",
+      "pass": true
+    },
+    {
+      "id": 259,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Last reserve in powers of z_rec",
+      "kind": "exact",
+      "formula": "preSize-conclusion = 100*loss",
+      "lhs": "0.00001",
+      "rhs": "0.00001",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 260,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Enough to absorb the fixed-sample factor two",
+      "kind": "bound",
+      "formula": "10^6*mmin-1 > ln2",
+      "lhs": "999999999999999999999999999999",
+      "rhs": [
+        "0.6931471805599453094172321",
+        "0.6931471805599453094172322"
+      ],
+      "slack": [
+        "9.999999999999999999999999E+29",
+        "1.000000000000000000000000E+30"
+      ],
+      "pass": true
+    },
+    {
+      "id": 261,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "Second slack after conditioning on size",
+      "kind": "bound",
+      "formula": "preSize > conclusion",
+      "lhs": "0.49731",
+      "rhs": "0.4973",
+      "slack": "0.00001",
+      "pass": true
+    },
+    {
+      "id": 262,
+      "source": "end.tex",
+      "line": 43,
+      "anchor": "\\label{rec:slack}",
+      "purpose": "The final exponent agrees with the theorem statement",
+      "kind": "exact",
+      "formula": "conclusion = claim",
+      "lhs": "0.4973",
+      "rhs": "0.4973",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 263,
+      "source": "end.tex",
+      "line": 151,
+      "anchor": "1/(4N\\delta_p^2)",
+      "purpose": "Chebyshev bound fits within 4/z_rec",
+      "kind": "bound",
+      "formula": "1-2*worst > loss",
+      "lhs": "0.9999598",
+      "rhs": "1E-7",
+      "slack": "0.9999597",
+      "pass": true
+    },
+    {
+      "id": 264,
+      "source": "end.tex",
+      "line": 225,
+      "anchor": "\\label{app:tails}",
+      "purpose": "Optimized Chernoff exponent",
+      "kind": "exact",
+      "formula": "-4+4^2/8 = -2",
+      "lhs": "-2",
+      "rhs": "-2",
+      "slack": "0",
+      "pass": true
+    },
+    {
+      "id": 265,
+      "source": "end.tex",
+      "line": 231,
+      "anchor": "\\label{app:count}",
+      "purpose": "Maximum Bernoulli variance",
+      "kind": "exact",
+      "formula": "(1/2)*(1-1/2) = 1/4",
+      "lhs": "0.25",
+      "rhs": "0.25",
+      "slack": "0",
+      "pass": true
+    }
+  ]
+}

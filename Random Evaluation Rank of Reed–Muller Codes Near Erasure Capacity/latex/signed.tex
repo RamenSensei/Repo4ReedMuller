@@ -1,0 +1,305 @@
+\section{A comparison by puncturing fibers}\label{si:comparison}
+
+For $C=\mathrm{RM}(r,m)$ with $m\ge10^{24}$ and
+$a=\min(R,1-R)\ge N^{-1/8000000}$ we now prove
+\begin{equation}\label{si:critical}
+ \frac{J_C(R)}{N}\le (1+\ln 2)w_0
+       \le 8N^{-25.76\mu}a^{1.6}.
+\end{equation}
+The second inequality follows from \eqref{bl:basics}.
+We prove the first by contradiction. If the peak at $R$ were too
+high, some density would give a positive gap above our comparison
+curve. We will preserve a gap larger than $w_0$ while changing the
+code. The last code will violate the three bounds in
+\eqref{co:three} taken together.
+The function $x_H(p)$ lies above $(p-R_H)_+$ by \eqref{co:excess}.
+We compare it with a smooth approximation to this lower bound.
+Each puncture changes both the rate and the smoothing width.
+The width can decrease at some steps. We first bound its cumulative
+change.
+
+\subsection{The width along a sequence of deletions}\label{si:widthsec}
+
+At each step choose either the current code or its dual.
+Puncture one surviving fiber in the chosen orientation.
+In the opposite orientation this operation is a shortening.
+Write $L_i$ for the rate in \eqref{bl:slab} of the code supported on
+the selected fiber, in the chosen orientation just before step $i$.
+At step $i$ the dimension lost in that orientation is $fL_i$.
+A later change of orientation interchanges punctures and shortenings
+in the description of the current code. It leaves the recorded
+values $L_1,\ldots,L_h$ unchanged.
+Use $\Lambda_i$ and $\tau_i$ from \eqref{bl:tau}. Define
+\begin{equation}\label{si:width}
+ w_h=w_0+\frac{1}{M}\sum_{i=1}^{h}
+       \left(\frac{\kappa L_i}{100m}-8\tau_i\right).
+\end{equation}
+For $1\le h\le h_*$ we claim that every sequence satisfies
+\begin{equation}\label{si:sum}
+ \sum_{i=1}^{h}L_i\ge \frac{h}{2}L_*(\Lambda_h).
+\end{equation}
+
+To bound the sum, we count dimensions of spaces of label polynomials
+of degree at most $j$ supported on earlier punctures. Each new
+dimension certifies a step with $L_i\ge L_*(\Lambda_h)$.
+
+Fix $j=j(\Lambda_h)$ from Lemma~\ref{bl:bin}. Let $\mathcal P_1,\mathcal P_2$
+record the labels punctured so far in the orientations starting
+from $C,C^\perp$, respectively. Switching orientation never moves
+a recorded label between sets. The sets are disjoint. The sum
+$K_j(\mathcal P_1)+K_j(\mathcal P_2)$ increases by zero or one at each deletion.
+Indeed, only one of these sets changes. Evaluation at the new label
+$z$ has the old supported subcode as kernel in the new one.
+The increase is one exactly when a label polynomial of degree at most
+$j$ takes value one at $z$ and vanishes outside $z$ and the earlier
+punctures in this orientation. Such a polynomial vanishes at all
+earlier shortenings and all other surviving labels.
+Equivalently, the unit vector at $z$ belongs to $V_j$ before the step.
+Thus an increase implies $t_z\le j$ and hence
+$L_i\ge P_d(r_0-j)\ge L_*(\Lambda_h)$ by \eqref{bl:lower}.
+
+Imposing zeros outside $\mathcal P_k$ costs at most $M-|\mathcal P_k|$ dimensions.
+At step $h$, $|\mathcal P_1|+|\mathcal P_2|=h$ and the sum of dimensions is at least
+\[
+ h-2M(1-P_b(j))\ge h-2M\,2^{-\Lambda_h}/8=3h/4 .
+\]
+This proves \eqref{si:sum} since the sum starts at zero.
+
+The sequence $\tau_i$ is nondecreasing. By \eqref{bl:slack} and
+$180\delta\Lambda_h\ge180\cdot27\mu\cdot0.039\sqrt m\ge\mathfrak{s}$,
+\[
+ 3200\cdot2^{240}m\le 2^{0.5\lambda+180\delta\Lambda_h},
+ \qquad
+ 8\tau_h\le \frac{\kappa L_*(\Lambda_h)}{400m}.
+\]
+To check the latter inequality, divide $8\tau_h$ by
+$\kappa L_*(\Lambda_h)/(400m)$. Substituting $\kappa=2^{-16-\lambda}$
+and the exponents in $\tau_h$ and $L_*$ gives
+$3200m\,2^{240-0.5\lambda-180\delta\Lambda_h}$, at most one by the
+first inequality.
+Using \eqref{si:width}, \eqref{si:sum} and $0\le L_i\le1$ gives
+\begin{equation}\label{si:interval}
+ w_0+\frac{h}{M}\frac{\kappa L_*(\Lambda_h)}{400m}
+       \le w_h\le w_0+\theta .
+\end{equation}
+At the last step this implies
+\begin{equation}\label{si:terminal}
+ w_{h_*}\ge w_* ,\qquad w_*=2^{-0.042W}.
+\end{equation}
+Indeed, $A\le\Lambda_{h_*}\le A+1$ by \eqref{bl:basics}.
+The negative binary logarithm of the added term on the left of
+\eqref{si:interval} is at most
+\[
+ (1+220\delta)(A+1)+2.5\lambda+240+\log_2(400m).
+\]
+Here $(1+220\delta)A+2.5\lambda\le0.0418W$ by $\delta\le29\mu$
+and $\lambda\le A/100$. The remaining terms sum to at most
+$\mathfrak{s}\le0.0001W$ by \eqref{bl:slack}.
+
+\subsection{A maximizing density and a choice of orientation}
+
+Let $\operatorname{soft}(v)=\ln(1+\exp v)$. For $w>0$ define
+\[
+ \Psi(R,w,p)=w\operatorname{soft}((p-R)/w),\qquad
+ \Phi(H,w)=\max_{0\le p\le1}\{x_H(p)-\Psi(R_H,w,p)\}.
+\]
+Keep the width unchanged when taking the dual.
+Both $x_H(p)-x_{H^\perp}(1-p)$ and
+$\Psi(R_H,w,p)-\Psi(1-R_H,w,1-p)$ equal $p-R_H$.
+Thus $\Phi(H,w)=\Phi(H^\perp,w)$.
+
+Suppose $h<h_*$ and the history is safe. Write $w=w_h$.
+Assume $\Phi(H,w)>w_0$. Continuity gives a maximizer $p$.
+It is interior since $x_H(0)=0$, $x_H(1)=1-R_H$ and
+$\Psi(R_H,w,p)>(p-R_H)_+$.
+The first and second derivative tests give
+\begin{equation}\label{si:slope}
+ v=\frac{p-R_H}{w},\qquad
+ s=x_H'(p)=\frac{\exp v}{1+\exp v},\qquad
+ 0\le x_H''(p)\le\frac{s(1-s)}{w}.
+\end{equation}
+The lower bound follows from convexity. To obtain the upper bound,
+differentiate the softplus twice. Its first derivative is
+$\exp v/(1+\exp v)$ and its second is $s(1-s)$ at $v$.
+The factor $w$ in $\Psi$ cancels one of the two chain-rule factors
+$1/w$. Since $x_H-\Psi$ has a maximum here, its second derivative is
+nonpositive.
+The dual has the same maximum at $1-p$ with slope $1-s$.
+Choose the orientation with $s\le1/2$ and use $H,p$ for the resulting
+code and density. If we switch, we also replace $(s,v,R_0)$ by
+$(1-s,-v,1-R_0)$. The tangent at $p$ lies below the graph of $x_H$, in particular at zero. Thus $0=x_H(0)\ge x_H(p)-ps$, so $ps\ge x_H(p)>w_0$.
+Since $\exp v\ge s>w_0\ge\exp(-m)$, we get
+\begin{equation}\label{si:logratio}
+ -m\le v\le0,\qquad
+ |p-R_0|\le m(w_0+\theta)+2\theta\le a/2000000
+\end{equation}
+by \eqref{bl:drift}, \eqref{bl:slack} and \eqref{si:interval}.
+Thus \eqref{bl:contact} holds.
+
+Put $i=h+1$ and $\tau=\tau_i$. Call a surviving label $z$ eligible if
+$\chi_z\le(1+\tau)s$. At least a fraction $\tau/(1+\tau)$ of labels
+are eligible by \eqref{bl:derivative} and Markov's inequality.
+The choice of density and orientation uses expectations over the
+observation mask. It requires no information about a realized mask.
+
+\subsection{Every eligible puncture increases the comparison}
+
+Puncture the fiber $E_z$ of an eligible label $z$. Denote the new
+code by $H_+$. Put $L=L_z$, $R_+=R_{H_+}$, $w_+=w_{h+1}$ and $g=M-i$.
+The number of surviving fibers falls from $g+1$ to $g$.
+The kernel of puncturing is $Q_z$ extended by zeros.
+Before puncturing the dimension is $(g+1)f R_H$, and afterwards it
+is $gfR_+$. The difference is $fL$. Cancel $f$ and apply the width
+update in \eqref{si:width} to get
+\begin{equation}\label{si:increments}
+ g\Delta R=R_H-L,\qquad M\Delta w=\frac{\kappa L}{100m}-8\tau,
+ \qquad \Delta R=R_+-R_H,\quad \Delta w=w_+-w .
+\end{equation}
+
+Write $E'=E\setminus E_z$, $O'=O\cap E'$ and $U=T\cap E_z$.
+A column in $(O\cap E_z)\setminus U$ lies outside the span of all
+other observed columns. Removing any such column decreases the rank
+by one. This remains true after any of the other removals. Therefore
+\[
+ r_H(O)=r_H(O'\cup U)+|O\cap E_z|-|U|.
+\]
+Conditioning on more columns can only decrease the number of
+additional independent equations supplied by $U$. In particular,
+replace $O'$ by all of $E'$ to obtain a lower bound. Formally,
+submodularity and rank--nullity give
+\[
+ r_H(O'\cup U)-r_H(O')\ge r_H(E'\cup U)-r_H(E')=r_{Q_z}(U).
+\]
+For the last equality restrict the kernel of projection onto $E'$
+to $U$. Since $r_{H_+}(O')=r_H(O')$, the number of redundant equations
+falls by at most $|U|-r_{Q_z}(U)$.
+Now $O'$ has the required product law on $E'$ and
+$\mathbb E|U|=fp\chi_z$. Divide by $f$ and use \eqref{bl:gain} to get
+\begin{equation}\label{si:actual}
+ \begin{aligned}
+ (g+1)x_H(p)-g x_{H_+}(p)
+ &\le [p-(1+\kappa)L]\chi_z+s\tau\\
+ &\le [p-(1+\kappa)L]s+2s\tau .
+ \end{aligned}
+\end{equation}
+The second inequality uses eligibility and $0<p-(1+\kappa)L\le1$.
+
+\lead{The change in the comparison curve.}
+We must evaluate both curves at the \emph{same} density to compare
+with \eqref{si:actual}. The new maximum can only improve upon this
+trial value.
+Write $\Psi=\Psi(R_H,w,p)$ and $\Psi_+=\Psi(R_+,w_+,p)$.
+At the same density put
+\[
+ \Delta v=\frac{p-R_+}{w_+}-v=-\frac{\Delta R+v\Delta w}{w_+},
+ \qquad \mathcal H(s)=\operatorname{soft}(v)-sv.
+\]
+We have $s\le \mathcal H(s)\le2ms$. Indeed,
+$s\le\ln(1+\exp v)\le\exp v\le2s$ by \eqref{si:slope},
+and $-m\le v\le0$. Use $1/2\le g/M\le1$ separately in the two
+terms of \eqref{si:increments}. This gives
+\[
+ g \mathcal H(s)\Delta w
+ =\frac{g}{M}\mathcal H(s)\frac{\kappa L}{100m}
+    -8\frac{g}{M}\mathcal H(s)\tau\le s\kappa L-4s\tau .
+\]
+This estimate allows both signs of $\Delta w$.
+
+By \eqref{si:increments}, $M|\Delta R|\le2$ and $M|\Delta w|\le8$.
+Since $w_+\ge w_0$ by \eqref{si:interval}, \eqref{bl:taylor} gives
+\[
+ |\Delta v|\le\frac{10m}{Mw_+}\le1,\qquad
+ g w_+ (\Delta v)^2\le\frac{100m^2}{Mw_+}\le\tau .
+\]
+The exact difference of logarithms is
+\[
+ \operatorname{soft}(v+\Delta v)-\operatorname{soft}(v)
+ =\ln(1+s(\exp \Delta v-1))\le s(\Delta v+(\Delta v)^2).
+\]
+Here $\ln(1+y)\le y$ for $y>-1$. The exponential series gives
+$\exp \Delta v\le1+\Delta v+(\Delta v)^2$ for $|\Delta v|\le1$.
+Multiplication by $w_+$ and addition of
+$\Delta w\operatorname{soft}(v)$ yield
+\begin{equation}\label{si:smooth}
+ \begin{aligned}
+ g(\Psi_+-\Psi)
+ &\le -gs\Delta R+g \mathcal H(s)\Delta w+g w_+s (\Delta v)^2\\
+ &\le -s(R_H-L)+s\kappa L-3s\tau .
+ \end{aligned}
+\end{equation}
+The factor $s$ in the quadratic error matters for small slopes.
+
+Evaluate the new maximum at $p$ and use \eqref{si:actual}
+and \eqref{si:smooth}. The first line below subtracts the old
+redundancy and adds back its comparison value. In the next line the
+terms involving $L$ cancel.
+\[
+\begin{aligned}
+ g\Phi(H_+,w_+)&-(g+1)\Phi(H,w)\\
+ &\ge\Psi-\bigl[(g+1)x_H(p)-g x_{H_+}(p)\bigr]-g(\Psi_+-\Psi)\\
+ &\ge\Psi-s[p-(1+\kappa)L]-2s\tau
+                 +s(R_H-L)-s\kappa L+3s\tau .
+\end{aligned}
+\]
+Collecting terms gives
+\[
+ g\Phi(H_+,w_+)-(g+1)\Phi(H,w)
+ \ge \Psi+s(R_H-p)+s\tau=w\mathcal H(s)+s\tau>0.
+\]
+In particular $\Phi(H_+,w_+)>\Phi(H,w)>w_0$.
+
+\subsection{A safe sequence of eligible punctures}
+
+Suppose $\Phi(C,w_0)>w_0$. Start with the empty history.
+Assume inductively that the history before step $i$ is safe and the
+current maximum exceeds $w_0$. Choose a maximizing density and
+orientation as above. At least $M/2$ labels remain, so at least
+$M\tau_i/4$ are eligible. On the other hand,
+\[
+ \log_2(M\tau_i/i)=(1-400\delta)\Lambda_i-3\lambda\ge2
+\]
+by \eqref{bl:basics}, \eqref{bl:uncapped} and $\Lambda_i\ge A$.
+There are at least $i$ eligible labels. Lemma~\ref{bl:regular} excludes
+at most $i-1$ of them. Puncture any eligible fiber outside the excluded
+set. This preserves safety and the strict inequality.
+Induction gives a safe sequence through step $h_*$.
+
+\subsection{The terminal bound}
+
+At the last step \eqref{bl:cut} gives
+$F_H(R_H)=B_H(R_H)=0$. More generally,
+$B_H(p)=n(p-R_H)_+$ since the empty and full sets attain the two
+linear bounds. To see the upper bound, use $r_H(U)\ge R_H|U|$
+to get $p|U|-r_H(U)\le(p-R_H)|U|\le n(p-R_H)_+$ for every $U$.
+Thus
+\[
+ e_H(p)=x_H(p)-(p-R_H)_+=\mathcal E_H(p)/n .
+\]
+This function is nondecreasing up to $R_H$. Above $R_H$ it equals
+$J_H(p)/n$ and is nonincreasing.
+
+By \eqref{bl:drift} and \eqref{bl:slack} the quantity
+$\min(R_H,1-R_H)$ differs from $a$ by at most $10^{-6}a$.
+Apply Lemma~\ref{co:comparison} at $R_H$ and at $1-R_H$ for the dual.
+Both satisfy the deterministic bound at their respective rates.
+Thus \eqref{co:three} with width $w_*$ and \eqref{co:first} give
+\[
+ e_H(R_H)\le w_*\operatorname{soft}(-1),\qquad
+ e_H(R_H-w_*)\le w_0,\qquad e_H(R_H+w_*)\le w_0 .
+\]
+The left test uses $X_H(p)=J_{H^\perp}(1-p)$. Both shifted arguments
+belong to $[0,1]$ since $w_*\le\theta\le a2^{-\mathfrak{s}}$.
+
+Put $w=w_{h_*}\ge w_*$ by \eqref{si:terminal}.
+For $|p-R_H|\le w_*$,
+\[
+ \Psi(R_H,w,p)-(p-R_H)_+
+ =w\operatorname{soft}(-|p-R_H|/w)
+ \ge w_*\operatorname{soft}(-1)\ge e_H(p).
+\]
+Outside this interval monotonicity gives $e_H(p)\le w_0$,
+and $\Psi(R_H,w,p)\ge(p-R_H)_+$.
+Therefore $\Phi(H,w)\le w_0$, a contradiction.
+We conclude that $\Phi(C,w_0)\le w_0$.
+At $p=R$ we have $x_C(R)=J_C(R)/N$ and
+$\Psi(R,w_0,R)=w_0\ln 2$. This proves \eqref{si:critical}.

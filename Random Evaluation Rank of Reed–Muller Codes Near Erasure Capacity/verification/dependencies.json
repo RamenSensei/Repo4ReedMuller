@@ -1,0 +1,862 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "export_sha256": "07b4b59825f964ec28191b064153c5da3c13aa2bd1807a54e1891f2bb6c13d8a",
+  "expression_count": 4617162,
+  "expression_kinds": {
+    "app": 3931664,
+    "bvar": 143,
+    "const": 86898,
+    "forallE": 243571,
+    "lam": 342113,
+    "letE": 8265,
+    "natVal": 2032,
+    "proj": 2201,
+    "sort": 194,
+    "strVal": 81
+  },
+  "opaque_names": [
+    "Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.126441222._hygCtx._hyg.2",
+    "Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.1401907169._hygCtx._hyg.2",
+    "Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.2970832229._hygCtx._hyg.2",
+    "Complex.wrapped._@.Mathlib.Analysis.Complex.Exponential.867311647._hygCtx._hyg.2",
+    "Lean.opaqueId",
+    "NormedSpace.wrapped._@.Mathlib.Analysis.Normed.Algebra.Exponential.267156490._hygCtx._hyg.8",
+    "Polynomial.wrapped._@.Mathlib.Algebra.Polynomial.Basic.2141038364._hygCtx._hyg.2",
+    "Polynomial.wrapped._@.Mathlib.Algebra.Polynomial.Eval.Defs.2849575019._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.1138242547._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.1279875089._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.1850581184._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.1934218611._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.2451848184._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.3793047190._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.4214226450._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.4277896327._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Data.Real.Basic.702802587._hygCtx._hyg.8",
+    "String.Internal.append",
+    "wrapped._@.Mathlib.Algebra.BigOperators.Finprod.2417567597._hygCtx._hyg.8",
+    "wrapped._@.Mathlib.Analysis.Calculus.FDeriv.Defs.1964793704._hygCtx._hyg.2",
+    "wrapped._@.Mathlib.Analysis.Calculus.FDeriv.Defs.639413672._hygCtx._hyg.8",
+    "wrapped._@.Mathlib.Analysis.Calculus.TangentCone.Defs.1253705803._hygCtx._hyg.2",
+    "wrapped._@.Mathlib.LinearAlgebra.Dimension.Basic.3070247278._hygCtx._hyg.2",
+    "wrapped._@.Mathlib.LinearAlgebra.Finsupp.LinearCombination.859253174._hygCtx._hyg.2",
+    "wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.21",
+    "wrapped._@.Mathlib.Topology.Defs.Filter.2998874748._hygCtx._hyg.2"
+  ],
+  "roots": {
+    "RM.Explicit.main_theorem": {
+      "body_paths": {
+        "RM.Explicit.power_bound": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound"
+        ],
+        "RM.Explicit.recovery_from_mean": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.Explicit.recovery_from_mean"
+        ],
+        "RM.central_fibers": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.square_all",
+          "RM.central_fibers"
+        ],
+        "RM.paper_iff": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.paper_iff"
+        ],
+        "RM.square_all": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.square_all"
+        ],
+        "RM.square_exterior": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.square_all",
+          "RM.square_exterior"
+        ],
+        "RM.threshold": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.Explicit.recovery_from_mean",
+          "RM.threshold"
+        ],
+        "RM.transfer_event": [
+          "RM.Explicit.main_theorem",
+          "RM.Explicit.power_bound",
+          "RM.Explicit.recovery_from_mean",
+          "RM.transfer_event"
+        ]
+      },
+      "type_constants": [
+        "RM.Explicit.cutoff",
+        "RM.paper"
+      ]
+    },
+    "RM.ExternalAudit.direct": {
+      "body_paths": {
+        "RM.main_theorem": [
+          "RM.ExternalAudit.direct",
+          "RM.main_theorem"
+        ]
+      },
+      "type_constants": [
+        "RM.ExternalAudit.goal"
+      ]
+    },
+    "RM.ExternalAudit.erasure14": {
+      "body_paths": {
+        "RM.conjecture14_proved": [
+          "RM.ExternalAudit.erasure14",
+          "RM.conjecture14_proved"
+        ],
+        "RM.erasures": [
+          "RM.ExternalAudit.erasure14",
+          "RM.erasures"
+        ],
+        "RM.uniform_scaling": [
+          "RM.ExternalAudit.erasure14",
+          "RM.conjecture14_proved",
+          "RM.uniform_scaling"
+        ]
+      },
+      "type_constants": [
+        "RM.ExternalAudit.er",
+        "RM.K",
+        "RM.N"
+      ]
+    },
+    "RM.ExternalAudit.erasure16": {
+      "body_paths": {
+        "RM.conjecture16_proved": [
+          "RM.ExternalAudit.erasure16",
+          "RM.conjecture16_proved"
+        ],
+        "RM.erasures": [
+          "RM.ExternalAudit.erasure16",
+          "RM.erasures"
+        ],
+        "RM.uniform_scaling": [
+          "RM.ExternalAudit.erasure16",
+          "RM.conjecture16_proved",
+          "RM.uniform_scaling"
+        ]
+      },
+      "type_constants": [
+        "RM.ExternalAudit.er",
+        "RM.K",
+        "RM.N"
+      ]
+    },
+    "RM.ExternalAudit.interpolation": {
+      "body_paths": {
+        "RM.remark15_proved": [
+          "RM.ExternalAudit.interpolation",
+          "RM.remark15_proved"
+        ],
+        "RM.uniform_scaling": [
+          "RM.ExternalAudit.interpolation",
+          "RM.remark15_proved",
+          "RM.uniform_scaling"
+        ]
+      },
+      "type_constants": [
+        "RM.ExternalAudit.lack",
+        "RM.K",
+        "RM.N"
+      ]
+    },
+    "RM.Specification.full": {
+      "body_paths": {
+        "RM.Specification.evaluation": [
+          "RM.Specification.full",
+          "RM.Specification.failure",
+          "RM.Specification.evaluation"
+        ],
+        "RM.Specification.failure": [
+          "RM.Specification.full",
+          "RM.Specification.failure"
+        ],
+        "RM.Specification.nullity": [
+          "RM.Specification.full",
+          "RM.Specification.nullity"
+        ],
+        "RM.ambiguity": [
+          "RM.Specification.full",
+          "RM.Specification.failure",
+          "RM.Specification.failure._simp_1_1",
+          "RM.ambiguity"
+        ],
+        "RM.main_theorem": [
+          "RM.Specification.full",
+          "RM.main_theorem"
+        ]
+      },
+      "type_constants": [
+        "RM.Specification.X",
+        "RM.Specification.d",
+        "RM.Specification.fails"
+      ]
+    },
+    "RM.conditional_scaling": {
+      "body_paths": {
+        "RM.critical_middle": [
+          "RM.conditional_scaling",
+          "RM.critical_iid",
+          "RM.critical_middle"
+        ]
+      },
+      "type_constants": [
+        "RM.MiddleComparison",
+        "RM.UniformScaling"
+      ]
+    },
+    "RM.extended_exterior": {
+      "body_paths": {
+        "RM.critical_trivial": [
+          "RM.extended_exterior",
+          "RM.square_of_small",
+          "RM.critical_trivial"
+        ],
+        "RM.recovery_from_mean": [
+          "RM.extended_exterior",
+          "RM.recovery_from_mean"
+        ]
+      },
+      "type_constants": [
+        "RM.AtOrder",
+        "RM.balance",
+        "RM.scale"
+      ]
+    },
+    "RM.lower_mean": {
+      "body_paths": {
+        "RM.central_fibers": [
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers"
+        ],
+        "RM.square_all": [
+          "RM.lower_mean",
+          "RM.square_all"
+        ],
+        "RM.square_exterior": [
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.square_exterior"
+        ]
+      },
+      "type_constants": [
+        "RM.LowerMean"
+      ]
+    },
+    "RM.main_theorem": {
+      "body_paths": {
+        "RM.Coarse.Piece.center_bound": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three",
+          "RM.Coarse.Piece.center_bound"
+        ],
+        "RM.Coarse.Piece.mixture": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three",
+          "RM.History.Plan.last_control",
+          "RM.Coarse.Piece.control",
+          "RM.Coarse.Piece.mixture"
+        ],
+        "RM.Coarse.Piece.shifted": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three",
+          "RM.Coarse.Piece.shifted"
+        ],
+        "RM.History.Contact.window_pair": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three",
+          "RM.History.Plan.last_control",
+          "RM.History.Contact.window_pair"
+        ],
+        "RM.History.Contact.window_raise": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three",
+          "RM.History.Plan.last_control",
+          "RM.History.Contact.window_raise"
+        ],
+        "RM.History.Guard.Safe.avoid": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.secure_sequence",
+          "RM.History.Guard.Safe.avoid"
+        ],
+        "RM.History.Plan.Secure.margins": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.Secure.margins"
+        ],
+        "RM.History.Plan.Secure.rank": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.Secure.rank"
+        ],
+        "RM.History.Plan.central_contacts": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts"
+        ],
+        "RM.History.Plan.coupling": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.localData",
+          "RM.History.Plan.coupling"
+        ],
+        "RM.History.Plan.dependency_identity": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection",
+          "RM.History.Plan.dependency_identity"
+        ],
+        "RM.History.Plan.independent": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.localData",
+          "RM.History.Plan.independent"
+        ],
+        "RM.History.Plan.last_three": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three"
+        ],
+        "RM.History.Plan.loss_identity": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection",
+          "RM.History.Plan.loss_identity"
+        ],
+        "RM.History.Plan.projection": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection"
+        ],
+        "RM.History.Plan.projection_mask": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection",
+          "RM.History.Plan.projection_of_identities",
+          "RM.History.Plan.projection_avg",
+          "RM.History.Plan.projection_mask"
+        ],
+        "RM.History.Plan.secure_sequence": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.secure_sequence"
+        ],
+        "RM.History.Plan.shear_certificate": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.localData",
+          "RM.History.Plan.coupling",
+          "RM.History.Plan.shear_certificate"
+        ],
+        "RM.History.Plan.width_terminal": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.last_three",
+          "RM.History.Plan.width_terminal"
+        ],
+        "RM.Noise.Flags.covariance_bound": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.localData",
+          "RM.History.Plan.coupling",
+          "RM.History.Plan.coupled_rank",
+          "RM.Noise.Test.comparison",
+          "RM.Noise.Flags.covariance_bound"
+        ],
+        "RM.Noise.Test.comparison": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.localData",
+          "RM.History.Plan.coupling",
+          "RM.History.Plan.coupled_rank",
+          "RM.Noise.Test.comparison"
+        ],
+        "RM.Noise.bessel": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers",
+          "RM.History.Plan.central_contacts",
+          "RM.History.Plan.secure_contacts",
+          "RM.History.Plan.Secure.fiberContact",
+          "RM.History.Plan.localData",
+          "RM.History.Plan.coupling",
+          "RM.History.Plan.coupled_rank",
+          "RM.Noise.Test.comparison",
+          "RM.Noise.Flags.covariance_bound",
+          "RM.Noise.Flags.flux_bound",
+          "RM.Noise.Flags.point",
+          "RM.Noise.Flags.row",
+          "RM.Noise.unit_grad",
+          "RM.Noise.bessel"
+        ],
+        "RM.Overlap.second_moment": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.Overlap.loss",
+          "RM.Overlap.gain",
+          "RM.Overlap.average_floor",
+          "RM.Overlap.second_moment"
+        ],
+        "RM.Pivotal.rm_block_pivots": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.block_tail",
+          "RM.Pivotal.rm_block_pivots"
+        ],
+        "RM.Signed.finite_comparison": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.critical_iid",
+          "RM.critical_middle",
+          "RM.Signed.critical",
+          "RM.Signed.finite_comparison"
+        ],
+        "RM.budget": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.budget"
+        ],
+        "RM.central_fibers": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.central_fibers"
+        ],
+        "RM.collision_eq": [
+          "RM.main_theorem",
+          "RM.uniform_iff",
+          "RM.uniform_iff._simp_1_1",
+          "RM.paper_iff",
+          "RM.collision_eq"
+        ],
+        "RM.critical_duality": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.critical_duality"
+        ],
+        "RM.critical_iid": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.critical_iid"
+        ],
+        "RM.dim_formula": [
+          "RM.main_theorem",
+          "RM.uniform_iff",
+          "RM.uniform_iff._simp_1_1",
+          "RM.paper_iff",
+          "RM.dim_formula"
+        ],
+        "RM.lower_mean": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean"
+        ],
+        "RM.rank_nullity": [
+          "RM.main_theorem",
+          "RM.uniform_iff",
+          "RM.uniform_iff._simp_1_1",
+          "RM.paper_iff",
+          "RM.rank_nullity"
+        ],
+        "RM.recovery_from_mean": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean"
+        ],
+        "RM.scaling_of_lower": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower"
+        ],
+        "RM.square_all": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all"
+        ],
+        "RM.square_exterior": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.lower_mean",
+          "RM.square_all",
+          "RM.square_exterior"
+        ],
+        "RM.threshold": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.threshold"
+        ],
+        "RM.transfer_event": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.transfer_event"
+        ],
+        "RM.transfer_mean": [
+          "RM.main_theorem",
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.means",
+          "RM.critical_fixed",
+          "RM.transfer_mean"
+        ],
+        "RM.uniform_iff": [
+          "RM.main_theorem",
+          "RM.uniform_iff"
+        ],
+        "RM.uniform_scaling": [
+          "RM.main_theorem",
+          "RM.uniform_scaling"
+        ]
+      },
+      "type_constants": [
+        "RM.paper"
+      ]
+    },
+    "RM.recovery_from_mean": {
+      "body_paths": {
+        "RM.Feasible.feasible": [
+          "RM.recovery_from_mean",
+          "RM.Feasible.feasible"
+        ],
+        "RM.Iso.integrated": [
+          "RM.recovery_from_mean",
+          "RM.threshold",
+          "RM.Iso.integrated"
+        ],
+        "RM.Pivotal.mark_bound_rate": [
+          "RM.recovery_from_mean",
+          "RM.initial",
+          "RM.Pivotal.mark_bound_rate"
+        ],
+        "RM.Pivotal.rm_block_pivots": [
+          "RM.recovery_from_mean",
+          "RM.block_tail",
+          "RM.Pivotal.rm_block_pivots"
+        ],
+        "RM.transfer_event": [
+          "RM.recovery_from_mean",
+          "RM.transfer_event"
+        ],
+        "RM.transfer_mean": [
+          "RM.recovery_from_mean",
+          "RM.means",
+          "RM.critical_fixed",
+          "RM.transfer_mean"
+        ]
+      },
+      "type_constants": [
+        "RM.AtOrder",
+        "RM.Square"
+      ]
+    },
+    "RM.scaling_of_lower": {
+      "body_paths": {
+        "RM.critical_duality": [
+          "RM.scaling_of_lower",
+          "RM.critical_duality"
+        ]
+      },
+      "type_constants": [
+        "RM.LowerMean",
+        "RM.UniformScaling"
+      ]
+    },
+    "RM.scaling_of_lower_fibers": {
+      "body_paths": {
+        "RM.History.Plan.dependency_identity": [
+          "RM.scaling_of_lower_fibers",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection",
+          "RM.History.Plan.dependency_identity"
+        ],
+        "RM.History.Plan.loss_identity": [
+          "RM.scaling_of_lower_fibers",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection",
+          "RM.History.Plan.loss_identity"
+        ],
+        "RM.History.Plan.projection": [
+          "RM.scaling_of_lower_fibers",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.Plan.projection"
+        ],
+        "RM.History.error_scale": [
+          "RM.scaling_of_lower_fibers",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.error_scale"
+        ],
+        "RM.Overlap.second_moment": [
+          "RM.scaling_of_lower_fibers",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.Overlap.loss",
+          "RM.Overlap.gain",
+          "RM.Overlap.average_floor",
+          "RM.Overlap.second_moment"
+        ],
+        "RM.Signed.finite_comparison": [
+          "RM.scaling_of_lower_fibers",
+          "RM.lower_of_comparisons",
+          "RM.critical_iid",
+          "RM.critical_middle",
+          "RM.Signed.critical",
+          "RM.Signed.finite_comparison"
+        ],
+        "RM.Thinning.rank": [
+          "RM.scaling_of_lower_fibers",
+          "RM.FiberInput.toComparison",
+          "RM.FiberInput.toThree",
+          "RM.History.Plan.contact_of_fiber",
+          "RM.History.LocalData.step",
+          "RM.History.LocalData.rank_loss",
+          "RM.History.LocalData.thinned",
+          "RM.History.cell_thin",
+          "RM.Thinning.rank"
+        ],
+        "RM.budget": [
+          "RM.scaling_of_lower_fibers",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.budget"
+        ],
+        "RM.critical_duality": [
+          "RM.scaling_of_lower_fibers",
+          "RM.scaling_of_lower",
+          "RM.critical_duality"
+        ],
+        "RM.mask_duality": [
+          "RM.scaling_of_lower_fibers",
+          "RM.scaling_of_lower",
+          "RM.critical_duality",
+          "RM.dual_redundancy",
+          "RM.mask_duality"
+        ],
+        "RM.recovery_from_mean": [
+          "RM.scaling_of_lower_fibers",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean"
+        ],
+        "RM.scaling_of_lower": [
+          "RM.scaling_of_lower_fibers",
+          "RM.scaling_of_lower"
+        ],
+        "RM.threshold": [
+          "RM.scaling_of_lower_fibers",
+          "RM.scaling_of_lower",
+          "RM.recovery_from_mean",
+          "RM.threshold"
+        ]
+      },
+      "type_constants": [
+        "RM.LowerFibers",
+        "RM.UniformScaling"
+      ]
+    },
+    "RM.uniform_iff": {
+      "body_paths": {
+        "RM.collision_eq": [
+          "RM.uniform_iff",
+          "RM.uniform_iff._simp_1_1",
+          "RM.paper_iff",
+          "RM.collision_eq"
+        ],
+        "RM.dim_formula": [
+          "RM.uniform_iff",
+          "RM.uniform_iff._simp_1_1",
+          "RM.paper_iff",
+          "RM.dim_formula"
+        ],
+        "RM.rank_nullity": [
+          "RM.uniform_iff",
+          "RM.uniform_iff._simp_1_1",
+          "RM.paper_iff",
+          "RM.rank_nullity"
+        ]
+      },
+      "type_constants": [
+        "RM.UniformScaling",
+        "RM.paper"
+      ]
+    },
+    "RM.uniform_scaling": {
+      "body_paths": {
+        "RM.lower_mean": [
+          "RM.uniform_scaling",
+          "RM.lower_mean"
+        ],
+        "RM.scaling_of_lower": [
+          "RM.uniform_scaling",
+          "RM.scaling_of_lower"
+        ]
+      },
+      "type_constants": [
+        "RM.UniformScaling"
+      ]
+    }
+  },
+  "scope": "Syntactic body references, including type annotations. No claim of necessity."
+}

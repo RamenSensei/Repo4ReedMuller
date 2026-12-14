@@ -1,0 +1,37 @@
+{
+  "use_stdin": true,
+  "num_threads": 4,
+  "stack_size_bytes": 134217728,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_to_stdout": true,
+  "print_axioms": true,
+  "pp_declars": [
+    "RM.recovery_from_mean",
+    "RM.exterior",
+    "RM.conditional_scaling",
+    "RM.extended_exterior",
+    "RM.scaling_of_lower",
+    "RM.scaling_of_lower_fibers",
+    "RM.uniform_iff",
+    "RM.lower_mean",
+    "RM.square_all",
+    "RM.central_fibers",
+    "RM.uniform_scaling",
+    "RM.main_theorem",
+    "RM.Explicit.main_theorem",
+    "RM.Explicit.cutoff",
+    "RM.conjecture14_proved",
+    "RM.conjecture16_proved",
+    "RM.remark15_proved",
+    "RM.ExternalAudit.direct",
+    "RM.Specification.full"
+  ]
+}
